@@ -24,7 +24,7 @@ const WHERE = [
 ];
 function manifest() {
   const rows = Object.entries(PP.IMAGES).sort((a, b) => a[1].n - b[1].n);
-  const ratio = (w, h) => { const g = (a, b) => b ? g(b, a % b) : a; const k = g(w, h); return `${w / k}:${h / k}`; };
+  const ratio = (w, h) => { for (const [a, b] of [[3, 2], [2, 3], [4, 3], [1, 1], [4, 5], [3, 1]]) if (Math.abs(w / h - a / b) < 0.01) return `${a}:${b}`; const g = (a, b) => b ? g(b, a % b) : a; const k = g(w, h); return `${w / k}:${h / k}`; };
   let out = `# Image manifest\n\n${rows.length} image slots. Every image on the page is a placeholder until a real file is added.\n\n`;
   out += `**To add a photo:** save it as a JPG with the exact filename below and put it in \`assets/img/\`. The page picks it up automatically; nothing else needs to change. ` +
     `Until a file exists, the slot shows a hatched card with its number, filename and description.\n\n` +
