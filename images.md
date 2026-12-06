@@ -21,17 +21,17 @@
 | 08 | `assets/img/story-staffpicks.jpg` | 1080 × 1620 | 2:3 | Story rings · ring thumbnail and full-screen story background | A staff member's handwritten pick card tucked into a book |
 | 09 | `assets/img/story-thisweek.jpg` | 1080 × 1620 | 2:3 | Story rings · ring thumbnail and full-screen story background | Chalkboard by the door with this week's events written out |
 | 10 | `assets/img/greenpoint-lid.jpg` | 1200 × 900 | 4:3 | Location box lid (Three tables section) | Greenpoint storefront: tall print-shop windows, painted sign, bikes outside |
-| 11 | `assets/img/greenpoint-1.jpg` | 1600 × 1067 | 1600:1067 | Location panel gallery (opens when a box lid is lifted) | The long communal table in Greenpoint under hanging lamps |
-| 12 | `assets/img/greenpoint-2.jpg` | 1600 × 1067 | 1600:1067 | Location panel gallery (opens when a box lid is lifted) | Old letterpress drawers on the wall now holding game pieces |
-| 13 | `assets/img/greenpoint-3.jpg` | 1600 × 1067 | 1600:1067 | Location panel gallery (opens when a box lid is lifted) | Two people playing a strategy game by the tall window |
+| 11 | `assets/img/greenpoint-1.jpg` | 1600 × 1067 | 3:2 | Location panel gallery (opens when a box lid is lifted) | The long communal table in Greenpoint under hanging lamps |
+| 12 | `assets/img/greenpoint-2.jpg` | 1600 × 1067 | 3:2 | Location panel gallery (opens when a box lid is lifted) | Old letterpress drawers on the wall now holding game pieces |
+| 13 | `assets/img/greenpoint-3.jpg` | 1600 × 1067 | 3:2 | Location panel gallery (opens when a box lid is lifted) | Two people playing a strategy game by the tall window |
 | 14 | `assets/img/astoria-lid.jpg` | 1200 × 900 | 4:3 | Location box lid (Three tables section) | Astoria corner storefront with green awning and window seats |
-| 15 | `assets/img/astoria-1.jpg` | 1600 × 1067 | 1600:1067 | Location panel gallery (opens when a box lid is lifted) | The back garden with string lights and picnic tables |
-| 16 | `assets/img/astoria-2.jpg` | 1600 × 1067 | 1600:1067 | Location panel gallery (opens when a box lid is lifted) | Family-game shelf with a child reaching for a box |
-| 17 | `assets/img/astoria-3.jpg` | 1600 × 1067 | 1600:1067 | Location panel gallery (opens when a box lid is lifted) | Saturday tournament: several tables, a score board on an easel |
+| 15 | `assets/img/astoria-1.jpg` | 1600 × 1067 | 3:2 | Location panel gallery (opens when a box lid is lifted) | The back garden with string lights and picnic tables |
+| 16 | `assets/img/astoria-2.jpg` | 1600 × 1067 | 3:2 | Location panel gallery (opens when a box lid is lifted) | Family-game shelf with a child reaching for a box |
+| 17 | `assets/img/astoria-3.jpg` | 1600 × 1067 | 3:2 | Location panel gallery (opens when a box lid is lifted) | Saturday tournament: several tables, a score board on an easel |
 | 18 | `assets/img/motthaven-lid.jpg` | 1200 × 900 | 4:3 | Location box lid (Three tables section) | Mott Haven brick warehouse entrance with a warm lit doorway |
-| 19 | `assets/img/motthaven-1.jpg` | 1600 × 1067 | 1600:1067 | Location panel gallery (opens when a box lid is lifted) | Low-lit booths along an exposed brick wall |
-| 20 | `assets/img/motthaven-2.jpg` | 1600 × 1067 | 1600:1067 | Location panel gallery (opens when a box lid is lifted) | The comics and graphic novel wall, face-out covers |
-| 21 | `assets/img/motthaven-3.jpg` | 1600 × 1067 | 1600:1067 | Location panel gallery (opens when a box lid is lifted) | D&D night: dice tower, character sheets and a dungeon master screen |
+| 19 | `assets/img/motthaven-1.jpg` | 1600 × 1067 | 3:2 | Location panel gallery (opens when a box lid is lifted) | Low-lit booths along an exposed brick wall |
+| 20 | `assets/img/motthaven-2.jpg` | 1600 × 1067 | 3:2 | Location panel gallery (opens when a box lid is lifted) | The comics and graphic novel wall, face-out covers |
+| 21 | `assets/img/motthaven-3.jpg` | 1600 × 1067 | 3:2 | Location panel gallery (opens when a box lid is lifted) | D&D night: dice tower, character sheets and a dungeon master screen |
 | 22 | `assets/img/longtable-print-1.jpg` | 900 × 900 | 1:1 | A day at the long table · photo print lying on the table | Print lying on the long table: early afternoon, someone reading by the window |
 | 23 | `assets/img/longtable-print-2.jpg` | 900 × 900 | 1:1 | A day at the long table · photo print lying on the table | Print lying on the long table: early evening, a group laughing over cards |
 | 24 | `assets/img/longtable-print-3.jpg` | 900 × 900 | 1:1 | A day at the long table · photo print lying on the table | Print lying on the long table: closing time, chairs up, one lamp still on |
@@ -54,6 +54,6 @@
 | 41 | `assets/img/memory-4.jpg` | 800 × 800 | 1:1 | Memory wall · polaroid (also shown large when opened) | Polaroid: a D&D party in costume on Halloween |
 | 42 | `assets/img/memory-5.jpg` | 800 × 800 | 1:1 | Memory wall · polaroid (also shown large when opened) | Polaroid: someone asleep on a beanbag under an open book |
 | 43 | `assets/img/memory-6.jpg` | 800 × 800 | 1:1 | Memory wall · polaroid (also shown large when opened) | Polaroid: tournament winners holding a cardboard trophy |
-| 44 | `assets/img/private-1.jpg` | 1600 × 1067 | 1600:1067 | Birthdays & private tables · photo print | A private party at the long table, balloons tied to chair backs |
-| 45 | `assets/img/private-2.jpg` | 1600 × 1067 | 1600:1067 | Birthdays & private tables · photo print | An office team mid-game of Codenames, one person mid-shout |
+| 44 | `assets/img/private-1.jpg` | 1600 × 1067 | 3:2 | Birthdays & private tables · photo print | A private party at the long table, balloons tied to chair backs |
+| 45 | `assets/img/private-2.jpg` | 1600 × 1067 | 3:2 | Birthdays & private tables · photo print | An office team mid-game of Codenames, one person mid-shout |
 | 46 | `assets/img/footer-skyline.jpg` | 2400 × 800 | 3:1 | Footer skyline illustration | Illustration: skyline of Brooklyn, Queens and the Bronx built from game pieces and stacked books |

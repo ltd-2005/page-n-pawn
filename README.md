@@ -1,5 +1,7 @@
 # Page & Pawn
 
+**Live site: https://ltd-2005.github.io/page-n-pawn/**
+
 Single-page site for Page & Pawn, a board game and books cafe in Greenpoint (Brooklyn), Astoria (Queens) and Mott Haven (the Bronx). Plain HTML, CSS and JavaScript with no build step, so it can be served straight from GitHub Pages.
 
 ## Run it locally
@@ -18,11 +20,12 @@ python3 -m http.server 8000
 | `js/data.js` | **All content**: locations, stories, games, books, menu, staff, memories, weekly events, quiz, house rules, image slots |
 | `js/main.js` | Interactions: hero dice, story viewer, box-to-panel morph, long-table diorama, shelf, memory wall, week tabs, quiz, booking drawer, hash routing |
 | `images.md` | Manifest of all 46 image slots (generated from `js/data.js`) |
+| `image-prompts.md` | One self-contained AI image prompt per slot, with ratio, size, style and negative prompt |
 | `assets/img/` | Drop real photos here, named as in `images.md` |
 
 ## Replacing placeholder images
 
-Every image is a placeholder until a file with the matching name exists in `assets/img/`. See [images.md](images.md) for each slot's filename, size and what the photo should show. No code changes are needed.
+Every image is a placeholder until a file with the matching name exists in `assets/img/`. See [images.md](images.md) for each slot's filename, size and what the photo should show, and [image-prompts.md](image-prompts.md) for a ready-to-paste AI image-generation prompt per slot. No code changes are needed.
 
 ## Sections
 
