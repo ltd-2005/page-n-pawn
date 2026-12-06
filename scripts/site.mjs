@@ -1,0 +1,56 @@
+// Usage: node scripts/site.mjs manifest   -> rewrites images.md from js/data.js
+//        node scripts/site.mjs check      -> fails if JS doesn't parse, slot count is outside 40–50, or images.md is stale
+import fs from "node:fs";
+import vm from "node:vm";
+
+const root = new URL("..", import.meta.url).pathname;
+const read = f => fs.readFileSync(root + f, "utf8");
+const ctx = { window: {} }; ctx.window = ctx; vm.createContext(ctx);
+vm.runInContext(read("js/data.js"), ctx);
+const PP = ctx.PP;
+
+const WHERE = [
+  [/^hero/, "Hero · the open table. Once the photo is in, the drawn board, score sheet and meeple hide; the clickable book (left), cup (top right) and dice (bottom right) stay on top, so leave those areas fairly clear"],
+  [/^story-/, "Story rings · ring thumbnail and full-screen story background"],
+  [/-lid$/, "Location box lid (Three tables section)"],
+  [/^(greenpoint|astoria|motthaven)-\d/, "Location panel gallery (opens when a box lid is lifted)"],
+  [/^longtable/, "A day at the long table · photo print lying on the table"],
+  [/^setup/, "How a table works · numbered step"],
+  [/^menu/, "Menu score sheet header photo"],
+  [/^staff/, "People behind the counter · portrait card"],
+  [/^memory/, "Memory wall · polaroid (also shown large when opened)"],
+  [/^private/, "Birthdays & private tables · photo print"],
+  [/^footer/, "Footer skyline illustration"]
+];
+function manifest() {
+  const rows = Object.entries(PP.IMAGES).sort((a, b) => a[1].n - b[1].n);
+  const ratio = (w, h) => { const g = (a, b) => b ? g(b, a % b) : a; const k = g(w, h); return `${w / k}:${h / k}`; };
+  let out = `# Image manifest\n\n${rows.length} image slots. Every image on the page is a placeholder until a real file is added.\n\n`;
+  out += `**To add a photo:** save it as a JPG with the exact filename below and put it in \`assets/img/\`. The page picks it up automatically; nothing else needs to change. ` +
+    `Until a file exists, the slot shows a hatched card with its number, filename and description.\n\n` +
+    `- Sizes are the recommended export size. Larger is fine; keep the same aspect ratio, because images are cropped to fill the slot (object-fit: cover).\n` +
+    `- Aim for under 300 KB per image (JPG quality 75–80). Gallery and memory photos are lazy-loaded.\n` +
+    `- Photo direction from the brief: warm window light, slightly raised shadows, hands over boards, faces turned away or softly blurred.\n` +
+    `- To change a description, filename or size, edit \`PP.IMAGES\` in \`js/data.js\` and run \`node scripts/site.mjs manifest\`.\n\n`;
+  out += `| # | Filename | Size (px) | Ratio | Where it appears | What goes there |\n|---|---|---|---|---|---|\n`;
+  for (const [k, m] of rows) out += `| ${String(m.n).padStart(2, "0")} | \`assets/img/${k}.jpg\` | ${m.w} × ${m.h} | ${ratio(m.w, m.h)} | ${WHERE.find(([re]) => re.test(k))?.[1] || ""} | ${m.alt} |\n`;
+  return out;
+}
+
+const cmd = process.argv[2];
+if (cmd === "manifest") { fs.writeFileSync(root + "images.md", manifest()); console.log("images.md written"); }
+else if (cmd === "check") {
+  let bad = 0;
+  for (const f of ["js/data.js", "js/main.js"]) { try { new vm.Script(read(f)); } catch (e) { console.error(`✗ ${f}: ${e.message}`); bad++; } }
+  const n = Object.keys(PP.IMAGES).length;
+  const nums = Object.values(PP.IMAGES).map(m => m.n);
+  if (n < 40 || n > 50) { console.error(`✗ ${n} image slots; must be 40–50`); bad++; }
+  if (new Set(nums).size !== n) { console.error("✗ duplicate slot numbers"); bad++; }
+  if (read("images.md") !== manifest()) { console.error("✗ images.md is out of date: run node scripts/site.mjs manifest"); bad++; }
+  const html = read("index.html");
+  for (const m of html.matchAll(/data-img="([^"]+)"/g)) if (!PP.IMAGES[m[1]]) { console.error(`✗ index.html uses unknown slot ${m[1]}`); bad++; }
+  const sections = (html.match(/<section\b/g) || []).length;
+  if (sections < 10) { console.error(`✗ only ${sections} sections`); bad++; }
+  if (bad) process.exit(1);
+  console.log(`✓ scripts parse · ${n} image slots · ${sections} sections · manifest up to date`);
+} else { console.error("usage: node scripts/site.mjs manifest|check"); process.exit(2); }
