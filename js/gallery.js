@@ -113,7 +113,7 @@
   }
   function open(list, i, from) {
     items = list; origin = from; opener = document.activeElement;
-    lb.hidden = false; document.body.classList.add("locked");
+    lb.hidden = false; document.body.classList.add("locked"); window.PPSound?.play("sheet_open");
     show(i);
     lb.classList.remove("closing"); lb.classList.add("open");
     if (!reduced) {
@@ -125,6 +125,7 @@
   }
   function close() {
     if (lb.hidden || busy) return;
+    window.PPSound?.play("sheet_close");
     const done = () => { lb.hidden = true; lb.classList.remove("open", "closing"); busy = false; if ($("#panelLayer")?.hidden !== false && $("#drawerLayer")?.hidden !== false) document.body.classList.remove("locked"); opener?.focus?.({ preventScroll: true }); };
     if (reduced) return done();
     busy = true; lb.classList.add("closing");
