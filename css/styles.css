@@ -76,10 +76,20 @@ html { -webkit-text-size-adjust: 100%; }
 body {
   margin: 0; color: var(--espresso); font: 400 1.0625rem/1.6 var(--f-body);
   background-color: var(--cream);
-  background-image: var(--grain);
+  /* picnic tablecloth: terracotta gingham (two crossing low-alpha stripe sets) over a fine woven thread texture.
+     Static, tiled and scrolling with the page, so there is no repaint cost while scrolling. */
+  --check: 80px;
+  background-image:
+    var(--grain),
+    repeating-linear-gradient(0deg, rgba(43,29,22,.028) 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(90deg, rgba(43,29,22,.028) 0 1px, transparent 1px 3px),
+    linear-gradient(90deg, rgba(184,57,31,.07) 50%, transparent 50%),
+    linear-gradient(0deg, rgba(184,57,31,.07) 50%, transparent 50%);
+  background-size: auto, auto, auto, var(--check) var(--check), var(--check) var(--check);
   overflow-x: clip;
 }
-html { scrollbar-gutter: stable; }   /* the scrollbar keeps its place when a panel locks the page, so nothing behind shifts */
+html { scrollbar-gutter: stable; }
+@media (max-width: 700px) { body { --check: 56px; } }   /* the scrollbar keeps its place when a panel locks the page, so nothing behind shifts */
 body.locked { overflow: hidden; }
 img { display: block; max-width: 100%; }
 button { font: inherit; color: inherit; cursor: pointer; }
