@@ -11,7 +11,7 @@
 
 | # | Filename | Size (px) | Ratio | Where it appears | What goes there |
 |---|---|---|---|---|---|
-| 01 | `assets/img/hero-table.jpg` | 2400 × 1600 | 3:2 | Hero · the open table. Once the photo is in, the drawn board, score sheet and meeple hide; the clickable book (left), cup (top right) and dice (bottom right) stay on top, so leave those areas fairly clear | Top-down view of a cafe table mid-game: board, two coffees, dice and a stack of paperbacks |
+| 01 | `assets/img/hero-table.jpg` | 2400 × 1600 | 3:2 | Hero · the open table. Once the photo is in, the drawn board and grain hide (the score sheet and meeple drift in the page margins instead); the clickable book (left), cup (top right) and dice (bottom right) stay on top, so leave those areas fairly clear | Top-down view of a cafe table mid-game: board, two coffees, dice and a stack of paperbacks |
 | 02 | `assets/img/story-began.jpg` | 1080 × 1620 | 2:3 | Story rings · ring thumbnail and full-screen story background | Old wooden table propped up on a paperback, with a battered Carcassonne box beside it |
 | 03 | `assets/img/story-longest.jpg` | 1080 × 1620 | 2:3 | Story rings · ring thumbnail and full-screen story background | A table covered in a late-game sprawl, four empty mugs, window dark outside |
 | 04 | `assets/img/story-regulars.jpg` | 1080 × 1620 | 2:3 | Story rings · ring thumbnail and full-screen story background | A regular's hands holding a mug with their name written on masking tape |
@@ -56,4 +56,4 @@
 | 43 | `assets/img/memory-6.jpg` | 800 × 800 | 1:1 | Memory wall · polaroid (also shown large when opened) | Polaroid: tournament winners holding a cardboard trophy |
 | 44 | `assets/img/private-1.jpg` | 1600 × 1067 | 3:2 | Birthdays & private tables · photo print | A private party at the long table, balloons tied to chair backs |
 | 45 | `assets/img/private-2.jpg` | 1600 × 1067 | 3:2 | Birthdays & private tables · photo print | An office team mid-game of Codenames, one person mid-shout |
-| 46 | `assets/img/footer-skyline.jpg` | 2400 × 800 | 3:1 | Footer skyline illustration | Illustration: skyline of Brooklyn, Queens and the Bronx built from game pieces and stacked books |
+| 46 | `assets/img/footer-skyline.jpg` | 2400 × 800 | 3:1 | Footer · wide dusk photo above the contact details | Dusk over the East River: rooftops of Brooklyn, Queens and the Bronx with warm lit cafe windows glowing in the foreground |

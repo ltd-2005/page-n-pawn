@@ -19,6 +19,7 @@ python3 -m http.server 8000
 | `css/styles.css` | Palette, type, textures and every component style |
 | `js/data.js` | **All content**: locations, stories, games, books, menu, staff, memories, weekly events, quiz, house rules, image slots |
 | `js/main.js` | Interactions: hero dice, story viewer, box-to-panel morph, long-table diorama, shelf, memory wall, week tabs, quiz, booking drawer, hash routing |
+| `js/decor.js` + `css/decor.css` | The hand-drawn game pieces (meeple, dice, pawn, cup, book, card, tag) as slow-drifting decorations in the page margins. Aria-hidden, paused off screen, static with reduced motion, hidden on phones |
 | `images.md` | Manifest of all 46 image slots (generated from `js/data.js`) |
 | `image-prompts.md` | One self-contained AI image prompt per slot, with ratio, size, style and negative prompt |
 | `assets/img/` | Drop real photos here, named as in `images.md` |

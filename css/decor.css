@@ -1,0 +1,19 @@
+/* Drifting game-piece decorations (see js/decor.js). Sit behind content, in the page margins. */
+.has-decor { isolation: isolate; }
+.decor { position: absolute; inset: 0; z-index: -1; overflow: clip; pointer-events: none; }
+.dc { position: absolute; top: var(--top); width: var(--s); aspect-ratio: 1; opacity: .8; rotate: var(--r);
+  filter: drop-shadow(3px 6px 5px rgba(43,29,22,.22)); animation: dc-a 11s ease-in-out var(--d) infinite alternate; animation-play-state: paused; }
+.dc svg { display: block; width: 100%; height: 100%; }
+.dc-l { left: clamp(.4rem, 2.2vw, 2.4rem); } .dc-r { right: clamp(.4rem, 2.2vw, 2.4rem); }
+.decor.on .dc { animation-play-state: running; }
+.dc-b { animation-name: dc-b; animation-duration: 14s; }
+.dc-c { animation-name: dc-c; animation-duration: 17s; }
+@keyframes dc-a { from { transform: translate(0, -10px) rotate(-5deg); } to { transform: translate(8px, 14px) rotate(6deg); } }
+@keyframes dc-b { from { transform: translate(-6px, 8px) rotate(8deg) scale(1); } 50% { transform: translate(6px, -12px) rotate(-4deg) scale(1.05); } to { transform: translate(-2px, 14px) rotate(10deg) scale(1); } }
+@keyframes dc-c { from { transform: translate(0, 12px) rotate(4deg); } to { transform: translate(-8px, -14px) rotate(-8deg); } }
+/* In the margins only: hide where there is no margin to speak of */
+@media (max-width: 900px) { .dc { opacity: .45; scale: .75; } }
+@media (max-width: 640px) { .decor { display: none; } }
+@media (prefers-reduced-motion: reduce) { .dc { animation: none !important; } }
+/* Sections narrower than the viewport (hero, private tables) still get margin decorations at the screen edges */
+.hero > .decor, .private > .decor { inset: 0 auto; left: 50%; width: 100vw; translate: -50% 0; }
