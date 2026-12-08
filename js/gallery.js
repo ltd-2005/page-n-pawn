@@ -38,7 +38,7 @@
   if (grid) {
     grid.innerHTML = ORDER.map(k => {
       const tags = tagsOf(k), m = IM[k];
-      return `<button class="pw-tile t-${sizeOf(k)}" data-key="${k}" data-tags="${esc(tags.join("|"))}" aria-label="View photo ${m.n}: ${esc(m.alt)}">${ph(k)}<span class="pw-cap"><b>${esc(tags[0] || "Page & Pawn")}</b><span>#${String(m.n).padStart(2, "0")}</span></span></button>`;
+      return `<button class="pw-tile t-${sizeOf(k)}" data-key="${k}" data-tags="${esc(tags.join("|"))}" aria-label="View photo ${m.n}, ${esc(m.alt)}">${ph(k)}<span class="pw-cap"><b>${esc(tags[0] || "Page & Pawn")}</b><span>#${String(m.n).padStart(2, "0")}</span></span></button>`;
     }).join("");
     $("#pwFilters").innerHTML = FILTERS.map(f => `<button class="token" aria-pressed="${f === "All"}" data-pf="${esc(f)}">${esc(f)}</button>`).join("");
 
