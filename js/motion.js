@@ -39,7 +39,7 @@
 
   /* ---------- reveals ---------- */
   const RV = [
-    [".section-head", "head"], [".rings li", "pop"], [".shelf-tools", "rise"], [".bookcase", "wipe"], [".boxes .box", "lid"],
+    [".section-head", "head"], [".pw-tools", "rise"], [".pw-wrap", "wipe"], [".rings li", "pop"], [".shelf-tools", "rise"], [".bookcase", "wipe"], [".boxes .box", "lid"],
     [".setup li", "step"], [".sheet", "fan"], [".team-photo", "mask"], [".person", "tilt"], [".memories .tokens", "rise"], ["#cork", "wipe"],
     [".chalk", "board"], [".quiz-card", "card"], [".private-media .print", "fly"], [".private-copy", "slide"], [".rules-list .rule", "line"],
     [".skyline", "mask"], [".footer-inner", "rise"], [".menu-note, .shelf-empty", "rise"]
@@ -76,8 +76,8 @@
   /* ---------- pointer reactions ---------- */
   const hero = $(".hero"), table = $("#heroTable"), objs = $$(".obj[data-depth]", table);
   const stamp = $(".stamp-text");
-  const HOSTS = ".sheet, .event, .person-front, .box-lid, .team-photo, .chalk, .quiz-card, .mem-polaroid, .setup li, .print";
-  const PZ = ".sheet, .person-front, .box-lid, .team-photo, .setup li, .mem-polaroid, .print";
+  const HOSTS = ".pw-tile, .sheet, .event, .person-front, .box-lid, .team-photo, .chalk, .quiz-card, .mem-polaroid, .setup li, .print";
+  const PZ = ".pw-tile, .sheet, .person-front, .box-lid, .team-photo, .setup li, .mem-polaroid, .print";
   const MAGNETS = ".hero-cta .btn, .mast-actions .btn, .private-copy .btn, .footer .btn, .loc-actions .btn";
   $$(".hero-cta .btn, .mast-actions .btn, .private-copy .btn").forEach(b => b.setAttribute("data-magnet", ""));
   const magnets = $$(MAGNETS), dcs = $$(".decor .dc");
