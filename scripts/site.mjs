@@ -10,7 +10,7 @@ vm.runInContext(read("js/data.js"), ctx);
 const PP = ctx.PP;
 
 const WHERE = [
-  [/^hero/, "Hero · the open table. Once the photo is in, the drawn board, score sheet and meeple hide; the clickable book (left), cup (top right) and dice (bottom right) stay on top, so leave those areas fairly clear"],
+  [/^hero/, "Hero · the open table. Once the photo is in, the drawn board and grain hide (the score sheet and meeple drift in the page margins instead); the clickable book (left), cup (top right) and dice (bottom right) stay on top, so leave those areas fairly clear"],
   [/^story-/, "Story rings · ring thumbnail and full-screen story background"],
   [/-lid$/, "Location box lid (Three tables section)"],
   [/^(greenpoint|astoria|motthaven)-\d/, "Location panel gallery (opens when a box lid is lifted)"],
@@ -20,7 +20,7 @@ const WHERE = [
   [/^staff/, "People behind the counter · portrait card"],
   [/^memory/, "Memory wall · polaroid (also shown large when opened)"],
   [/^private/, "Birthdays & private tables · photo print"],
-  [/^footer/, "Footer skyline illustration"]
+  [/^footer/, "Footer · wide dusk photo above the contact details"]
 ];
 function manifest() {
   const rows = Object.entries(PP.IMAGES).sort((a, b) => a[1].n - b[1].n);

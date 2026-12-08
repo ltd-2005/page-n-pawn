@@ -59,7 +59,7 @@ PP.IMAGES = {
   "private-1":         { n: 44, w: 1600, h: 1067, alt: "A private party at the long table, balloons tied to chair backs" },
   "private-2":         { n: 45, w: 1600, h: 1067, alt: "An office team mid-game of Codenames, one person mid-shout" },
 
-  "footer-skyline":    { n: 46, w: 2400, h: 800,  alt: "Illustration: skyline of Brooklyn, Queens and the Bronx built from game pieces and stacked books" }
+  "footer-skyline":    { n: 46, w: 2400, h: 800,  alt: "Dusk over the East River: rooftops of Brooklyn, Queens and the Bronx with warm lit cafe windows glowing in the foreground" }
 };
 
 /* ---------- Locations ---------- */
