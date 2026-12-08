@@ -470,7 +470,7 @@ $("#days").addEventListener("keydown", e => {
 });
 $("#events").addEventListener("click", e => {
   const t = e.target.closest("[data-ev]");
-  if (t) { const ev = t.closest(".event"); const open = ev.classList.toggle("open"); t.setAttribute("aria-expanded", open); if (open) history.replaceState(null, "", "#event-" + t.dataset.ev); }
+  if (t) { const ev = t.closest(".event"); const open = PP.exclusive(t, ev, [...ev.parentElement.children], ".ev-toggle"); if (open) history.replaceState(null, "", "#event-" + t.dataset.ev); }
   const c = e.target.closest("[data-ics]"); if (c) downloadICS(c.dataset.ics);
 });
 onRoute("event-", id => {
@@ -536,7 +536,7 @@ quizRender();
 /* ================= 13. HOUSE RULES ================= */
 $("#rulesList").innerHTML = PP.RULES.map(([q, a], i) => `<div class="rule"><button aria-expanded="false" aria-controls="ans-${i}" id="q-${i}"><span class="n">${i + 1}.</span><span>${esc(q)}</span><span class="pm" aria-hidden="true"></span></button>
   <div class="ans" id="ans-${i}" role="region" aria-labelledby="q-${i}"><div><p>${esc(a)}</p></div></div></div>`).join("");
-$("#rulesList").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const r = b.parentElement; const o = r.classList.toggle("open"); b.setAttribute("aria-expanded", o); });
+$("#rulesList").addEventListener("click", e => { const b = e.target.closest("button"); if (!b) return; const r = b.parentElement; PP.exclusive(b, r, [...r.parentElement.children], "button"); });
 
 /* ================= FOOTER ================= */
 $("#footerLocs").innerHTML = PP.LOCATIONS.map(l => `<div><b><span class="dot dot-${l.id}"></span>${l.name}</b><p>${esc(l.address)}</p><p>${l.phone}</p></div>`).join("");

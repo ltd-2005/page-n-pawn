@@ -68,7 +68,7 @@
   /* ---------- expanders (packages) ---------- */
   document.addEventListener("click", e => {
     const b = e.target.closest(".xp-btn"); if (!b) return;
-    const open = b.parentElement.classList.toggle("open"); b.setAttribute("aria-expanded", open);
+    const li = b.parentElement; PP.exclusive(b, li, [...li.parentElement.children], ".xp-btn");
   });
 
   if (reduced || !fine) return;
