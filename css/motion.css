@@ -141,3 +141,29 @@
   .hero-table { transform: none !important; }
   .setup li:hover .num { rotate: none; }
 }
+
+/* ---------- Card tilt: the whole card leans toward the pointer as one rigid piece (js/motion.js sets --rx and --ry) ----------
+   Only cards: tales, location boxes, menu sheets, staff cards, events, setup steps. Buttons, chips and tabs never lean.
+   Lifts use the individual translate property, so tilt owns transform alone. No light follows the pointer. */
+.tale, .box, .sheet, .person, .event, .setup li {
+  --tt: transform .75s var(--ease-out);
+  transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+}
+.sheet { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) rotate(var(--rot, 0deg)); }
+.box { transform: perspective(1100px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); }
+.tale.tilting, .box.tilting, .sheet.tilting, .person.tilting, .event.tilting, .setup li.tilting { --tt: transform .16s ease-out; }
+.tale.snap, .box.snap, .sheet.snap, .person.snap, .event.snap, .setup li.snap { --tt: transform .12s ease-out; }
+.tale { transition: translate .5s var(--pop), box-shadow .2s var(--ease-out), var(--tt); }
+.box { transition: var(--tt); }
+.sheet { transition: translate .5s var(--pop), box-shadow .2s var(--ease-out), filter .45s, opacity .45s, var(--tt); }
+@media (hover: hover) {
+  .sheet:hover { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) rotate(var(--rot, 0deg)); translate: 0 -5px; }
+}
+.person { transition: var(--tt); }
+.event { transition: background-color .3s, translate .5s var(--pop), box-shadow .2s var(--ease-out), filter .4s, opacity .4s, var(--tt); }
+.setup li { transition: filter .4s, opacity .4s, var(--tt); }
+.event.open { --rx: 0deg !important; --ry: 0deg !important; }
+@media (prefers-reduced-motion: reduce) {
+  .tale, .sheet, .person, .event, .setup li { transform: none; }
+  .sheet { transform: rotate(var(--rot, 0deg)); }
+}
