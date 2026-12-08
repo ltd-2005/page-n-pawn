@@ -493,6 +493,9 @@ body[data-accent="mustard"] .loc-hero { color: var(--espresso); }
 .menu-note { width: var(--wrap); margin: 1.8rem auto 0; text-align: center; }
 
 /* ---------- 8. People ---------- */
+.team-photo { width: var(--wrap); margin: 0 auto 2.4rem; background: #fff; padding: 10px 10px 14px; box-shadow: var(--shadow-2); border-radius: 3px; transform: rotate(-.4deg); }
+.team-photo .ph { aspect-ratio: 2/1; max-height: 460px; width: 100%; }
+.team-photo figcaption { margin: .7rem .2rem 0; font: 600 1rem/1.2 var(--f-display); color: var(--ink-soft); }
 .staff { width: var(--wrap); margin: 0 auto; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem 1.6rem; }
 @media (max-width: 900px) { .staff { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width: 520px) { .staff { grid-template-columns: 1fr; } }

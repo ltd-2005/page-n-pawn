@@ -20,7 +20,7 @@ python3 -m http.server 8000
 | `js/data.js` | **All content**: locations, stories, games, books, menu, staff, memories, weekly events, quiz, house rules, image slots |
 | `js/main.js` | Interactions: hero dice, story viewer, box-to-panel morph, long-table diorama, shelf, memory wall, week tabs, quiz, booking drawer, hash routing |
 | `js/decor.js` + `css/decor.css` | The hand-drawn game pieces (meeple, dice, pawn, cup, book, card, tag) as slow-drifting decorations in the page margins. Aria-hidden, paused off screen, static with reduced motion, hidden on phones |
-| `images.md` | Manifest of all 46 image slots (generated from `js/data.js`) |
+| `images.md` | Manifest of all 47 image slots (generated from `js/data.js`) |
 | `image-prompts.md` | One self-contained AI image prompt per slot, with ratio, size, style and negative prompt |
 | `assets/img/` | Drop real photos here, named as in `images.md` |
 
@@ -37,7 +37,7 @@ Every image is a placeholder until a file with the matching name exists in `asse
 5. The shelf (filterable books and games, pull-out cards, Surprise me double bill)
 6. How a table works (rulebook setup steps)
 7. Menu (score-sheet cards)
-8. The people behind the counter (flip cards)
+8. The people behind the counter (one wide team photo, then flip cards showing each person's workspace)
 9. The memory wall (cork board, filters, pin your own memory)
 10. This week at the tables (chalkboard day tabs, event details, add to calendar)
 11. Pick your night (three-question quiz)
@@ -53,6 +53,10 @@ Opened items update the URL hash, so they can be linked directly: `#table-astori
 ## Checks
 
 `node scripts/site.mjs check` runs in CI on every pull request: scripts must parse, image slots must stay between 40 and 50, `images.md` must match `js/data.js`, and the page must keep at least 10 sections. After editing image slots, run `node scripts/site.mjs manifest`.
+
+## Photo rule: no faces
+
+No photo on the site shows a face. No portraits, and no blurring or pixelating as a workaround. People appear only as hands, as one or two small figures far away or facing away (four slots), and in one team photo where everyone faces away (`staff-team`). The staff cards show each person's workspace instead of a portrait. `image-prompts.md` tags every slot with what it may show.
 
 ## Notes
 

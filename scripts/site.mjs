@@ -17,7 +17,8 @@ const WHERE = [
   [/^longtable/, "A day at the long table · photo print lying on the table"],
   [/^setup/, "How a table works · numbered step"],
   [/^menu/, "Menu score sheet header photo"],
-  [/^staff/, "People behind the counter · portrait card"],
+  [/^staff-team/, "People behind the counter · wide photo of the whole crew at work, above the cards (the one photo with several people, all facing away)"],
+  [/^staff/, "People behind the counter · card showing that person's workspace, no people in frame"],
   [/^memory/, "Memory wall · polaroid (also shown large when opened)"],
   [/^private/, "Birthdays & private tables · photo print"],
   [/^footer/, "Footer · wide dusk photo above the contact details"]
@@ -30,7 +31,7 @@ function manifest() {
     `Until a file exists, the slot shows a hatched card with its number, filename and description.\n\n` +
     `- Sizes are the recommended export size. Larger is fine; keep the same aspect ratio, because images are cropped to fill the slot (object-fit: cover).\n` +
     `- Aim for under 300 KB per image (JPG quality 75–80). Gallery and memory photos are lazy-loaded.\n` +
-    `- Photo direction from the brief: warm window light, slightly raised shadows, hands over boards, faces turned away or softly blurred.\n` +
+    `- Photo direction from the brief: warm window light, slightly raised shadows, hands over boards. No faces anywhere: no portraits, no blurring. People appear only as hands, or far away or facing away (at most 1 to 2 per photo, in a handful of slots), plus one team photo with everyone facing away.\n` +
     `- To change a description, filename or size, edit \`PP.IMAGES\` in \`js/data.js\` and run \`node scripts/site.mjs manifest\`.\n\n`;
   out += `| # | Filename | Size (px) | Ratio | Where it appears | What goes there |\n|---|---|---|---|---|---|\n`;
   for (const [k, m] of rows) out += `| ${String(m.n).padStart(2, "0")} | \`assets/img/${k}.jpg\` | ${m.w} × ${m.h} | ${ratio(m.w, m.h)} | ${WHERE.find(([re]) => re.test(k))?.[1] || ""} | ${m.alt} |\n`;

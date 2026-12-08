@@ -3,38 +3,38 @@
 
 window.PP = {};
 
-/* ---------- Image slots (46) ---------- */
+/* ---------- Image slots (47) ---------- */
 PP.IMAGES = {
   "hero-table":        { n: 1,  w: 2400, h: 1600, alt: "Top-down view of a cafe table mid-game: board, two coffees, dice and a stack of paperbacks" },
 
   "story-began":       { n: 2,  w: 1080, h: 1620, alt: "Old wooden table propped up on a paperback, with a battered Carcassonne box beside it" },
   "story-longest":     { n: 3,  w: 1080, h: 1620, alt: "A table covered in a late-game sprawl, four empty mugs, window dark outside" },
-  "story-regulars":    { n: 4,  w: 1080, h: 1620, alt: "A regular's hands holding a mug with their name written on masking tape" },
-  "story-shelf":       { n: 5,  w: 1080, h: 1620, alt: "Behind the counter: game boxes stacked floor to ceiling, a ladder leaning on them" },
+  "story-regulars":    { n: 4,  w: 1080, h: 1620, alt: "Weathered hands around a mug with a name written on masking tape, a paperback beside it" },
+  "story-shelf":       { n: 5,  w: 1080, h: 1620, alt: "Behind the counter: game boxes stacked floor to ceiling, a ladder leaning on them, one hand reaching up for a box" },
   "story-meeple":      { n: 6,  w: 1080, h: 1620, alt: "A single wooden meeple on a plate next to half a croissant" },
   "story-children":    { n: 7,  w: 1080, h: 1620, alt: "Small hands placing tiles on a low table, crayons scattered" },
   "story-staffpicks":  { n: 8,  w: 1080, h: 1620, alt: "A staff member's handwritten pick card tucked into a book" },
   "story-thisweek":    { n: 9,  w: 1080, h: 1620, alt: "Chalkboard by the door with this week's events written out" },
 
   "greenpoint-lid":    { n: 10, w: 1200, h: 900,  alt: "Greenpoint storefront: tall print-shop windows, painted sign, bikes outside" },
-  "greenpoint-1":      { n: 11, w: 1600, h: 1067, alt: "The long communal table in Greenpoint under hanging lamps" },
+  "greenpoint-1":      { n: 11, w: 1600, h: 1067, alt: "The long communal table in Greenpoint under hanging lamps, one reader far down the table seen from behind" },
   "greenpoint-2":      { n: 12, w: 1600, h: 1067, alt: "Old letterpress drawers on the wall now holding game pieces" },
-  "greenpoint-3":      { n: 13, w: 1600, h: 1067, alt: "Two people playing a strategy game by the tall window" },
-  "astoria-lid":       { n: 14, w: 1200, h: 900,  alt: "Astoria corner storefront with green awning and window seats" },
-  "astoria-1":         { n: 15, w: 1600, h: 1067, alt: "The back garden with string lights and picnic tables" },
-  "astoria-2":         { n: 16, w: 1600, h: 1067, alt: "Family-game shelf with a child reaching for a box" },
-  "astoria-3":         { n: 17, w: 1600, h: 1067, alt: "Saturday tournament: several tables, a score board on an easel" },
+  "greenpoint-3":      { n: 13, w: 1600, h: 1067, alt: "Two small figures seen from behind, playing a strategy game at a table by the tall window" },
+  "astoria-lid":       { n: 14, w: 1200, h: 900,  alt: "Astoria corner storefront with green awning and empty window seats" },
+  "astoria-1":         { n: 15, w: 1600, h: 1067, alt: "The back garden with string lights and picnic tables, a family game left mid-play" },
+  "astoria-2":         { n: 16, w: 1600, h: 1067, alt: "Family-game shelf with a child's hand reaching up for a box" },
+  "astoria-3":         { n: 17, w: 1600, h: 1067, alt: "Saturday tournament: tables laid out with chips and cards, a bracket on an easel, a cardboard trophy" },
   "motthaven-lid":     { n: 18, w: 1200, h: 900,  alt: "Mott Haven brick warehouse entrance with a warm lit doorway" },
-  "motthaven-1":       { n: 19, w: 1600, h: 1067, alt: "Low-lit booths along an exposed brick wall" },
-  "motthaven-2":       { n: 20, w: 1600, h: 1067, alt: "The comics and graphic novel wall, face-out covers" },
+  "motthaven-1":       { n: 19, w: 1600, h: 1067, alt: "Low-lit booths along an exposed brick wall, one reader in the far booth seen from behind" },
+  "motthaven-2":       { n: 20, w: 1600, h: 1067, alt: "The comics and graphic novel wall, face-out covers, an armchair and floor lamp in front" },
   "motthaven-3":       { n: 21, w: 1600, h: 1067, alt: "D&D night: dice tower, character sheets and a dungeon master screen" },
 
-  "longtable-print-1": { n: 22, w: 900,  h: 900,  alt: "Print lying on the long table: early afternoon, someone reading by the window" },
-  "longtable-print-2": { n: 23, w: 900,  h: 900,  alt: "Print lying on the long table: early evening, a group laughing over cards" },
+  "longtable-print-1": { n: 22, w: 900,  h: 900,  alt: "Print lying on the long table: early afternoon, a reader far down the table by the window, seen from behind" },
+  "longtable-print-2": { n: 23, w: 900,  h: 900,  alt: "Print lying on the long table: early evening, hands over a spread of word cards, drinks beside them" },
   "longtable-print-3": { n: 24, w: 900,  h: 900,  alt: "Print lying on the long table: closing time, chairs up, one lamp still on" },
 
-  "setup-1":           { n: 25, w: 1200, h: 900,  alt: "Host greeting a couple at the door and pointing to a free table" },
-  "setup-2":           { n: 26, w: 1200, h: 900,  alt: "A game librarian pulling a box down from the wall" },
+  "setup-1":           { n: 25, w: 1200, h: 900,  alt: "A free table by the window with a small reserved card, coats on hooks by the door" },
+  "setup-2":           { n: 26, w: 1200, h: 900,  alt: "A game box being lifted down from the wall and passed from one hand to another" },
   "setup-3":           { n: 27, w: 1200, h: 900,  alt: "Coffee and a slice of cake being set down beside a game in progress" },
   "setup-4":           { n: 28, w: 1200, h: 900,  alt: "A box being packed up carefully, pieces bagged, lid going back on" },
 
@@ -42,22 +42,23 @@ PP.IMAGES = {
   "menu-bakes":        { n: 30, w: 1200, h: 1200, alt: "Pastry board: morning buns, a slab of olive oil cake, cookies" },
   "menu-plates":       { n: 31, w: 1200, h: 1200, alt: "Grilled cheese and tomato soup next to a hand of cards" },
 
-  "staff-ines":        { n: 32, w: 900,  h: 1125, alt: "Portrait of Ines, co-founder, at the Greenpoint counter" },
-  "staff-teddy":       { n: 33, w: 900,  h: 1125, alt: "Portrait of Teddy, co-founder, with a toolbox and a game box" },
-  "staff-rosa":        { n: 34, w: 900,  h: 1125, alt: "Portrait of Rosa, Mott Haven manager, behind a DM screen" },
-  "staff-yiannis":     { n: 35, w: 900,  h: 1125, alt: "Portrait of Yiannis, Astoria manager, in the garden" },
-  "staff-priya":       { n: 36, w: 900,  h: 1125, alt: "Portrait of Priya, head barista, pouring latte art" },
-  "staff-marcus":      { n: 37, w: 900,  h: 1125, alt: "Portrait of Marcus, game librarian, counting pieces at a workbench" },
+  "staff-ines":        { n: 32, w: 900,  h: 1125, alt: "Ines's corner of the Greenpoint counter: a stack of books, reading glasses, a mug and a bookmarked paperback" },
+  "staff-teddy":       { n: 33, w: 900,  h: 1125, alt: "Teddy's workbench: a battered toolbox, chair parts, wood glue and a game box" },
+  "staff-rosa":        { n: 34, w: 900,  h: 1125, alt: "Rosa's game-master screen, a handful of dice, a campaign notebook and a mug at the Mott Haven booth" },
+  "staff-yiannis":     { n: 35, w: 900,  h: 1125, alt: "Yiannis's stopwatch and whistle on a lanyard, resting on a picnic table in the Astoria garden" },
+  "staff-priya":       { n: 36, w: 900,  h: 1125, alt: "Priya's espresso station: a milk pitcher, a freshly poured latte with a rosetta and a stack of cups" },
+  "staff-marcus":      { n: 37, w: 900,  h: 1125, alt: "Marcus's sorting tray of tiny wooden game pieces at a workbench, his glasses beside it" },
+  "staff-team":        { n: 47, w: 1800, h: 900,  alt: "The Page & Pawn crew working together at the counter and the game wall, seen from behind" },
 
-  "memory-1":          { n: 38, w: 800,  h: 800,  alt: "Polaroid: a couple on their first date over a Catan board" },
-  "memory-2":          { n: 39, w: 800,  h: 800,  alt: "Polaroid: a birthday table with a cake shaped like a d20" },
-  "memory-3":          { n: 40, w: 800,  h: 800,  alt: "Polaroid: grandmother and grandson playing Kingdomino in the garden" },
-  "memory-4":          { n: 41, w: 800,  h: 800,  alt: "Polaroid: a D&D party in costume on Halloween" },
-  "memory-5":          { n: 42, w: 800,  h: 800,  alt: "Polaroid: someone asleep on a beanbag under an open book" },
-  "memory-6":          { n: 43, w: 800,  h: 800,  alt: "Polaroid: tournament winners holding a cardboard trophy" },
+  "memory-1":          { n: 38, w: 800,  h: 800,  alt: "Polaroid: a first-date Catan board between two lattes, two hands reaching for the same piece" },
+  "memory-2":          { n: 39, w: 800,  h: 800,  alt: "Polaroid: a birthday table with a cake shaped like a d20, party hats and character sheets" },
+  "memory-3":          { n: 40, w: 800,  h: 800,  alt: "Polaroid: a small tile game mid-play on a garden picnic table, a cardigan on one chair and two lemonades" },
+  "memory-4":          { n: 41, w: 800,  h: 800,  alt: "Polaroid: a Halloween D&D table with a wizard hat, cardboard armour and a ukulele left on the chairs" },
+  "memory-5":          { n: 42, w: 800,  h: 800,  alt: "Polaroid: a dented corduroy beanbag with an open book face-down and a mug on the floor" },
+  "memory-6":          { n: 43, w: 800,  h: 800,  alt: "Polaroid: a glittery cardboard trophy on a table among gem-shaped poker chips" },
 
-  "private-1":         { n: 44, w: 1600, h: 1067, alt: "A private party at the long table, balloons tied to chair backs" },
-  "private-2":         { n: 45, w: 1600, h: 1067, alt: "An office team mid-game of Codenames, one person mid-shout" },
+  "private-1":         { n: 44, w: 1600, h: 1067, alt: "A private party table at the long table, balloons tied to chair backs, cake and mezze laid out" },
+  "private-2":         { n: 45, w: 1600, h: 1067, alt: "A team-night table set up for Codenames: a grid of word cards, lanyards and bags on the chairs" },
 
   "footer-skyline":    { n: 46, w: 2400, h: 800,  alt: "Dusk over the East River: rooftops of Brooklyn, Queens and the Bronx with warm lit cafe windows glowing in the foreground" }
 };
