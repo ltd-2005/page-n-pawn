@@ -11,55 +11,55 @@
 - **No faces, anywhere.** No portraits, no selfies, and no blurring or pixelating of faces as a workaround: a face is simply never in frame. The People column below says what each slot may show. Hands are fine; at most four slots show one or two people, and only far away or from behind; exactly one slot (47) shows the team, all facing away. If a generated image shows a face, regenerate it rather than blurring it.
 - People are invented. Do not use real people's names or likenesses.
 
-| # | Filename | Ratio | Size | People |
-|---|---|---|---|---|
-| 01 | `hero-table.jpg` | 3:2 | 2400 × 1600 | None |
-| 02 | `story-began.jpg` | 2:3 | 1080 × 1620 | None |
-| 03 | `story-longest.jpg` | 2:3 | 1080 × 1620 | Hands only |
-| 04 | `story-regulars.jpg` | 2:3 | 1080 × 1620 | Hands only |
-| 05 | `story-shelf.jpg` | 2:3 | 1080 × 1620 | Hands only |
-| 06 | `story-meeple.jpg` | 2:3 | 1080 × 1620 | None |
-| 07 | `story-children.jpg` | 2:3 | 1080 × 1620 | Hands only |
-| 08 | `story-staffpicks.jpg` | 2:3 | 1080 × 1620 | None |
-| 09 | `story-thisweek.jpg` | 2:3 | 1080 × 1620 | None |
-| 10 | `greenpoint-lid.jpg` | 4:3 | 1200 × 900 | None |
-| 11 | `greenpoint-1.jpg` | 3:2 | 1600 × 1067 | 1–2 people, far away or facing away |
-| 12 | `greenpoint-2.jpg` | 3:2 | 1600 × 1067 | None |
-| 13 | `greenpoint-3.jpg` | 3:2 | 1600 × 1067 | 1–2 people, far away or facing away |
-| 14 | `astoria-lid.jpg` | 4:3 | 1200 × 900 | None |
-| 15 | `astoria-1.jpg` | 3:2 | 1600 × 1067 | None |
-| 16 | `astoria-2.jpg` | 3:2 | 1600 × 1067 | Hands only |
-| 17 | `astoria-3.jpg` | 3:2 | 1600 × 1067 | None |
-| 18 | `motthaven-lid.jpg` | 4:3 | 1200 × 900 | None |
-| 19 | `motthaven-1.jpg` | 3:2 | 1600 × 1067 | 1–2 people, far away or facing away |
-| 20 | `motthaven-2.jpg` | 3:2 | 1600 × 1067 | None |
-| 21 | `motthaven-3.jpg` | 3:2 | 1600 × 1067 | Hands only |
-| 22 | `longtable-print-1.jpg` | 1:1 | 900 × 900 | 1–2 people, far away or facing away |
-| 23 | `longtable-print-2.jpg` | 1:1 | 900 × 900 | Hands only |
-| 24 | `longtable-print-3.jpg` | 1:1 | 900 × 900 | None |
-| 25 | `setup-1.jpg` | 4:3 | 1200 × 900 | None |
-| 26 | `setup-2.jpg` | 4:3 | 1200 × 900 | Hands only |
-| 27 | `setup-3.jpg` | 4:3 | 1200 × 900 | Hands only |
-| 28 | `setup-4.jpg` | 4:3 | 1200 × 900 | Hands only |
-| 29 | `menu-drinks.jpg` | 1:1 | 1200 × 1200 | None |
-| 30 | `menu-bakes.jpg` | 1:1 | 1200 × 1200 | None |
-| 31 | `menu-plates.jpg` | 1:1 | 1200 × 1200 | None |
-| 32 | `staff-ines.jpg` | 4:5 | 900 × 1125 | None |
-| 33 | `staff-teddy.jpg` | 4:5 | 900 × 1125 | None |
-| 34 | `staff-rosa.jpg` | 4:5 | 900 × 1125 | None |
-| 35 | `staff-yiannis.jpg` | 4:5 | 900 × 1125 | None |
-| 36 | `staff-priya.jpg` | 4:5 | 900 × 1125 | None |
-| 37 | `staff-marcus.jpg` | 4:5 | 900 × 1125 | None |
-| 38 | `memory-1.jpg` | 1:1 | 800 × 800 | Hands only |
-| 39 | `memory-2.jpg` | 1:1 | 800 × 800 | Hands only |
-| 40 | `memory-3.jpg` | 1:1 | 800 × 800 | None |
-| 41 | `memory-4.jpg` | 1:1 | 800 × 800 | None |
-| 42 | `memory-5.jpg` | 1:1 | 800 × 800 | None |
-| 43 | `memory-6.jpg` | 1:1 | 800 × 800 | None |
-| 44 | `private-1.jpg` | 3:2 | 1600 × 1067 | None |
-| 45 | `private-2.jpg` | 3:2 | 1600 × 1067 | None |
-| 46 | `footer-skyline.jpg` | 3:1 | 2400 × 800 | None |
-| 47 | `staff-team.jpg` | 2:1 | 1800 × 900 | Team, all facing away |
+| # | Filename | Ratio | Size | People | What it shows |
+|---|---|---|---|---|---|
+| 01 | `hero-table.jpg` | 3:2 | 2400 × 1600 | None | Top-down walnut table with a half-played board game, pawns and a score pad; clear wood around the edges. |
+| 02 | `story-began.jpg` | 2:3 | 1080 × 1620 | None | A wobbly kitchen table propped on a library hardback, a battered tile game box beside it. |
+| 03 | `story-longest.jpg` | 2:3 | 1080 × 1620 | Hands only | Late-game sprawl of cards and tokens, four empty mugs, a dark window behind. |
+| 04 | `story-regulars.jpg` | 2:3 | 1080 × 1620 | Hands only | Weathered hands around a mug with a masking-tape name, a paperback and a small board game. |
+| 05 | `story-shelf.jpg` | 2:3 | 1080 × 1620 | Hands only | Floor-to-ceiling wall of game boxes, a library ladder, one hand reaching for a box. |
+| 06 | `story-meeple.jpg` | 2:3 | 1080 × 1620 | None | A single blue meeple on a plate next to a torn-open croissant. |
+| 07 | `story-children.jpg` | 2:3 | 1080 × 1620 | Hands only | Small hands placing tiles on a low table, crayons and a picture book around. |
+| 08 | `story-staffpicks.jpg` | 2:3 | 1080 × 1620 | None | A handwritten pick card tucked into an open paperback beside a latte. |
+| 09 | `story-thisweek.jpg` | 2:3 | 1080 × 1620 | None | A chalkboard by the door covered in chalk scribbles of this week's events. |
+| 10 | `greenpoint-lid.jpg` | 4:3 | 1200 × 900 | None | Greenpoint storefront: tall steel windows glowing, bikes outside, golden hour. |
+| 11 | `greenpoint-1.jpg` | 3:2 | 1600 × 1067 | 1–2 people, far away or facing away | Long communal table under hanging lamps, one reader tiny and far away, seen from behind. |
+| 12 | `greenpoint-2.jpg` | 3:2 | 1600 × 1067 | None | Old letterpress type drawers on brick, now holding wooden game pieces. |
+| 13 | `greenpoint-3.jpg` | 3:2 | 1600 × 1067 | 1–2 people, far away or facing away | Two small figures seen from behind playing a strategy game by the tall window. |
+| 14 | `astoria-lid.jpg` | 4:3 | 1200 × 900 | None | Astoria corner cafe with a green awning and empty window seats. |
+| 15 | `astoria-1.jpg` | 3:2 | 1600 × 1067 | None | Back garden at dusk with string lights, picnic tables and a family game left mid-play. |
+| 16 | `astoria-2.jpg` | 3:2 | 1600 × 1067 | Hands only | Family-game shelf sorted by age, a child's hand reaching up for a box. |
+| 17 | `astoria-3.jpg` | 3:2 | 1600 × 1067 | None | Tournament tables laid out with chips and cards, a bracket on an easel, a cardboard trophy. |
+| 18 | `motthaven-lid.jpg` | 4:3 | 1200 × 900 | None | Mott Haven brick warehouse with a glowing arched doorway at dusk. |
+| 19 | `motthaven-1.jpg` | 3:2 | 1600 × 1067 | 1–2 people, far away or facing away | Deep wooden booths along brick with brass lamps; one reader far off in the last booth. |
+| 20 | `motthaven-2.jpg` | 3:2 | 1600 × 1067 | None | Face-out comics wall with an armchair and floor lamp in front. |
+| 21 | `motthaven-3.jpg` | 3:2 | 1600 × 1067 | Hands only | D&D night: GM screen, dice tower, character sheets and a pair of hands rolling dice. |
+| 22 | `longtable-print-1.jpg` | 1:1 | 900 × 900 | 1–2 people, far away or facing away | 2 pm: a reader far down the long table by the window, seen from behind. |
+| 23 | `longtable-print-2.jpg` | 1:1 | 900 × 900 | Hands only | 6:45 pm: hands over a spread of word cards, drinks beside them. |
+| 24 | `longtable-print-3.jpg` | 1:1 | 900 × 900 | None | 11:55 pm: chairs up on the table, one pendant lamp still glowing. |
+| 25 | `setup-1.jpg` | 4:3 | 1200 × 900 | None | A free table by the window with a reserved card; coats on hooks by the door. |
+| 26 | `setup-2.jpg` | 4:3 | 1200 × 900 | Hands only | A game box lifted down from the wall and passed from hand to hand. |
+| 27 | `setup-3.jpg` | 4:3 | 1200 × 900 | Hands only | A server's hands setting down coffee and cake beside a game in progress. |
+| 28 | `setup-4.jpg` | 4:3 | 1200 × 900 | Hands only | Hands bagging pieces and putting the lid back on a worn game box. |
+| 29 | `menu-drinks.jpg` | 1:1 | 1200 × 1200 | None | Top-down flat white and cardamom latte with cardamom pods and dice. |
+| 30 | `menu-bakes.jpg` | 1:1 | 1200 × 1200 | None | Pastry board: morning buns, olive oil cake, cookies, rugelach and a scone. |
+| 31 | `menu-plates.jpg` | 1:1 | 1200 × 1200 | None | Grilled cheese, tomato soup and a mezze board beside a hand of cards. |
+| 32 | `staff-ines.jpg` | 4:5 | 900 × 1125 | None | Ines's counter corner: a stack of books, reading glasses and a mug. No people. |
+| 33 | `staff-teddy.jpg` | 4:5 | 900 × 1125 | None | Teddy's workbench: toolbox, chair parts, wood glue and a game box. No people. |
+| 34 | `staff-rosa.jpg` | 4:5 | 900 × 1125 | None | Rosa's GM screen with dice, a campaign notebook and a mug. No people. |
+| 35 | `staff-yiannis.jpg` | 4:5 | 900 × 1125 | None | Yiannis's stopwatch and whistle on a garden picnic table. No people. |
+| 36 | `staff-priya.jpg` | 4:5 | 900 × 1125 | None | Priya's espresso station with a fresh rosetta latte and milk pitcher. No people. |
+| 37 | `staff-marcus.jpg` | 4:5 | 900 × 1125 | None | Marcus's tray of sorted wooden pieces, glasses and a cardigan. No people. |
+| 38 | `memory-1.jpg` | 1:1 | 800 × 800 | Hands only | Polaroid: a Catan board between two lattes, two hands reaching for one piece. |
+| 39 | `memory-2.jpg` | 1:1 | 800 × 800 | Hands only | Polaroid: a d20-shaped birthday cake, party hats and character sheets. |
+| 40 | `memory-3.jpg` | 1:1 | 800 × 800 | None | Polaroid: a tile game mid-play on a garden table, a cardigan on a chair, two lemonades. |
+| 41 | `memory-4.jpg` | 1:1 | 800 × 800 | None | Polaroid: a D&D table with a wizard hat, cardboard armour and a ukulele on the chairs. |
+| 42 | `memory-5.jpg` | 1:1 | 800 × 800 | None | Polaroid: a dented beanbag with a book face-down and a mug on the floor. |
+| 43 | `memory-6.jpg` | 1:1 | 800 × 800 | None | Polaroid: a glittery cardboard trophy among gem-shaped poker chips. |
+| 44 | `private-1.jpg` | 3:2 | 1600 × 1067 | None | Long table set for a birthday: balloons on chair backs, cake and mezze, no guests. |
+| 45 | `private-2.jpg` | 3:2 | 1600 × 1067 | None | Team-night table with a word-card grid, lanyards and bags on the chairs, no people. |
+| 46 | `footer-skyline.jpg` | 3:1 | 2400 × 800 | None | Dusk panorama of Brooklyn, Queens and the Bronx across the East River. |
+| 47 | `staff-team.jpg` | 2:1 | 1800 × 900 | Team, all facing away | Wide shot of the whole crew working together at the counter and game wall, all facing away. |
 
 ## 01 · Hero: the open table
 
