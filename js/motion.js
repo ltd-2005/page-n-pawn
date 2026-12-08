@@ -117,6 +117,36 @@
   }, { passive: true });
   document.documentElement.addEventListener("pointerleave", () => { pointerIn = false; py = -9999; want(); });
 
+  // card tilt: the card under the pointer leans toward it (about 7 degrees at most), as one rigid piece; it eases back on leave.
+  // Rects are measured in the read phase, vars are written in the write phase. Mouse and pen only (this code is behind the hover and motion checks).
+  const CARDS = ".tale, .box, .sheet, .person, .event:not(.open), .setup li", TILT = 7;
+  let tCard = null, tx = 0, ty = 0, tRaf = 0;
+  const settle = c => { c.classList.remove("tilting"); c.style.setProperty("--rx", "0deg"); c.style.setProperty("--ry", "0deg"); };
+  function tiltTick() {
+    tRaf = 0;
+    const c = tCard, r = c && c.getBoundingClientRect();
+    PPFrame.write(() => {
+      if (!c || tCard !== c) return;
+      const nx = clamp((tx - r.left) / r.width - .5, -.5, .5) * 2, ny = clamp((ty - r.top) / r.height - .5, -.5, .5) * 2;
+      c.classList.add("tilting");
+      c.style.setProperty("--ry", (nx * TILT).toFixed(2) + "deg"); c.style.setProperty("--rx", (-ny * TILT).toFixed(2) + "deg");
+    });
+  }
+  const tiltWant = () => { if (!tRaf) { tRaf = 1; PPFrame.read(tiltTick); } };
+  addEventListener("pointermove", e => {
+    if (e.pointerType === "touch") return;
+    const c = e.target.closest ? e.target.closest(CARDS) : null;
+    if (c !== tCard) { const old = tCard; tCard = c; if (old) PPFrame.write(() => settle(old)); }
+    if (c) { tx = e.clientX; ty = e.clientY; tiltWant(); }
+  }, { passive: true });
+  document.documentElement.addEventListener("pointerleave", () => { const old = tCard; tCard = null; if (old) PPFrame.write(() => settle(old)); });
+  // pressing a card straightens it quickly, so panels that open from its rectangle start from the flat card
+  addEventListener("pointerdown", e => {
+    const c = e.target.closest ? e.target.closest(CARDS) : null;
+    if (!c || e.pointerType === "touch") return;
+    PPFrame.write(() => { c.classList.add("snap"); settle(c); setTimeout(() => c.classList.remove("snap"), 400); });
+  }, { passive: true, capture: true });
+
   // held left button (mouse or pen): the glove curls its finger down, see css/cursor.css
   const root = document.documentElement, up = () => root.classList.remove("pp-down");
   addEventListener("pointerdown", e => { if (e.pointerType !== "touch" && e.button === 0) root.classList.add("pp-down"); }, { passive: true, capture: true });
