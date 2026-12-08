@@ -37,7 +37,7 @@ function img(key, { cls = "", eager = false, small = false } = {}) {
   const m = PP.IMAGES[key];
   if (!m) return "";
   const n = String(m.n).padStart(2, "0");
-  return `<span class="ph ${small ? "ph-small" : ""} ${cls}" style="--ar:${m.w}/${m.h}" data-n="#${n}" data-file="${key}.jpg · ${m.w}×${m.h}">` +
+  return `<span class="ph ${small ? "ph-small" : ""} ${cls}" style="${PP.frame(key, m)}" data-n="#${n}" data-file="${key}.jpg · ${m.w}×${m.h}">` +
     PP.pic(key, esc(m.alt), m.w, m.h, eager ? 'fetchpriority="high"' : 'loading="lazy"') +
     `<span class="ph-desc">${esc(m.alt)}</span></span>`;
 }

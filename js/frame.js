@@ -17,6 +17,13 @@
 })();
 
 /* Photo markup shared by main.js and gallery.js: AVIF first, the JPG as the fallback every other browser can show (WebP was tried: about the same size as the JPG at this quality, so it is not shipped). */
-PP.pic = (key, alt, w, h, attrs) =>
-  `<picture><source srcset="assets/img/${key}.avif" type="image/avif">` +
-  `<img src="assets/img/${key}.jpg" alt="${alt}" width="${w}" height="${h}" ${attrs} decoding="async"></picture>`;
+/* Narrow screens get the small AVIF (60% of the width, written by make-photos.py); sizes is the slot's CSS width (the file is 2x), or the whole screen on a phone, so the browser never fetches more than it can show. The hero is preloaded as one file, and footer-skyline has no small one. */
+PP.pic = (key, alt, w, h, attrs) => {
+  const sm = key !== "hero-table" && PP.BLUR && PP.BLUR[key];
+  const set = sm ? `assets/img/${key}-sm.avif ${Math.round(w * 0.6)}w, assets/img/${key}.avif ${w}w` : `assets/img/${key}.avif`;
+  const sizes = sm ? ` sizes="(max-width: 700px) 100vw, ${Math.round(w / 2)}px"` : "";
+  return `<picture><source srcset="${set}"${sizes} type="image/avif">` +
+    `<img src="assets/img/${key}.jpg" alt="${alt}" width="${w}" height="${h}" ${attrs} decoding="async"></picture>`;
+};
+/* style attribute for a photo frame: its ratio, plus the 24 px preview that shows behind the photo until it has loaded */
+PP.frame = (key, m) => `--ar:${m.w}/${m.h}` + (PP.BLUR && PP.BLUR[key] ? `;--blur:url('${PP.BLUR[key]}')` : "");

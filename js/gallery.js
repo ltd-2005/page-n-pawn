@@ -11,7 +11,7 @@
   const IM = PP.IMAGES;
   const ph = (key, eager = false) => {
     const m = IM[key], n = String(m.n).padStart(2, "0");
-    return `<span class="ph" style="--ar:${m.w}/${m.h}" data-n="#${n}" data-file="${key}.jpg · ${m.w}×${m.h}">${PP.pic(key, esc(m.alt), m.w, m.h, eager ? 'fetchpriority="high"' : 'loading="lazy"')}<span class="ph-desc">${esc(m.alt)}</span></span>`;
+    return `<span class="ph" style="${PP.frame(key, m)}" data-n="#${n}" data-file="${key}.jpg · ${m.w}×${m.h}">${PP.pic(key, esc(m.alt), m.w, m.h, eager ? 'fetchpriority="high"' : 'loading="lazy"')}<span class="ph-desc">${esc(m.alt)}</span></span>`;
   };
 
   /* ---------- the wall ---------- */
