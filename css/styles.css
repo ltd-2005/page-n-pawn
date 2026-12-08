@@ -771,3 +771,15 @@ body[data-accent="mustard"] .loc-tokens .token[aria-pressed="true"] { color: var
 /* ---------- Type: even line breaks ---------- */
 h1, h2, h3, .section-sub, .lede, .signoff { text-wrap: balance; }
 p, li, figcaption { text-wrap: pretty; }
+
+/* ---------- Touch: no hover that sticks after a tap; press feedback instead ---------- */
+@media (hover: none) {
+  .btn-primary:hover { transform: none; box-shadow: 0 2px 0 rgba(43,29,22,.35), var(--shadow-1); }
+  .btn-ghost:hover { background: transparent; color: var(--espresso); }
+  .token:hover { transform: none; }
+  .token[aria-pressed="true"]:hover { transform: translateY(1px); }
+  .ring-btn:hover .ring { transform: none; }
+  .sheet:hover { transform: rotate(var(--rot, 0deg)); }
+  .event:hover { background: none; }
+}
+.ring-btn:active .ring { transform: scale(.95); }
