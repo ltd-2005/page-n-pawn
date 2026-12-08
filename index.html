@@ -263,7 +263,7 @@
 </footer>
 
 <!-- ============ Overlays ============ -->
-<div class="story-viewer" id="storyViewer" role="dialog" aria-modal="true" aria-label="Story" hidden>
+<div class="story-viewer" id="storyViewer" data-scroll-contain role="dialog" aria-modal="true" aria-label="Story" hidden>
   <div class="sv-frame" id="svFrame">
     <div class="sv-bars" id="svBars"></div>
     <div class="sv-top"><span class="sv-ring" id="svRing"></span><b id="svTitle"></b><button class="sv-pause" id="svPause" aria-label="Pause"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button><button class="sv-close" id="svClose" aria-label="Close story">×</button></div>
@@ -274,12 +274,12 @@
   </div>
 </div>
 
-<div class="panel-layer" id="panelLayer" hidden>
+<div class="panel-layer" id="panelLayer" data-scroll-contain hidden>
   <div class="scrim" data-close></div>
   <div class="panel" id="panel" role="dialog" aria-modal="true" tabindex="-1"></div>
 </div>
 
-<div class="drawer-layer" id="drawerLayer" hidden>
+<div class="drawer-layer" id="drawerLayer" data-scroll-contain hidden>
   <div class="scrim" data-close-drawer></div>
   <form class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" novalidate>
     <div class="drawer-grip" aria-hidden="true"></div>
@@ -313,6 +313,7 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="js/data.js"></script>
+<script src="js/scroll.js"></script>
 <script src="js/main.js"></script>
 <script src="js/decor.js"></script>
 </body>
