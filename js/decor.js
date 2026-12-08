@@ -24,6 +24,7 @@
     how:      [["pawn","r",12,44,"tomato",-8,"b",-3],["token","l",72,34,"mustard",0,"a",-7]],
     menu:     [["cup","r",10,64,"espresso",6,"c",-4],["meeple","l",66,44,"mustard",-16,"b",-1]],
     people:   [["tag","l",14,36,"tomato",8,"a",-2],["die","r",62,42,"denim",-14,"c",-5]],
+    photos:   [["die","l",12,42,"mustard",10,"b",-2],["tag","r",64,38,"denim",-8,"a",-5]],
     memories: [["token","r",12,36,"tomato",0,"b",-3],["meeple","l",58,48,"pine",12,"a",0]],
     week:     [["card","l",16,46,"mustard",-10,"c",-6],["pawn","r",66,42,"pine",10,"b",-1]],
     quiz:     [["die","l",12,46,"tomato",14,"a",-4],["meeple","r",60,50,"denim",-10,"c",-2]],

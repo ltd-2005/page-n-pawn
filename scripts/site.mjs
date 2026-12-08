@@ -31,6 +31,7 @@ function manifest() {
     `Until a file exists, the slot shows a hatched card with its number, filename and description.\n\n` +
     `- Sizes are the recommended export size. Larger is fine; keep the same aspect ratio, because images are cropped to fill the slot (object-fit: cover).\n` +
     `- Aim for under 300 KB per image (JPG quality 75–80). Gallery and memory photos are lazy-loaded.\n` +
+    `- The "Look around" photo wall and the lightbox reuse these same files (nothing extra to add). A photo you drop in shows up there and in its own section.\n` +
     `- Photo direction from the brief: warm window light, slightly raised shadows, hands over boards. No faces anywhere: no portraits, no blurring. People appear only as hands, or far away or facing away (at most 1 to 2 per photo, in a handful of slots), plus one team photo with everyone facing away.\n` +
     `- To change a description, filename or size, edit \`PP.IMAGES\` in \`js/data.js\` and run \`node scripts/site.mjs manifest\`.\n\n`;
   out += `| # | Filename | Size (px) | Ratio | Where it appears | What goes there |\n|---|---|---|---|---|---|\n`;
@@ -42,7 +43,7 @@ const cmd = process.argv[2];
 if (cmd === "manifest") { fs.writeFileSync(root + "images.md", manifest()); console.log("images.md written"); }
 else if (cmd === "check") {
   let bad = 0;
-  for (const f of ["js/data.js", "js/main.js", "js/scroll.js", "js/decor.js", "js/motion.js"]) { try { new vm.Script(read(f)); } catch (e) { console.error(`✗ ${f}: ${e.message}`); bad++; } }
+  for (const f of ["js/data.js", "js/main.js", "js/scroll.js", "js/decor.js", "js/motion.js", "js/gallery.js"]) { try { new vm.Script(read(f)); } catch (e) { console.error(`✗ ${f}: ${e.message}`); bad++; } }
   const n = Object.keys(PP.IMAGES).length;
   const nums = Object.values(PP.IMAGES).map(m => m.n);
   if (n < 40 || n > 50) { console.error(`✗ ${n} image slots; must be 40–50`); bad++; }

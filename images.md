@@ -6,6 +6,7 @@
 
 - Sizes are the recommended export size. Larger is fine; keep the same aspect ratio, because images are cropped to fill the slot (object-fit: cover).
 - Aim for under 300 KB per image (JPG quality 75–80). Gallery and memory photos are lazy-loaded.
+- The "Look around" photo wall and the lightbox reuse these same files (nothing extra to add). A photo you drop in shows up there and in its own section.
 - Photo direction from the brief: warm window light, slightly raised shadows, hands over boards. No faces anywhere: no portraits, no blurring. People appear only as hands, or far away or facing away (at most 1 to 2 per photo, in a handful of slots), plus one team photo with everyone facing away.
 - To change a description, filename or size, edit `PP.IMAGES` in `js/data.js` and run `node scripts/site.mjs manifest`.
 

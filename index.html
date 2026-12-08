@@ -17,6 +17,7 @@
 <link rel="stylesheet" href="css/styles.css">
 <link rel="stylesheet" href="css/decor.css">
 <link rel="stylesheet" href="css/motion.css">
+<link rel="stylesheet" href="css/gallery.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -194,6 +195,20 @@
   <div class="staff" id="staff"></div>
 </section>
 
+<!-- ============ Photo wall ============ -->
+<section class="pwall" id="photos" aria-labelledby="photos-title">
+  <div class="section-head">
+    <h2 id="photos-title" class="display">Look around</h2>
+    <p class="section-sub">Every room, plate and workbench in one place. Filter by table or by what you are in the mood for, then tap a photo to see it large.</p>
+  </div>
+  <div class="pw-tools">
+    <div class="tokens" id="pwFilters" role="group" aria-label="Filter photos"></div>
+    <output class="pw-count hand" id="pwCount" aria-live="polite"></output>
+  </div>
+  <div class="pw-wrap" id="pwWrap"><div class="pw-grid" id="pwGrid"></div></div>
+  <div class="pw-more"><button class="btn btn-ghost" id="pwMore" aria-expanded="false">Show all photos</button></div>
+</section>
+
 <!-- ============ 9. Memory wall ============ -->
 <section class="memories" id="memories" aria-labelledby="mem-title">
   <div class="section-head">
@@ -335,6 +350,7 @@
 <script src="js/scroll.js"></script>
 <script src="js/main.js"></script>
 <script src="js/decor.js"></script>
+<script src="js/gallery.js"></script>
 <script src="js/motion.js"></script>
 </body>
 </html>

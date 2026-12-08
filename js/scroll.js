@@ -15,7 +15,7 @@
   /* ---------- sections ---------- */
   const NAV = [
     ["top", "Welcome"], ["stories", "Stories"], ["tables", "Locations"], ["long-table", "A day at the table"], ["shelf", "The shelf"],
-    ["how", "How a table works"], ["menu", "Menu"], ["people", "People"], ["memories", "Memory wall"], ["week", "This week"],
+    ["how", "How a table works"], ["menu", "Menu"], ["people", "People"], ["photos", "Look around"], ["memories", "Memory wall"], ["week", "This week"],
     ["quiz", "Pick your night"], ["private", "Private tables"], ["rules", "House rules"], ["contact", "Say hello"]
   ].filter(([id]) => document.getElementById(id));
   const ids = NAV.map(n => n[0]);
