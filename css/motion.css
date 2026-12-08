@@ -78,12 +78,14 @@
 @media (max-width: 860px) { .stamp { right: .2rem; top: -2.2rem; } }
 
 /* ---------- Marquee ---------- */
-.marquee-wrap { overflow: hidden; padding: 1.4rem 0 clamp(1.6rem, 3.4vw, 2.8rem); position: relative; z-index: 2; }
+.marquee-wrap { overflow: hidden; padding: 1.8rem 0 clamp(2rem, 3.8vw, 3rem); position: relative; z-index: 2; }
 .marquee { width: 106%; margin: 0 -3%; rotate: -1.2deg; overflow: hidden; background: var(--kraft); border-block: var(--line); padding: .85rem 0; position: relative; z-index: 2; }
 .marquee-track { display: flex; align-items: center; gap: 1.6rem; width: max-content; padding-right: 1.6rem; font: 600 clamp(1.35rem, 2.8vw, 2.1rem)/1 var(--f-display); font-variation-settings: "SOFT" 100, "WONK" 1; white-space: nowrap; animation: marq 46s linear infinite; }
 .marquee-track i { width: .5em; height: .5em; border-radius: 28%; background: var(--accent); border: var(--bw) solid var(--ink); rotate: 45deg; flex: none; transition: background-color .6s; }
 @keyframes marq { to { transform: translateX(-50%); } }
-.marquee:hover .marquee-track { animation-play-state: paused; }
+.marquee-b { background: var(--pine); color: var(--paper); rotate: 1.4deg; margin-top: -.3rem; z-index: 3; }
+.marquee-b .marquee-track { animation-direction: reverse; animation-duration: 58s; }
+.marquee-b .marquee-track i { background: var(--mustard); }
 
 /* ---------- Light: cursor lamp, card glow, photo parallax, soft filters ---------- */
 .cursor-light { position: fixed; left: 0; top: 0; width: 620px; height: 620px; margin: -310px 0 0 -310px; border-radius: 50%; pointer-events: none; z-index: 55; opacity: 0; transition: opacity .6s;
@@ -116,7 +118,9 @@ body[data-section="long-table"] .cursor-light, body[data-section="contact"] .cur
 /* quiet colour washes behind some sections */
 .tables::before, .menu-sec::before, .people::before, .memories::before, .private::before, .rules::before, .stories::before {
   content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 100vw; translate: -50% 0; z-index: -1; pointer-events: none;
-  background: radial-gradient(42vw 26vw at var(--a-x1, 10%) 18%, var(--a-1, rgba(228,169,47,.18)), transparent 70%), radial-gradient(38vw 24vw at var(--a-x2, 92%) 82%, var(--a-2, rgba(59,92,138,.13)), transparent 70%); }
+  background: radial-gradient(42vw 26vw at var(--a-x1, 10%) 18%, var(--a-1, rgba(228,169,47,.18)), transparent 70%), radial-gradient(38vw 24vw at var(--a-x2, 92%) 82%, var(--a-2, rgba(59,92,138,.13)), transparent 70%);
+  -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); }
+.stories::before { top: -4rem; }
 .tables { --a-1: rgba(59,92,138,.16); --a-2: rgba(228,169,47,.18); }
 .menu-sec { --a-1: rgba(214,69,47,.12); --a-2: rgba(228,169,47,.2); --a-x1: 88%; --a-x2: 8%; }
 .people { --a-1: rgba(47,93,80,.15); --a-2: rgba(214,69,47,.1); }
