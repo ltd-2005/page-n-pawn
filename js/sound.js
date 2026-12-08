@@ -7,7 +7,7 @@
   const GAIN = { hover_hover: 0.45, click_up: 0.7, success_done: 0.8 };
   /* names used by older calls in main.js */
   const ALIAS = { pop: "tab_select", flip: "pickup_pickup", dice: "drop_drop" };
-  const MASTER = 0.4;
+  const MASTER = 0.4 * 1.85; /* 85% louder; the limiter below catches any peak that would clip */
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   let stored = null;
@@ -34,7 +34,10 @@
     if (!AC) return;
     started = true;
     ctx = new AC();
-    master = ctx.createGain(); master.gain.value = MASTER; master.connect(ctx.destination);
+    master = ctx.createGain(); master.gain.value = MASTER;
+    const lim = ctx.createDynamicsCompressor();
+    lim.threshold.value = -3; lim.knee.value = 0; lim.ratio.value = 20; lim.attack.value = 0.002; lim.release.value = 0.1;
+    master.connect(lim).connect(ctx.destination);
     /* small files, fetched one at a time in idle time so photos keep the network */
     const queue = FILES.slice();
     const next = () => { const n = queue.shift(); if (n) load(n).then(() => (window.requestIdleCallback ? requestIdleCallback(next, { timeout: 800 }) : setTimeout(next, 60))); };

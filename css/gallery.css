@@ -40,7 +40,7 @@
   .pw-tools .token { flex: none; min-height: 44px; }
 }
 
-/* the photo behind the lightbox and the pointer-reactive glow share one look */
+/* the photo behind the lightbox */
 .ph-host[data-lb] { cursor: zoom-in; }
 .team-photo .ph-host[data-lb]:focus-visible, .gallery .ph-host[data-lb]:focus-visible { outline-offset: 4px; }
 
