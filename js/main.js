@@ -776,7 +776,16 @@ let sTick = false;
 addEventListener("scroll", () => { if (!sTick) { sTick = true; requestAnimationFrame(() => { sTick = false; onScroll(); }); } }, { passive: true });
 
 $$(".section-head, .private-copy, .quiz-card, .rules-list").forEach(el => el.classList.add("rv"));
-const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }), { rootMargin: "0px 0px -8% 0px" });
+// Items that enter together (a row of cards, the staff grid) arrive 70ms apart; the delay is cleared afterwards so hover transitions stay instant.
+const io = new IntersectionObserver(es => {
+  let i = 0;
+  es.forEach(e => {
+    if (!e.isIntersecting) return;
+    const el = e.target;
+    if (!reduced && i) { el.style.transitionDelay = Math.min(i, 5) * 70 + "ms"; setTimeout(() => { el.style.transitionDelay = ""; }, 1100); }
+    el.classList.add("in"); io.unobserve(el); i++;
+  });
+}, { rootMargin: "0px 0px -8% 0px" });
 $$(".rv").forEach(el => io.observe(el));
 const navLinks = $$(".nav a");
 const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-45% 0px -50% 0px" });
