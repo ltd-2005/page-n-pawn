@@ -145,13 +145,12 @@ body[data-accent="mustard"] .btn-primary { color: var(--espresso); }
 
 /* ---------- 1. Hero ---------- */
 .hero {
-  width: var(--wrap); margin: 0 auto; display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.25fr);
+  width: var(--wrap); margin: 0 auto; display: grid; grid-template-columns: minmax(0, .85fr) minmax(0, 1.3fr);
   gap: clamp(1.5rem, 4vw, 4rem); align-items: center; min-height: calc(100svh - 64px); padding: 2.5rem 0 4rem;
 }
 .hero h1 { font-size: clamp(3.6rem, 8.6vw, 7.6rem); font-weight: 600; line-height: .92; letter-spacing: -.03em; }
 .lede { font-size: clamp(1.1rem, 1.5vw, 1.28rem); max-width: 34ch; color: var(--ink-soft); margin: 1.5rem 0 2rem; }
 .hero-cta { display: flex; gap: .8rem; flex-wrap: wrap; }
-.hero-hint { margin-top: 2rem; transform: rotate(-2deg); color: var(--accent-ink); }
 
 .hero-table-wrap { perspective: 1400px; }
 .hero-table {
@@ -234,7 +233,6 @@ button.obj:hover, button.obj:focus-visible { transform: translateY(-6px) rotate(
 
 @media (max-width: 860px) {
   .hero { grid-template-columns: 1fr; min-height: 0; padding-top: 1.5rem; }
-  .hero-hint { display: none; }
 }
 
 /* ---------- 2. Story rings ---------- */
@@ -769,3 +767,7 @@ body[data-accent="mustard"] .loc-tokens .token[aria-pressed="true"] { color: var
   .person-back .hand { font-size: 1rem; }
   .person-back .fav { font-size: .82rem; }
 }
+
+/* ---------- Type: even line breaks ---------- */
+h1, h2, h3, .section-sub, .lede, .signoff { text-wrap: balance; }
+p, li, figcaption { text-wrap: pretty; }
