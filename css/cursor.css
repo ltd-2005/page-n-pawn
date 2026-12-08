@@ -1,0 +1,12 @@
+/* Page & Pawn · custom cursor. A cartoon white glove pointing with its index finger.
+   Mouse and pen only: touch screens have no pointer to replace. The hotspot (12 2) is the fingertip. */
+@media (hover: hover) and (pointer: fine) {
+  :root {
+    --glove: url("../assets/cursor/glove.svg") 12 2;
+  }
+  html, html * { cursor: var(--glove), auto !important; }
+  a, a *, button, button *, summary, label, select, [role="button"], [role="tab"], [data-lb], [data-lb] *, .flip, .flip *, .toggle, .toggle * { cursor: var(--glove), pointer !important; }
+  /* text fields keep the I-beam so you can see where you type */
+  input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="button"]):not([type="submit"]), textarea, [contenteditable="true"] { cursor: text !important; }
+  :disabled, [aria-disabled="true"] { cursor: not-allowed !important; }
+}
