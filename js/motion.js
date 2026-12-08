@@ -1,6 +1,6 @@
 /* Page & Pawn · motion. Plain JS, no libraries. Loaded last, after main.js has rendered every section.
    - Section reveals (each section gets its own style via data-rv), split headlines
-   - Pointer reactions: hero parallax of the decorative pieces, card glow, photo parallax, decor that shies away
+   - Pointer reactions: hero parallax of the decorative pieces, card glow, decor that shies away
    - Expanders for the private-table packages
    All pointer work is for mouse and pen only, runs from one rAF-throttled listener, and is off under prefers-reduced-motion. */
 (() => {
@@ -77,11 +77,10 @@
   const hero = $(".hero"), table = $("#heroTable"), objs = $$(".obj[data-depth]", table).filter(o => o.tagName !== "BUTTON");
   const stamp = $(".stamp-disc");
   const HOSTS = ".pw-tile, .sheet, .event, .person-front, .box-lid, .team-photo, .chalk, .quiz-card, .mem-polaroid, .setup li, .print";
-  const PZ = ".sheet, .team-photo, .setup li, .print";
   const dcs = $$(".decor .dc");
 
   let px = innerWidth / 2, py = innerHeight / 2, raf = 0, hovered = null, pointerIn = false;
-  const reset = el => { el.style.setProperty("--px", 0); el.style.setProperty("--py", 0); };
+  const reset = () => {};
 
   // One pass per frame, in two phases: everything that needs layout is read first, then every style is written. No layout is forced in between.
   let heroSeen = true, lastSy = -1;
@@ -105,13 +104,12 @@
           objs.forEach(o => { o.style.setProperty("--ox", "0px"); o.style.setProperty("--oy", "0px"); });
         }
       }
-      // cards: glow follows the pointer, photos shift against it
+      // cards: glow follows the pointer (photos only zoom, see gallery.css)
       if (hovered && hovered !== host) reset(hovered);
       if (host) {
-        if (!host.classList.contains("gl")) { host.classList.add("gl"); if (host.matches(PZ)) host.classList.add("pz"); }
+        if (!host.classList.contains("gl")) { host.classList.add("gl"); }
         if (!host.matches(".setup li") && !host.querySelector(":scope > .glow")) { const g = document.createElement("i"); g.className = "glow"; g.setAttribute("aria-hidden", "true"); host.append(g); }
         host.style.setProperty("--gx", (px - rh.left).toFixed(0) + "px"); host.style.setProperty("--gy", (py - rh.top).toFixed(0) + "px");
-        host.style.setProperty("--px", clamp((px - rh.left) / rh.width - .5, -.5, .5).toFixed(3)); host.style.setProperty("--py", clamp((py - rh.top) / rh.height - .5, -.5, .5).toFixed(3));
       }
       hovered = host;
       // drifting decorations shy away from the pointer
