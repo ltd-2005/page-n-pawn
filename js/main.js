@@ -330,7 +330,16 @@ function mapSVG(l) {
   </svg>`;
 }
 function coverColor(title) { return [...PP.GAMES, ...PP.BOOKS].find(x => x.title === title)?.color || "#7A6A52"; }
-function isLight(hex) { const n = parseInt(hex.slice(1), 16), r = n >> 16, g = (n >> 8) & 255, b = n & 255; return (r * 299 + g * 587 + b * 114) / 1000 > 160; }
+const lum = n => { const f = v => { v /= 255; return v <= .03928 ? v / 12.92 : Math.pow((v + .055) / 1.055, 2.4); }; return .2126 * f(n >> 16) + .7152 * f((n >> 8) & 255) + .0722 * f(n & 255); };
+const contrastWith = (hex, fg) => { const L = lum(parseInt(hex.slice(1), 16)), F = lum(fg); return (Math.max(L, F) + .05) / (Math.min(L, F) + .05); };
+// true when dark text (espresso) reads better than white on this colour
+function isLight(hex) { return contrastWith(hex, 0x2B1D16) > contrastWith(hex, 0xFFFFFF); }
+// mid-tones where neither text colour reaches 4.5:1 get darkened until white text does
+function readable(hex) {
+  let c = hex, n = parseInt(hex.slice(1), 16), k = 1;
+  while (Math.max(contrastWith(c, 0x2B1D16), contrastWith(c, 0xFFFFFF)) < 4.6 && k > .5) { k -= .04; c = "#" + [n >> 16, (n >> 8) & 255, n & 255].map(v => Math.round(v * k).toString(16).padStart(2, "0")).join(""); }
+  return c;
+}
 function tonight(locId) {
   const ev = (PP.WEEK[todayKey] || []).filter(e => e.loc === locId);
   if (!ev.length) return `<div class="tonight"><span class="hand">Tonight at this table</span><b>No event, just open tables.</b><span class="small" style="color:rgba(244,236,221,.75)">Walk in, pick a game, stay a while.</span></div>`;
@@ -448,8 +457,8 @@ const FILTERS = ["All", "Quick games", "Cooperative", "For two", "Family", "Stra
 let shelfFilter = "All";
 $("#shelfFilters").innerHTML = FILTERS.map(f => `<button class="token" aria-pressed="${f === "All"}" data-f="${f}">${f}</button>`).join("");
 const spine = (it, kind) => {
-  const light = isLight(it.color);
-  return `<button class="spine ${kind} ${light ? "light" : ""}" style="--c:${it.color};--h:${kind === "game" ? it.h + 30 : it.h}px;--w:${kind === "game" ? Math.max(70, it.title.length * 7.4 + 14) : 30 + (it.title.length % 4) * 5}px"
+  const col = readable(it.color), light = isLight(col);
+  return `<button class="spine ${kind} ${light ? "light" : ""}" style="--c:${col};--h:${kind === "game" ? it.h + 30 : it.h}px;--w:${kind === "game" ? Math.max(70, it.title.length * 7.4 + 14) : 30 + (it.title.length % 4) * 5}px"
     data-${kind}="${slug(it.title)}" data-tags="${it.tags.join("|")}" data-tip="${esc(it.title)}" aria-label="${esc(it.title)}${it.author ? " by " + esc(it.author) : ""}">${esc(it.title)}</button>`;
 };
 // decorative filler spines (unlabelled) so the shelf looks lived-in
