@@ -169,7 +169,7 @@ $("#heroDice").addEventListener("click", () => {
   const rr = $("#rollResult"); rr.classList.remove("show");
   rollDice([$("#die1"), $("#die2")], ([a, b]) => {
     const loc = PP.LOCATIONS[(a + b) % 3];
-    rr.innerHTML = `<span class="hand">You rolled ${a + b}.</span><h3>${loc.name}, ${loc.borough}</h3>
+    rr.innerHTML = `<h3>${loc.name}, ${loc.borough}</h3>
       <p class="small" style="margin:-.4rem 0 .9rem">${esc(loc.peek)}</p>
       <div class="row"><button class="btn btn-primary btn-sm" data-visit="${loc.id}">Visit this one</button><button class="btn btn-ghost btn-sm" data-reroll>Roll again</button></div>`;
     rr.classList.add("show");
@@ -299,7 +299,7 @@ $("#boxes").innerHTML = PP.LOCATIONS.map(l => `
     <span class="box-base"><span class="peek">${esc(l.peek)}</span></span>
     <span class="box-lid">
       <span class="lid-art">${img(l.id + "-lid")}</span>
-      <span class="lid-text"><span class="boro">${l.borough}</span><h3>${l.name}</h3><span class="line">${esc(l.lidLine)}</span></span>
+      <span class="lid-text"><h3>${l.name}</h3><span class="line">${esc(l.lidLine)}</span></span>
       <span class="lid-meta"><span>${l.since} · ${l.houseGames.length * 40 + 412} games</span><span class="open-cta">Lift the lid ↑</span></span>
     </span>
   </button>`).join("");
@@ -344,7 +344,7 @@ function locationPanel(id) {
   sound.play("pop");
   const mini = (t, kind) => { const c = coverColor(t); return `<span class="mini-cover ${kind} ${isLight(c) ? "light" : ""}" style="background:${c};${isLight(c) ? "color:#2B1D16" : ""}">${esc(t)}</span>`; };
   const html = `
-    <header class="loc-hero"><span class="boro">${l.borough} · ${l.since}</span><h2 class="display">${l.name}</h2><span class="hand">${esc(l.lidLine)}</span></header>
+    <header class="loc-hero"><h2 class="display">${l.name}</h2><span class="hand">${esc(l.lidLine)}</span></header>
     <div class="gallery" id="gal">${l.gallery.map(g => `<div class="ph-host" data-img="${g}"></div>`).join("")}</div>
     <div class="gallery-nav">${l.gallery.map((_, i) => `<button aria-label="Photo ${i + 1}" class="${i ? "" : "on"}" data-g="${i}"></button>`).join("")}</div>
     <div class="loc-body">
@@ -494,7 +494,7 @@ onRoute("game-", s => itemPanel("game", s));
 onRoute("book-", s => itemPanel("book", s));
 $("#surpriseBtn").addEventListener("click", e => {
   const g = rand(PP.GAMES), b = rand(PP.BOOKS); sound.play("dice");
-  openPanel(`<div class="double"><span class="hand">Tonight's double bill</span><h2 class="display">Date night, sorted.</h2>
+  openPanel(`<div class="double"><h2 class="display">Date night, sorted.</h2>
     <div class="double-pair">${coverHTML(g, "game")}<span class="amp">&amp;</span>${coverHTML(b, "book")}</div>
     <p><b>${esc(g.title)}</b> (${g.players} players, ${g.time}), then <b>${esc(b.title)}</b> by ${esc(b.author)} while you argue about the score.</p>
     <div class="row" style="display:flex;gap:.6rem;justify-content:center;flex-wrap:wrap;margin-top:1rem"><button class="btn btn-primary btn-sm" data-book data-loc="${g.where[0]}" data-group="2">Book it for two</button><button class="btn btn-ghost btn-sm" id="againBtn">Shuffle again</button></div></div>`,
@@ -568,7 +568,7 @@ onRoute("memory-", i => {
   if (f) { f.addEventListener("click", () => { f.classList.toggle("flipped"); sound.play("flip"); }); if (!reduced) setTimeout(() => f.classList.add("flipped"), 700); }
 });
 onRoute("pin", () => {
-  const p = openPanel(`<form class="mem-form" id="memForm"><span class="hand">The memory wall</span><h2 class="display">Pin your memory</h2>
+  const p = openPanel(`<form class="mem-form" id="memForm"><h2 class="display">Pin your memory</h2>
     <label>Your name (or initials)<input name="name" required maxlength="40"></label>
     <label>Which table?<select name="loc">${PP.LOCATIONS.map(l => `<option value="${l.id}">${l.name}, ${l.borough}</option>`).join("")}</select></label>
     <label>Your note<textarea name="text" required maxlength="160" placeholder="The time we…"></textarea></label>
