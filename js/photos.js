@@ -17,12 +17,14 @@
     if (img.complete) done();
     else { img.addEventListener("load", done, { once: true }); img.addEventListener("error", res, { once: true }); }
   });
-  const show = img => img.parentElement?.classList.add("has-img");
+  const show = img => img.closest(".ph")?.classList.add("has-img");
   const fetchNow = img => img._ahead || (img.loading = "eager", img._ahead = settle(img));
 
   const jobs = [];                                                       // { el, run }: el places the job on the page
   const warmed = new Set();
-  const warmKey = key => { const src = `assets/img/${key}.jpg`; if (warmed.has(src)) return Promise.resolve(); warmed.add(src); return new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.decoding = "async"; i.src = src; }); };
+  // photos with no element yet are warmed in the format this browser will actually request
+  const fmt = new Promise(res => { const t = new Image(); t.onload = () => res("avif"); t.onerror = () => res("jpg"); t.src = "data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAAIQAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAAQAAAAEAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAAKW1kYXQSAAoIGAAGiAhoNCAyExlHh4Yhh5555oAAAJBAyRxhQr4="; });
+  const warmKey = key => { if (warmed.has(key)) return Promise.resolve(); warmed.add(key); return fmt.then(f => new Promise(r => { const i = new Image(); i.onload = i.onerror = r; i.decoding = "async"; i.src = `assets/img/${key}.${f}`; })); };
 
   function prioritize(root) { if (root) $$("img[loading='lazy']", root).forEach(fetchNow); }
   function warmKeys(keys) { keys.forEach(warmKey); }
@@ -40,7 +42,7 @@
     if (lean || !hasPhotos) return;
     lazy.forEach(i => jobs.push({ el: i, run: () => fetchNow(i) }));
     // photos with no element on the page yet (location galleries open in a panel, the lightbox) come after the rest
-    const inDom = new Set(lazy.map(i => i.getAttribute("src")));
+    const inDom = new Set(lazy.map(i => i.getAttribute("src")));   // the JPG fallback path names the slot
     Object.keys(PP.IMAGES).forEach(k => { if (!inDom.has(`assets/img/${k}.jpg`)) jobs.push({ el: null, later: 2, run: () => warmKey(k) }); });
     const idle = window.requestIdleCallback ? f => requestIdleCallback(f, { timeout: 500 }) : f => setTimeout(f, 60);
     const go = () => {

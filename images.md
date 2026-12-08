@@ -2,7 +2,7 @@
 
 47 image slots. Every image on the page is a placeholder until a real file is added.
 
-**To add a photo:** save it as a JPG with the exact filename below and put it in `assets/img/`. The page picks it up automatically; nothing else needs to change. Until a file exists, the slot shows a hatched card with its number, filename and description.
+**To add a photo:** put the original in a folder under the exact filename below and run `python3 scripts/make-photos.py <folder>`. It writes the sized JPG and the AVIF the page loads first into `assets/img/`; nothing else needs to change. Until a file exists, the slot shows a hatched card with its number, filename and description.
 
 - Sizes are the recommended export size. Larger is fine; keep the same aspect ratio, because images are cropped to fill the slot (object-fit: cover).
 - Aim for under 300 KB per image (JPG quality 75–80). Gallery and memory photos are lazy-loaded.
