@@ -11,7 +11,7 @@ const PP = ctx.PP;
 
 const WHERE = [
   [/^hero/, "Hero · the open table. Once the photo is in, the drawn board and grain hide (the score sheet and meeple drift in the page margins instead); the clickable book (left), cup (top right) and dice (bottom right) stay on top, so leave those areas fairly clear"],
-  [/^story-/, "Story rings · ring thumbnail and full-screen story background"],
+  [/^story-/, "Tales from the tables · card photo and story panel photo"],
   [/-lid$/, "Location box lid (Three tables section)"],
   [/^(greenpoint|astoria|motthaven)-\d/, "Location panel gallery (opens when a box lid is lifted)"],
   [/^longtable/, "A day at the long table · photo print lying on the table"],

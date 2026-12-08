@@ -120,45 +120,43 @@ PP.LOCATIONS = [
 
 /* ---------- Stories ---------- */
 PP.STORIES = [
-  { id: "began", label: "How it began", img: "story-began", slides: [
+  { id: "began", teaser: "A broken table leg, a borrowed game and a lot of pierogi.", label: "How it began", img: "story-began", slides: [
     { t: "It started with a broken table leg and a borrowed copy of Carcassonne.", s: "Ines and Teddy, flatmates, 2015. The table was propped up on a library book. Nobody returned either." },
     { t: "Then came the Sunday nights.", s: "Six friends became fourteen. The flat was not built for fourteen. The downstairs neighbour, Mrs. Kowalczyk, started bringing pierogi instead of complaints." },
     { t: "Franklin Press closed in 2016.", s: "We signed the lease on a Tuesday and spent the next eight months sanding. Mrs. Kowalczyk still has her own mug behind the counter." }
   ]},
-  { id: "longest", label: "Longest game", img: "story-longest", slides: [
+  { id: "longest", teaser: "Eleven hours, four friends and one very patient barista.", label: "Longest game", img: "story-longest", slides: [
     { t: "Eleven hours, four friends, and one very patient barista.", s: "Twilight Imperium, Greenpoint, February 2019. They arrived at noon. Priya made them dinner at seven." },
-    { poll: "Would you play an eleven-hour game?", opts: ["Absolutely", "Only with snacks", "I'd rather walk home"] },
     { t: "Nobody won.", s: "At 11 pm they agreed it was a draw and booked the table for the rematch. The rematch is still pending." }
   ]},
-  { id: "regulars", label: "Regulars", img: "story-regulars", slides: [
+  { id: "regulars", teaser: "The window seat, the night nurses and a nine year old champion.", label: "Regulars", img: "story-regulars", slides: [
     { t: "Walt has had the window seat every Tuesday since 2018.", s: "Black coffee, a Patrick O'Brian novel, and one game of Patchwork against whoever looks lonely." },
     { t: "The Thursday Crew.", s: "Five nurses from Lincoln Hospital, straight off the night shift. They play The Crew. They have never once discussed the name." },
     { t: "Esme, aged nine.", s: "Undefeated at Kingdomino in Astoria for three years running. She accepts challengers on Saturdays, between 10 and 12." }
   ]},
-  { id: "shelf", label: "Behind the shelf", img: "story-shelf", slides: [
+  { id: "shelf", teaser: "Every book here was finished by whoever recommends it.", label: "Behind the shelf", img: "story-shelf", slides: [
     { t: "Every book here was recommended by someone who actually finished it.", s: "That is the only rule for the shelves. No bestseller tables. No books bought by the metre." },
     { t: "612 games, counted twice a month.", s: "Marcus checks every box. Missing pieces get replaced from a drawer of eight thousand spares, sorted by colour, in old letterpress trays." },
-    { t: "Tap to roll for a shelf secret.", dice: true, s: "" }
+    { t: "Roll the die for a shelf secret.", dice: true, s: "" }
   ]},
-  { id: "meeple", label: "The lost meeple", img: "story-meeple", slides: [
+  { id: "meeple", teaser: "We found it in a croissant. We are not saying whose.", label: "The lost meeple", img: "story-meeple", slides: [
     { t: "We found it in a croissant.", s: "We are not saying whose." },
     { t: "A blue farmer, missing from Carcassonne copy #4 for six weeks.", s: "Our pastry comes from a bakery two doors down. They swear it was not them. The investigation is closed but not solved." },
-    { poll: "Who's responsible?", opts: ["The baker", "A regular", "The meeple acted alone"] }
   ]},
-  { id: "children", label: "Children's table", img: "story-children", slides: [
+  { id: "children", teaser: "Saturday mornings in Astoria belong to the under twelves.", label: "Children's table", img: "story-children", slides: [
     { t: "Saturday mornings in Astoria are for the under-twelves.", s: "Story hour at 10, then games. Parents are encouraged to drink their coffee while it is hot, which is the actual point." },
     { t: "Our youngest champion is six.", s: "Tobias beat his father at Ticket to Ride by building a route to Miami that nobody saw coming, including Tobias." },
     { t: "Kids eat free on Sundays before noon.", s: "One kid per paying adult. Pancakes, or the grilled cheese cut into triangles. Squares by request." }
   ]},
-  { id: "staffpicks", label: "Staff picks", img: "story-staffpicks", slides: [
+  { id: "staffpicks", teaser: "Three people, three favourites, one non-negotiable latte.", label: "Staff picks", img: "story-staffpicks", slides: [
     { t: "Priya picks Jaipur, and a cardamom latte.", s: "Two players, thirty minutes, and you will want to play it again immediately. The latte is non-negotiable." },
     { t: "Rosa picks Saga, Volume One.", s: "Read it in one booth sitting. Then come back on Wednesday and roll a character." },
     { t: "Marcus picks The Crew.", s: "A card game where nobody can talk about their cards. It is the most honest game we own." }
   ]},
-  { id: "thisweek", label: "This week", img: "story-thisweek", slides: [
-    { t: "Monday is Silent reading club, Greenpoint.", s: "Bring a book or borrow one. Phones in the basket. Talking resumes at 8.30 sharp." },
-    { t: "Wednesday is D&D night, Mott Haven.", s: "Three tables, one for complete beginners. Dice provided. Snacks encouraged." },
-    { t: "Saturday is The Astoria Open.", s: "Monthly Splendor tournament. Twenty-four seats. The prize is a cardboard trophy and lifelong bragging rights." }
+  { id: "thisweek", teaser: "Reading club, D&D and a cardboard trophy.", label: "This week", img: "story-thisweek", slides: [
+    { t: "Monday is silent reading club in Greenpoint.", s: "Bring a book or borrow one. Phones in the basket. Talking resumes at 8.30 sharp." },
+    { t: "Wednesday is D&D night in Mott Haven.", s: "Three tables, one for complete beginners. Dice provided. Snacks encouraged." },
+    { t: "Saturday is the Astoria Open.", s: "Monthly Splendor tournament. Twenty-four seats. The prize is a cardboard trophy and lifelong bragging rights." }
   ]}
 ];
 
