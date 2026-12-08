@@ -9,6 +9,8 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;"
 const slug = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const rand = a => a[Math.floor(Math.random() * a.length)];
+const ICON_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>';
+const ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg>';
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const DAY_NAMES = { Mon: "Monday", Tue: "Tuesday", Wed: "Wednesday", Thu: "Thursday", Fri: "Friday", Sat: "Saturday", Sun: "Sunday" };
 const todayKey = DAYS[new Date().getDay()];
@@ -203,7 +205,7 @@ function storyOpen(id) {
 }
 function storyShow(i) {
   const s = PP.STORIES[SV.si];
-  SV.i = i; SV.start = performance.now(); SV.elapsed = 0; SV.paused = false; $("#svPause").textContent = "❚❚"; $("#svPause").setAttribute("aria-label", "Pause");
+  SV.i = i; SV.start = performance.now(); SV.elapsed = 0; SV.paused = false; $("#svPause").innerHTML = ICON_PAUSE; $("#svPause").setAttribute("aria-label", "Pause");
   seen.add(s.id); store.set("seen", [...seen]); $(`[data-story="${s.id}"]`)?.classList.add("seen");
   $("#svTitle").textContent = s.label; $("#svRing").innerHTML = img(s.img, { small: true });
   $("#svBars").innerHTML = s.slides.map((_, k) => `<span><i style="width:${k < i ? 100 : 0}%"></i></span>`).join("");
@@ -227,7 +229,7 @@ function showPoll(choice) {
   const base = sl.opts.map((_, k) => 30 + ((s.id.length * 7 + k * 13) % 40));
   base[choice] += 1;
   const tot = base.reduce((a, b) => a + b, 0);
-  $$(".sv-poll button").forEach((b, k) => { const pct = Math.round(base[k] / tot * 100); b.querySelector("i").style.width = pct + "%"; b.querySelector("em").textContent = pct + "%" + (k === choice ? " ✓" : ""); b.disabled = true; });
+  $$(".sv-poll button").forEach((b, k) => { const pct = Math.round(base[k] / tot * 100); b.querySelector("i").style.width = pct + "%"; b.querySelector("em").textContent = pct + "%" + (k === choice ? " · yours" : ""); b.disabled = true; });
 }
 function storyTick(now) {
   if (SV.el.hidden) return;
@@ -249,7 +251,7 @@ function storyPrev() {
   if (SV.si > 0) { const n = PP.STORIES[SV.si - 1].id; history.replaceState(null, "", "#story-" + n); SV.si--; storyShow(0); }
   else storyShow(0);
 }
-function storyPause(v) { SV.paused = v; $("#svPause").textContent = v ? "▶" : "❚❚"; $("#svPause").setAttribute("aria-label", v ? "Play" : "Pause"); }
+function storyPause(v) { SV.paused = v; $("#svPause").innerHTML = v ? ICON_PLAY : ICON_PAUSE; $("#svPause").setAttribute("aria-label", v ? "Play" : "Pause"); }
 function storyClose() {
   cancelAnimationFrame(SV.raf); SV.untrap?.();
   const done = () => { SV.el.hidden = true; SV.el.classList.remove("open", "closing"); document.body.classList.remove("locked"); };
