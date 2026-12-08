@@ -125,7 +125,7 @@ function openPanel(html, { from, small = false, label = "", onClose } = {}) {
       { transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})`, transformOrigin: "0 0", opacity: .6, borderRadius: "24px" },
       { transform: "none", transformOrigin: "0 0", opacity: 1 }
     ], { duration: 780, easing: "cubic-bezier(.22,.9,.3,1)" });
-  } else if (!reduced) panel.animate([{ transform: "translateY(24px) scale(.97)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 450, easing: "cubic-bezier(.22,.9,.3,1)" });
+  } else if (!reduced) panel.animate([{ transform: "translateY(36px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 320, easing: "cubic-bezier(.3,.7,.25,1)" });
   panel.focus({ preventScroll: true });
   sound.play("flip");
   closers.push(() => finishPanel());
@@ -143,7 +143,7 @@ function finishPanel(instant = false) {
     anim = panel.animate([{ transform: "none", transformOrigin: "0 0", opacity: 1 },
       { transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})`, transformOrigin: "0 0", opacity: 0 }],
       { duration: 540, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" });
-  } else anim = panel.animate([{ opacity: 1 }, { opacity: 0, transform: "translateY(20px)" }], { duration: 300, fill: "forwards" });
+  } else anim = panel.animate([{ opacity: 1 }, { opacity: 0, transform: "translateY(36px)" }], { duration: 260, easing: "cubic-bezier(.5,0,.75,.4)", fill: "forwards" });
   anim.onfinish = () => { anim.cancel(); done(); };
 }
 layer.addEventListener("click", e => { if (e.target.closest("[data-close]")) closeRoute(); });
@@ -199,7 +199,7 @@ function storyOpen(id) {
   const html = `<article class="tale-panel"><div class="tale-photo">${img(s.img, { eager: true })}</div>
     <div class="tale-text"><h2 class="display">${esc(s.label)}</h2>${s.slides.map(part).join("")}</div></article>`;
   card?.setAttribute("aria-expanded", "true");
-  const p = openPanel(html, { from: card, label: s.label, onClose: () => { card?.setAttribute("aria-expanded", "false"); } });
+  const p = openPanel(html, { label: s.label, onClose: () => { card?.setAttribute("aria-expanded", "false"); } });
   const die = $("#taleDie", p);
   if (die) { setDie(die, 6); die.addEventListener("click", () => rollDice([die], ([v]) => { $("#taleSecret", p).textContent = PP.SHELF_SECRETS[v - 1]; })); }
 }
