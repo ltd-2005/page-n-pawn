@@ -26,14 +26,18 @@ document.addEventListener("error", e => {
   const img = e.target;
   if (img.tagName === "IMG" && img.parentElement?.classList.contains("ph")) { img.parentElement.classList.add("is-empty"); img.remove(); }
 }, true);
-document.addEventListener("load", e => { if (e.target.tagName === "IMG") e.target.parentElement?.classList.add("has-img"); }, true);
+document.addEventListener("load", e => {                                  // shown only once decoded, so it paints in one go (js/photos.js does the same for photos it fetches ahead)
+  const i = e.target; if (i.tagName !== "IMG") return;
+  const on = () => i.parentElement?.classList.add("has-img");
+  i.decode ? i.decode().then(on, on) : on();
+}, true);
 
 function img(key, { cls = "", eager = false, small = false } = {}) {
   const m = PP.IMAGES[key];
   if (!m) return "";
   const n = String(m.n).padStart(2, "0");
   return `<span class="ph ${small ? "ph-small" : ""} ${cls}" style="--ar:${m.w}/${m.h}" data-n="#${n}" data-file="${key}.jpg · ${m.w}×${m.h}">` +
-    `<img src="assets/img/${key}.jpg" alt="${esc(m.alt)}" width="${m.w}" height="${m.h}" ${eager ? "" : 'loading="lazy"'} decoding="async">` +
+    `<img src="assets/img/${key}.jpg" alt="${esc(m.alt)}" width="${m.w}" height="${m.h}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">` +
     `<span class="ph-desc">${esc(m.alt)}</span></span>`;
 }
 function hydrate(root = document) {
@@ -425,27 +429,33 @@ const MEEPLE = `<svg viewBox="0 0 40 40"><path fill="currentColor" d="M20 4a6 6 
   if (reduced) return;
   const clock = $("#ltClock"), bar = $("#ltBar");
   const mins = PP.LONGTABLE.map(s => { const [h, m] = s.time.split(/[: ]/); return ((+h % 12) + (s.time.includes("pm") ? 12 : 0)) * 60 + +m; });
-  let ticking = false;
-  function update() {
+  const lightA = $(".lt-light .a"), lightB = $(".lt-light .b"), shade = $(".lt-shade");
+  let ticking = false, secTop = 0, secH = 0, maxX = 0, lastClock = "", lastSx = 1e9, lastSy = 1e9, lastLamp = -1;
+  const cache = () => { secTop = scrollY + sec.getBoundingClientRect().top; secH = sec.offsetHeight; maxX = track.offsetWidth - innerWidth; };
+  function update() {                                                   // read phase: only scrollY and cached numbers, no layout questions
     ticking = false;
-    const r = sec.getBoundingClientRect(), total = sec.offsetHeight - innerHeight;
-    const p = clamp(-r.top / total, 0, 1);
-    if (r.bottom < 0 || r.top > innerHeight) return;
-    const vw = innerWidth, maxX = track.offsetWidth - vw;
-    track.style.transform = `translate3d(${-p * maxX}px,0,0)`;
-    sec.style.setProperty("--p", p.toFixed(4));
-    // sun moves across: shadows swing from long-left to short, then lamplight casts down-right
-    const sx = p < .6 ? -22 + p / .6 * 28 : 6 + (p - .6) * 20, sy = p < .6 ? 16 - p * 8 : 10 + (p - .6) * 10;
-    track.style.setProperty("--sx", sx.toFixed(1) + "px"); track.style.setProperty("--sy", sy.toFixed(1) + "px");
-    track.style.setProperty("--lamp", clamp((p - .45) / .3, 0, 1).toFixed(3));
-    const f = p * (mins.length - 1), k = Math.min(Math.floor(f), mins.length - 2), m = mins[k] + (mins[k + 1] - mins[k]) * (f - k);
-    const hh = Math.floor(m / 60), mm = Math.floor(m % 60 / 5) * 5;
-    clock.textContent = `${((hh + 11) % 12) + 1}:${String(mm).padStart(2, "0")} ${hh >= 12 ? "pm" : "am"}`;
-    clock.parentElement.style.setProperty("--clock", (m / 720 * 360 % 360) + "deg");
-    bar.parentElement.style.setProperty("--p", p.toFixed(4));
+    const y = scrollY, vh = innerHeight, top = secTop - y, total = secH - vh;
+    if (top + secH < 0 || top > vh) return;
+    const p = clamp(-top / total, 0, 1);
+    PPFrame.write(() => {
+      track.style.transform = `translate3d(${(-p * maxX).toFixed(1)}px,0,0)`;
+      lightA.style.opacity = (1 - p).toFixed(3); lightB.style.opacity = p.toFixed(3); shade.style.opacity = (p * .42).toFixed(3);   // opacity only: no repaint
+      // sun moves across: shadows swing from long-left to short, then lamplight casts down-right. Stepped in whole pixels so the objects restyle rarely.
+      const sx = Math.round(p < .6 ? -22 + p / .6 * 28 : 6 + (p - .6) * 20), sy = Math.round(p < .6 ? 16 - p * 8 : 10 + (p - .6) * 10);
+      if (sx !== lastSx || sy !== lastSy) { lastSx = sx; lastSy = sy; track.style.setProperty("--sx", sx + "px"); track.style.setProperty("--sy", sy + "px"); }
+      const lamp = Math.round(clamp((p - .45) / .3, 0, 1) * 20) / 20;
+      if (lamp !== lastLamp) { lastLamp = lamp; track.style.setProperty("--lamp", lamp); }
+      const f = p * (mins.length - 1), k = Math.min(Math.floor(f), mins.length - 2), m = mins[k] + (mins[k + 1] - mins[k]) * (f - k);
+      const hh = Math.floor(m / 60), mm = Math.floor(m % 60 / 5) * 5;
+      const label = `${((hh + 11) % 12) + 1}:${String(mm).padStart(2, "0")} ${hh >= 12 ? "pm" : "am"}`;
+      if (label !== lastClock) { clock.textContent = label; lastClock = label; }
+      clock.parentElement.style.setProperty("--clock", (m / 720 * 360 % 360).toFixed(1) + "deg");
+      bar.parentElement.style.setProperty("--p", p.toFixed(4));
+    });
   }
-  addEventListener("scroll", () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-  addEventListener("resize", update); update();
+  addEventListener("scroll", () => { if (!ticking) { ticking = true; PPFrame.read(update); } }, { passive: true });
+  const remeasure = () => { cache(); ticking = true; PPFrame.read(update); };
+  addEventListener("resize", remeasure); addEventListener("load", remeasure); new ResizeObserver(remeasure).observe(document.body); cache(); update();
 })();
 
 /* ================= 5. THE SHELF ================= */
@@ -756,20 +766,26 @@ drawer.addEventListener("submit", e => {
 
 /* ================= Scroll niceties ================= */
 const heroTable = $("#heroTable"), objs = $$(".obj[data-depth]");
-const mast = $("#masthead"); let lastY = scrollY;
-function onScroll() {
-  const y = scrollY;
-  if (!reduced && y < innerHeight * 1.2) {
-    const k = Math.min(y / innerHeight, 1);
-    heroTable.style.setProperty("--tilt", (k * 14).toFixed(2) + "deg");
-    heroTable.style.setProperty("--lift", (k * -20).toFixed(1) + "px");
-    objs.forEach(o => o.style.setProperty("--drift", (-y * o.dataset.depth * .18).toFixed(1) + "px"));
-  }
-  mast.classList.toggle("hide", y > 500 && y > lastY && !document.body.classList.contains("locked"));
+const mast = $("#masthead"); let lastY = scrollY, heroDone = false, mastHidden = false, sQ = false;
+function onScroll() {                                                   // read phase
+  sQ = false;
+  const y = scrollY, down = y > lastY, locked = document.body.classList.contains("locked");
+  const hide = y > 500 && down && !locked;
   lastY = y;
+  const inHero = !reduced && y < innerHeight * 1.2;
+  if (!inHero && heroDone && hide === mastHidden) return;
+  PPFrame.write(() => {
+    if (inHero) {
+      heroDone = false;
+      const k = Math.min(y / innerHeight, 1);
+      heroTable.style.setProperty("--tilt", (k * 14).toFixed(2) + "deg");
+      heroTable.style.setProperty("--lift", (k * -20).toFixed(1) + "px");
+      objs.forEach(o => o.style.setProperty("--drift", (-y * o.dataset.depth * .18).toFixed(1) + "px"));
+    } else heroDone = true;
+    if (hide !== mastHidden) { mast.classList.toggle("hide", hide); mastHidden = hide; }
+  });
 }
-let sTick = false;
-addEventListener("scroll", () => { if (!sTick) { sTick = true; requestAnimationFrame(() => { sTick = false; onScroll(); }); } }, { passive: true });
+addEventListener("scroll", () => { if (!sQ) { sQ = true; PPFrame.read(onScroll); } }, { passive: true });
 
 // Reveals, pointer light and tilt live in js/motion.js.
 

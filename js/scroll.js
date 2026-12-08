@@ -126,8 +126,8 @@
     };
     jraf = requestAnimationFrame(step);
   }
-  function toSection(id) { setActive(id); glideTo(() => sectionTop(id), id); }
-  function toEl(node, opts = {}) { if (!node) return; glideTo(() => elTop(node, opts.block)); }
+  function toSection(id) { setActive(id); window.PPPhotos?.prioritize(document.getElementById(id)); glideTo(() => sectionTop(id), id); }
+  function toEl(node, opts = {}) { if (!node) return; window.PPPhotos?.prioritize(node); glideTo(() => elTop(node, opts.block)); }
   window.PPScroll = { toSection, to: toEl, get jumping() { return jumping; } };
 
   document.addEventListener("click", e => {
@@ -170,23 +170,30 @@
     }
   }
 
-  let spyRaf = 0;
+  // Section tops are measured once (and again whenever the page resizes or settles), so a scroll frame never has to ask the layout for anything.
+  let tops = [], maxYc = 0, spyQ = false;
+  function measure() { const y = scrollY; tops = ids.map(s => y + document.getElementById(s).getBoundingClientRect().top); maxYc = maxY(); }
   function spy() {
-    spyRaf = 0;
-    const p = maxY() > 0 ? Math.min(1, Math.max(0, scrollY / maxY())) : 0;
-    bar.firstElementChild.style.transform = `scaleX(${p.toFixed(4)})`;
-    if (jumping !== null) return;
-    const line = innerHeight * 0.35, atEnd = scrollY + innerHeight >= document.documentElement.scrollHeight - 2;
+    spyQ = false;
+    const y = scrollY, vh = innerHeight, line = y + vh * 0.35, atEnd = y + vh >= maxYc + vh - 2;
+    const p = maxYc > 0 ? Math.min(1, Math.max(0, y / maxYc)) : 0;
     let id = ids[0];
-    for (const s of ids) if (document.getElementById(s).getBoundingClientRect().top <= line) id = s;
-    if (scrollY < 4) id = ids[0]; else if (atEnd) id = ids[ids.length - 1];
-    setActive(id);
+    for (let i = 0; i < ids.length; i++) if (tops[i] <= line) id = ids[i];
+    if (y < 4) id = ids[0]; else if (atEnd) id = ids[ids.length - 1];
+    PPFrame.write(() => {
+      bar.firstElementChild.style.transform = `scaleX(${p.toFixed(4)})`;
+      if (jumping === null) setActive(id);
+    });
   }
-  function queueSpy() { if (!spyRaf) spyRaf = requestAnimationFrame(spy); }
+  function queueSpy() { if (!spyQ) { spyQ = true; PPFrame.read(spy); } }
+  let measureT = 0;
+  const remeasure = () => { clearTimeout(measureT); measureT = setTimeout(() => { measure(); queueSpy(); }, 60); };
+  measure();
   addEventListener("scroll", queueSpy, { passive: true });
-  addEventListener("resize", () => { navBox && delete navBox.dataset.ready; queueSpy(); });
-  new ResizeObserver(queueSpy).observe(document.body);
-  document.fonts?.ready.then(() => { navBox && delete navBox.dataset.ready; queueSpy(); });
+  addEventListener("resize", () => { navBox && delete navBox.dataset.ready; remeasure(); });
+  addEventListener("load", remeasure);
+  new ResizeObserver(remeasure).observe(document.body);
+  document.fonts?.ready.then(() => { navBox && delete navBox.dataset.ready; remeasure(); });
   spy();
 
   // opening the page at #section lands there; once more after fonts and layout settle
