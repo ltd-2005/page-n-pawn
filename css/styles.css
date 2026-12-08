@@ -824,7 +824,7 @@ p, li, figcaption { text-wrap: pretty; }
   .btn:hover, .token:hover, .sheet:hover, .mem:hover { transform: none; }
 }
 
-/* ---------- Scroll furniture: progress bar, section rail, sliding nav mark (js/scroll.js) ---------- */
+/* ---------- Scroll furniture: progress bar, sliding nav mark (js/scroll.js) ---------- */
 .shelf-row, .strip, .gallery { overflow-y: hidden; }
 .progress { position: fixed; inset: 0 0 auto 0; height: 4px; z-index: 60; pointer-events: none; }
 .progress i { display: block; height: 100%; background: var(--accent); transform-origin: left; transform: scaleX(0); box-shadow: 0 1px 0 var(--ink); transition: background-color .6s; }
@@ -834,16 +834,7 @@ p, li, figcaption { text-wrap: pretty; }
 .nav a { transition: color .25s; }
 .nav a.active { color: var(--accent-ink); }
 .nav a:hover { color: var(--accent-ink); }
-.rail { position: fixed; right: clamp(.5rem, 1.2vw, 1.1rem); top: 50%; translate: 0 -50%; z-index: 45; display: none; flex-direction: column; align-items: flex-end; gap: 2px; }
-@media (min-width: 1100px) and (hover: hover) { .rail { display: flex; } }
-.rail a { position: relative; display: flex; align-items: center; justify-content: flex-end; gap: .6rem; height: 22px; padding-right: 2px; text-decoration: none; }
-.rail a i { width: 10px; height: 10px; border-radius: var(--r-pill); background: var(--cream); border: var(--bw) solid var(--espresso); transition: height .45s var(--pop), background-color .3s, translate .45s var(--pop); box-shadow: 0 0 0 2px rgba(244,236,221,.55); }
-.rail a.on i { height: 22px; background: var(--accent); }
-.rail a:hover i, .rail a:focus-visible i { background: var(--accent); }
-.rail-label { position: absolute; right: 26px; white-space: nowrap; font: 600 .82rem/1 var(--f-body); background: var(--espresso); color: var(--cream); padding: .4rem .7rem; border-radius: var(--r-pill); opacity: 0; pointer-events: none; transition: opacity .2s; }
-.rail a:hover .rail-label, .rail a:focus-visible .rail-label { opacity: 1; }
-.rail a:focus-visible { outline-offset: 2px; }
-@media (prefers-reduced-motion: reduce) { .nav-ink, .rail a i, .rail-label { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .nav-ink { transition: none; } }
 
 /* Long table: on desktop it is exactly one screen. Narrower screens stack the stops and scroll normally, with no sideways movement. */
 @media (min-width: 901px) { .longtable { height: 100svh; min-height: 640px; } }
