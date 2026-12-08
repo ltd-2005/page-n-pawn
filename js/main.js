@@ -2,6 +2,13 @@
 (() => {
 "use strict";
 
+/* Input modality: pointer or touch hides focus rings, the keyboard brings them back. */
+{
+  const root = document.documentElement, set = v => { if (root.dataset.input !== v) root.dataset.input = v; };
+  addEventListener("pointerdown", () => set("pointer"), true);
+  addEventListener("keydown", e => { if (e.key === "Tab" || e.key.startsWith("Arrow") || e.key === "Enter" || e.key === " ") set("keyboard"); }, true);
+}
+
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
