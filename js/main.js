@@ -9,8 +9,6 @@ const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;"
 const slug = s => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "");
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const rand = a => a[Math.floor(Math.random() * a.length)];
-const ICON_PAUSE = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg>';
-const ICON_PLAY = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10-6.5z"/></svg>';
 const DAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
 const DAY_NAMES = { Mon: "Monday", Tue: "Tuesday", Wed: "Wednesday", Thu: "Thursday", Fri: "Friday", Sat: "Saturday", Sun: "Sunday" };
 const todayKey = DAYS[new Date().getDay()];
@@ -188,114 +186,23 @@ $("#rollResult").addEventListener("click", e => {
 $("#heroBook").addEventListener("click", () => { sound.play("flip"); PPScroll.to($("#stories")); });
 $("#heroCup").addEventListener("click", () => PPScroll.to($("#menu")));
 
-/* ================= 2. STORIES ================= */
-const seen = new Set(store.get("seen", []));
-$("#rings").innerHTML = PP.STORIES.map(s => `<li><button class="ring-btn ${seen.has(s.id) ? "seen" : ""}" data-story="${s.id}" aria-label="Story: ${esc(s.label)}">
-  <span class="ring"><span class="ring-in">${img(s.img, { small: true })}</span></span><span class="lbl">${esc(s.label)}</span></button></li>`).join("");
-$("#rings").addEventListener("click", e => { const b = e.target.closest("[data-story]"); if (b) go("#story-" + b.dataset.story); });
-
-const SV = { el: $("#storyViewer"), frame: $("#svFrame"), si: 0, i: 0, start: 0, elapsed: 0, paused: false, raf: 0, untrap: null, dur: 6500 };
+/* ================= 2. TALES: cards that open into a panel ================= */
+$("#tales").innerHTML = PP.STORIES.map(s => `<li><button class="tale" data-story="${s.id}" aria-expanded="false" aria-haspopup="dialog">
+  ${img(s.img, { small: true })}<span class="tale-body"><b>${esc(s.label)}</b><span>${esc(s.teaser)}</span></span><span class="tale-plus" aria-hidden="true"></span></button></li>`).join("");
+$("#tales").addEventListener("click", e => { const b = e.target.closest("[data-story]"); if (b) go("#story-" + b.dataset.story); });
 function storyOpen(id) {
-  const si = PP.STORIES.findIndex(s => s.id === id); if (si < 0) return closeAll();
-  if (SV.el.hidden) {
-    const ring = $(`[data-story="${id}"] .ring`);
-    if (ring) { const r = ring.getBoundingClientRect(); SV.frame.style.setProperty("--fx", (r.left + r.width / 2 - innerWidth / 2) + "px"); SV.frame.style.setProperty("--fy", (r.top + r.height / 2 - innerHeight / 2) + "px"); }
-    SV.el.hidden = false; SV.el.classList.remove("closing"); SV.el.classList.add("open");
-    document.body.classList.add("locked");
-    SV.untrap = trap(SV.el, closeRoute);
-    closers.push(storyClose);
-    $("#svClose").focus({ preventScroll: true });
-  }
-  SV.si = si; storyShow(0);
+  const s = PP.STORIES.find(x => x.id === id); if (!s) return closeAll();
+  const card = $(`[data-story="${id}"]`);
+  const part = sl => sl.dice
+    ? `<div class="tale-part"><h3>${esc(sl.t)}</h3><div class="tale-dice"><button class="die" id="taleDie" aria-label="Roll for a shelf secret"></button><p id="taleSecret" aria-live="polite">Every roll turns up something we have never written down before. Well, six things.</p></div></div>`
+    : `<div class="tale-part"><h3>${esc(sl.t)}</h3>${sl.s ? `<p>${esc(sl.s)}</p>` : ""}</div>`;
+  const html = `<article class="tale-panel"><div class="tale-photo">${img(s.img, { eager: true })}</div>
+    <div class="tale-text"><h2 class="display">${esc(s.label)}</h2>${s.slides.map(part).join("")}</div></article>`;
+  card?.setAttribute("aria-expanded", "true");
+  const p = openPanel(html, { from: card, label: s.label, onClose: () => { card?.setAttribute("aria-expanded", "false"); } });
+  const die = $("#taleDie", p);
+  if (die) { setDie(die, 6); die.addEventListener("click", () => rollDice([die], ([v]) => { $("#taleSecret", p).textContent = PP.SHELF_SECRETS[v - 1]; })); }
 }
-function storyShow(i) {
-  const s = PP.STORIES[SV.si];
-  SV.i = i; SV.start = performance.now(); SV.elapsed = 0; SV.paused = false; $("#svPause").innerHTML = ICON_PAUSE; $("#svPause").setAttribute("aria-label", "Pause");
-  seen.add(s.id); store.set("seen", [...seen]); $(`[data-story="${s.id}"]`)?.classList.add("seen");
-  $("#svTitle").textContent = s.label; $("#svRing").innerHTML = img(s.img, { small: true });
-  $("#svBars").innerHTML = s.slides.map((_, k) => `<span><i style="width:${k < i ? 100 : 0}%"></i></span>`).join("");
-  const sl = s.slides[i];
-  const media = $("#svMedia"); media.innerHTML = img(s.img, { eager: true }); media.classList.toggle("dim", i > 0);
-  let html = "";
-  if (sl.poll) {
-    const votes = store.get("poll:" + s.id + i, null);
-    html = `<h3>${esc(sl.poll)}</h3><div class="sv-poll">${sl.opts.map((o, k) => `<button data-vote="${k}"><i></i><span>${esc(o)}<em></em></span></button>`).join("")}</div>`;
-    setTimeout(() => votes !== null && showPoll(votes), 0);
-  } else if (sl.dice) {
-    html = `<h3>${esc(sl.t)}</h3><div class="sv-dice"><button class="die" id="svDie" aria-label="Roll for a shelf secret"></button><p id="svSecret">Every roll turns up something we've never written down before. Well, six things.</p></div>`;
-  } else html = `<h3>${esc(sl.t)}</h3>${sl.s ? `<p>${esc(sl.s)}</p>` : ""}`;
-  const tx = $("#svText"); tx.innerHTML = html; tx.classList.remove("anim"); void tx.offsetWidth; tx.classList.add("anim");
-  if (sl.dice) setDie($("#svDie"), 6);
-  SV.dur = sl.poll || sl.dice ? 9000 : 6500;
-  cancelAnimationFrame(SV.raf); SV.raf = requestAnimationFrame(storyTick);
-}
-function showPoll(choice) {
-  const s = PP.STORIES[SV.si], sl = s.slides[SV.i];
-  const base = sl.opts.map((_, k) => 30 + ((s.id.length * 7 + k * 13) % 40));
-  base[choice] += 1;
-  const tot = base.reduce((a, b) => a + b, 0);
-  $$(".sv-poll button").forEach((b, k) => { const pct = Math.round(base[k] / tot * 100); b.querySelector("i").style.width = pct + "%"; b.querySelector("em").textContent = pct + "%" + (k === choice ? " · yours" : ""); b.disabled = true; });
-}
-function storyTick(now) {
-  if (SV.el.hidden) return;
-  if (!SV.paused) SV.elapsed = now - SV.start;
-  else SV.start = now - SV.elapsed;
-  const p = clamp(SV.elapsed / SV.dur, 0, 1);
-  const bar = $$("#svBars i")[SV.i]; if (bar) bar.style.width = p * 100 + "%";
-  if (p >= 1) return storyNext();
-  SV.raf = requestAnimationFrame(storyTick);
-}
-function storyNext() {
-  const s = PP.STORIES[SV.si];
-  if (SV.i < s.slides.length - 1) return storyShow(SV.i + 1);
-  if (SV.si < PP.STORIES.length - 1) { const n = PP.STORIES[SV.si + 1].id; history.replaceState(null, "", "#story-" + n); storyOpen(n); }
-  else closeRoute();
-}
-function storyPrev() {
-  if (SV.i > 0) return storyShow(SV.i - 1);
-  if (SV.si > 0) { const n = PP.STORIES[SV.si - 1].id; history.replaceState(null, "", "#story-" + n); SV.si--; storyShow(0); }
-  else storyShow(0);
-}
-function storyPause(v) { SV.paused = v; $("#svPause").innerHTML = v ? ICON_PLAY : ICON_PAUSE; $("#svPause").setAttribute("aria-label", v ? "Play" : "Pause"); }
-function storyClose() {
-  cancelAnimationFrame(SV.raf); SV.untrap?.();
-  const done = () => { SV.el.hidden = true; SV.el.classList.remove("open", "closing"); document.body.classList.remove("locked"); };
-  if (reduced) return done();
-  SV.el.classList.add("closing"); setTimeout(done, 300);
-}
-// tap / hold / swipe
-let down = null;
-SV.frame.addEventListener("pointerdown", e => {
-  if (e.target.closest(".sv-top button, .sv-poll, .sv-dice")) return;
-  down = { x: e.clientX, y: e.clientY, t: performance.now(), zone: e.target.closest(".sv-zone") };
-  down.hold = setTimeout(() => storyPause(true), 220);
-});
-SV.frame.addEventListener("pointerup", e => {
-  if (!down) return; clearTimeout(down.hold);
-  const dy = e.clientY - down.y, dt = performance.now() - down.t;
-  if (dy > 90) closeRoute();
-  else if (dt < 220 && down.zone) down.zone.id === "svNext" ? storyNext() : storyPrev();
-  else if (SV.paused) storyPause(false);
-  down = null;
-});
-SV.frame.addEventListener("pointercancel", () => { if (down) clearTimeout(down.hold); down = null; });
-$("#svNext").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); storyNext(); } });
-$("#svPrev").addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); storyPrev(); } });
-$("#svClose").addEventListener("click", closeRoute);
-$("#svPause").addEventListener("click", () => storyPause(!SV.paused));
-SV.el.addEventListener("click", e => {
-  const v = e.target.closest("[data-vote]");
-  if (v) { const s = PP.STORIES[SV.si]; store.set("poll:" + s.id + SV.i, +v.dataset.vote); showPoll(+v.dataset.vote); sound.play("pop"); SV.start = performance.now() - SV.dur * 0.55; }
-  if (e.target.closest("#svDie")) {
-    rollDice([$("#svDie")], ([v]) => { $("#svSecret").textContent = PP.SHELF_SECRETS[v - 1]; SV.start = performance.now() - 1500; });
-  }
-});
-document.addEventListener("keydown", e => {
-  if (SV.el.hidden) return;
-  if (e.key === "ArrowRight") storyNext();
-  else if (e.key === "ArrowLeft") storyPrev();
-  else if (e.key === " " && !e.target.closest("button")) { e.preventDefault(); storyPause(!SV.paused); }
-});
 onRoute("story-", storyOpen);
 
 /* ================= 3. LOCATION BOXES ================= */

@@ -125,7 +125,7 @@
   }
   function close() {
     if (lb.hidden || busy) return;
-    const done = () => { lb.hidden = true; lb.classList.remove("open", "closing"); busy = false; if ($("#panelLayer")?.hidden !== false && $("#drawerLayer")?.hidden !== false && $("#storyViewer")?.hidden !== false) document.body.classList.remove("locked"); opener?.focus?.({ preventScroll: true }); };
+    const done = () => { lb.hidden = true; lb.classList.remove("open", "closing"); busy = false; if ($("#panelLayer")?.hidden !== false && $("#drawerLayer")?.hidden !== false) document.body.classList.remove("locked"); opener?.focus?.({ preventScroll: true }); };
     if (reduced) return done();
     busy = true; lb.classList.add("closing");
     const a = rectOf(items.length > 1 && origin?.dataset?.key !== items[idx] ? $(`.pw-tile[data-key="${items[idx]}"]`) : origin), b = media.getBoundingClientRect();

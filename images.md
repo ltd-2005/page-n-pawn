@@ -13,14 +13,14 @@
 | # | Filename | Size (px) | Ratio | Where it appears | What goes there |
 |---|---|---|---|---|---|
 | 01 | `assets/img/hero-table.jpg` | 2400 × 1600 | 3:2 | Hero · the open table. Once the photo is in, the drawn board and grain hide (the score sheet and meeple drift in the page margins instead); the clickable book (left), cup (top right) and dice (bottom right) stay on top, so leave those areas fairly clear | Top-down view of a cafe table mid-game, board, two coffees, dice and a stack of paperbacks |
-| 02 | `assets/img/story-began.jpg` | 1080 × 1620 | 2:3 | Story rings · ring thumbnail and full-screen story background | Old wooden table propped up on a paperback, with a battered Carcassonne box beside it |
-| 03 | `assets/img/story-longest.jpg` | 1080 × 1620 | 2:3 | Story rings · ring thumbnail and full-screen story background | A table covered in a late-game sprawl, four empty mugs, window dark outside |
-| 04 | `assets/img/story-regulars.jpg` | 1080 × 1620 | 2:3 | Story rings · ring thumbnail and full-screen story background | Weathered hands around a mug with a name written on masking tape, a paperback beside it |
-| 05 | `assets/img/story-shelf.jpg` | 1080 × 1620 | 2:3 | Story rings · ring thumbnail and full-screen story background | Behind the counter, game boxes stacked floor to ceiling, a ladder leaning on them, one hand reaching up for a box |
-| 06 | `assets/img/story-meeple.jpg` | 1080 × 1620 | 2:3 | Story rings · ring thumbnail and full-screen story background | A single wooden meeple on a plate next to half a croissant |
-| 07 | `assets/img/story-children.jpg` | 1080 × 1620 | 2:3 | Story rings · ring thumbnail and full-screen story background | Small hands placing tiles on a low table, crayons scattered |
-| 08 | `assets/img/story-staffpicks.jpg` | 1080 × 1620 | 2:3 | Story rings · ring thumbnail and full-screen story background | A staff member's handwritten pick card tucked into a book |
-| 09 | `assets/img/story-thisweek.jpg` | 1080 × 1620 | 2:3 | Story rings · ring thumbnail and full-screen story background | Chalkboard by the door with this week's events written out |
+| 02 | `assets/img/story-began.jpg` | 1080 × 1620 | 2:3 | Tales from the tables · card photo and story panel photo | Old wooden table propped up on a paperback, with a battered Carcassonne box beside it |
+| 03 | `assets/img/story-longest.jpg` | 1080 × 1620 | 2:3 | Tales from the tables · card photo and story panel photo | A table covered in a late-game sprawl, four empty mugs, window dark outside |
+| 04 | `assets/img/story-regulars.jpg` | 1080 × 1620 | 2:3 | Tales from the tables · card photo and story panel photo | Weathered hands around a mug with a name written on masking tape, a paperback beside it |
+| 05 | `assets/img/story-shelf.jpg` | 1080 × 1620 | 2:3 | Tales from the tables · card photo and story panel photo | Behind the counter, game boxes stacked floor to ceiling, a ladder leaning on them, one hand reaching up for a box |
+| 06 | `assets/img/story-meeple.jpg` | 1080 × 1620 | 2:3 | Tales from the tables · card photo and story panel photo | A single wooden meeple on a plate next to half a croissant |
+| 07 | `assets/img/story-children.jpg` | 1080 × 1620 | 2:3 | Tales from the tables · card photo and story panel photo | Small hands placing tiles on a low table, crayons scattered |
+| 08 | `assets/img/story-staffpicks.jpg` | 1080 × 1620 | 2:3 | Tales from the tables · card photo and story panel photo | A staff member's handwritten pick card tucked into a book |
+| 09 | `assets/img/story-thisweek.jpg` | 1080 × 1620 | 2:3 | Tales from the tables · card photo and story panel photo | Chalkboard by the door with this week's events written out |
 | 10 | `assets/img/greenpoint-lid.jpg` | 1200 × 900 | 4:3 | Location box lid (Three tables section) | Greenpoint storefront, tall print-shop windows, painted sign, bikes outside |
 | 11 | `assets/img/greenpoint-1.jpg` | 1600 × 1067 | 3:2 | Location panel gallery (opens when a box lid is lifted) | The long communal table in Greenpoint under hanging lamps, one reader far down the table seen from behind |
 | 12 | `assets/img/greenpoint-2.jpg` | 1600 × 1067 | 3:2 | Location panel gallery (opens when a box lid is lifted) | Old letterpress drawers on the wall now holding game pieces |
