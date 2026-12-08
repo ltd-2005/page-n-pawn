@@ -776,13 +776,13 @@ let sTick = false;
 addEventListener("scroll", () => { if (!sTick) { sTick = true; requestAnimationFrame(() => { sTick = false; onScroll(); }); } }, { passive: true });
 
 $$(".section-head, .private-copy, .quiz-card, .rules-list").forEach(el => el.classList.add("rv"));
-// Items that enter together (a row of cards, the staff grid) arrive 70ms apart; the delay is cleared afterwards so hover transitions stay instant.
+// Items that enter together (a row of cards, the staff grid) arrive 70ms apart.
 const io = new IntersectionObserver(es => {
   let i = 0;
   es.forEach(e => {
     if (!e.isIntersecting) return;
     const el = e.target;
-    if (!reduced && i) { el.style.transitionDelay = Math.min(i, 5) * 70 + "ms"; setTimeout(() => { el.style.transitionDelay = ""; }, 1100); }
+    if (!reduced && i) el.style.animationDelay = Math.min(i, 5) * 70 + "ms";
     el.classList.add("in"); io.unobserve(el); i++;
   });
 }, { rootMargin: "0px 0px -8% 0px" });
