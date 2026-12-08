@@ -28,14 +28,10 @@ PP.pic = (key, alt, w, h, attrs) => {
 /* style attribute for a photo frame: its ratio, plus the 24 px preview that shows behind the photo until it has loaded */
 PP.frame = (key, m) => `--ar:${m.w}/${m.h}` + (PP.BLUR && PP.BLUR[key] ? `;--blur:url('${PP.BLUR[key]}')` : "");
 
-/* One-at-a-time accordions (packages, house rules, events). Opening an item closes its siblings and the clicked header is pinned to its spot while they animate, so the page never jumps when a panel above it collapses. */
+/* One-at-a-time accordions (packages, house rules, events). Opening an item closes its siblings. Nothing touches the scroll position: scrollY stays exactly where it was (the lists set overflow-anchor: none so the browser does not adjust it either). */
 PP.exclusive = (btn, item, siblings, btnSel) => {
   const open = !item.classList.contains("open");
-  const top = btn.getBoundingClientRect().top, t0 = performance.now();
   siblings.forEach(s => { if (s !== item && s.classList.contains("open")) { s.classList.remove("open"); s.querySelector(btnSel)?.setAttribute("aria-expanded", "false"); } });
   item.classList.toggle("open", open); btn.setAttribute("aria-expanded", open);
-  if (!open) return open;
-  const pin = () => { const d = btn.getBoundingClientRect().top - top; if (Math.abs(d) > 0.5) window.scrollBy(0, d); if (performance.now() - t0 < 700) requestAnimationFrame(pin); };
-  requestAnimationFrame(pin);
   return open;
 };

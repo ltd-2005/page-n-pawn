@@ -180,3 +180,7 @@
   68% { transform: translate(67px, 21px); }
   85% { transform: translate(-80px, 63px); }
 }
+
+/* expanding or collapsing a panel never moves the page: no browser scroll anchoring on these lists */
+.packages, #rulesList, #events, .rules-list, .events { overflow-anchor: none; }
+html, body { overflow-anchor: none; }
