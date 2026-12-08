@@ -1,6 +1,8 @@
 /* Drifting game-piece decorations in the page margins.
    The hand-drawn objects (meeple, dice, pawn, cup, book, bookmark, score tag, card) live here once real photos fill the image slots.
-   Purely decorative: aria-hidden, no pointer events, static under prefers-reduced-motion, paused while off screen. */
+   Purely decorative: aria-hidden, static under prefers-reduced-motion, paused while off screen.
+   Placement is solved from layout: each icon keeps clear of every text node and control in its section (drift and hover hop included),
+   sliding up or down its margin to the nearest free slot, or hidden when there is none. Measured in PPFrame.read, applied in PPFrame.write. */
 (() => {
   const S = (vb, body) => `<svg viewBox="${vb}" aria-hidden="true" focusable="false">${body}</svg>`;
   const KINDS = {
@@ -37,10 +39,62 @@
     const layer = document.createElement("div");
     layer.className = "decor"; layer.setAttribute("aria-hidden", "true");
     layer.innerHTML = PLAN[sec.id].map(([k, side, top, size, col, rot, anim, delay]) =>
-      `<span class="dc dc-${side} dc-${anim}" style="--top:${top}%;--s:${size}px;--c:${COLORS[col]};--r:${rot}deg;--d:${delay}s">${KINDS[k]}</span>`).join("");
+      `<span class="dc dc-${side} dc-${anim}" data-top="${top}" style="--top:${top}%;--s:${size}px;--c:${COLORS[col]};--r:${rot}deg;--d:${delay}s">${KINDS[k]}</span>`).join("");
     sec.classList.add("has-decor");
     sec.prepend(layer);
   });
+
+  /* ---------- keep clear of text ---------- */
+  const STEP = 8, TEXT_PAD = 10;
+  const skip = new Set(["SCRIPT", "STYLE", "NOSCRIPT", "svg", "path"]);
+  const CONTROLS = "button, .btn, input, select, textarea, img, picture, .ph, .token, .day";
+
+  function solve(sec) {
+    const layer = sec.firstElementChild, lr = layer.getBoundingClientRect(), H = lr.height, W = lr.width;
+    if (!H || getComputedStyle(layer).display === "none") return null;
+    // text and control boxes in layer coordinates
+    const boxes = [], add = r => { if (r.width > 1 && r.height > 1) boxes.push([r.left - lr.left, r.top - lr.top, r.right - lr.left, r.bottom - lr.top]); };
+    const tw = document.createTreeWalker(sec, NodeFilter.SHOW_TEXT, { acceptNode: n => !n.nodeValue.trim() || skip.has(n.parentNode.nodeName) || n.parentNode.closest(".decor") ? 2 : 1 });
+    const rg = document.createRange();
+    for (let n; (n = tw.nextNode());) { rg.selectNodeContents(n); for (const r of rg.getClientRects()) add(r); }
+    sec.querySelectorAll(CONTROLS).forEach(e => { if (!e.closest(".decor")) add(e.getBoundingClientRect()); });
+    const out = [], placed = [];
+    for (const d of layer.children) {
+      const s = d.offsetWidth * (innerWidth <= 900 ? .75 : 1), cx0 = d.offsetLeft + (d.offsetWidth - s) / 2;
+      // clearance: drift (up to ~14px down, 12 up, 8 sideways), rotation and scale, plus the hover hop
+      const padX = TEXT_PAD + 12 + s * .12, padT = TEXT_PAD + 16 + s * .12 + 12, padB = TEXT_PAD + 16 + s * .12;
+      const pref = H * d.dataset.top / 100;
+      const free = t => {
+        const x0 = cx0 - padX, x1 = cx0 + s + padX, y0 = t - padT, y1 = t + s + padB;
+        if (x0 < 0 || x1 > W || y0 < 0 || y1 > H) return false;
+        for (const b of boxes) if (b[0] < x1 && b[2] > x0 && b[1] < y1 && b[3] > y0) return false;
+        for (const p of placed) if (p[0] < x1 && p[2] > x0 && p[1] < y1 && p[3] > y0) return false;
+        return true;
+      };
+      let best = null;
+      for (let k = 0; k * STEP <= H && best === null; k++) for (const t of k ? [pref - k * STEP, pref + k * STEP] : [pref]) if (free(t)) { best = t; break; }
+      if (best !== null) placed.push([cx0 - padX, best - padT, cx0 + s + padX, best + s + padB]);
+      out.push([d, best]);
+    }
+    return out;
+  }
+
+  let queued = false;
+  function layout() {
+    if (queued) return; queued = true;
+    PPFrame.read(() => {
+      queued = false;
+      const res = sections.map(sec => solve(sec));
+      PPFrame.write(() => res.forEach(r => r && r.forEach(([d, t]) => {
+        if (t === null) d.classList.add("off"); else { d.classList.remove("off"); d.style.setProperty("--top", t + "px"); }
+      })));
+    });
+  }
+  let tm = 0; const later = (ms = 150) => { clearTimeout(tm); tm = setTimeout(layout, ms); };
+  (document.fonts && document.fonts.ready || Promise.resolve()).then(layout);
+  addEventListener("load", layout); addEventListener("resize", () => later());
+  document.addEventListener("click", () => later(500), true);  // tabs, filters and expanders change what is on screen
+  if ("ResizeObserver" in window) { const ro = new ResizeObserver(() => later(100)); sections.forEach(s => ro.observe(s)); }
 
   // Only animate what is near the viewport.
   if ("IntersectionObserver" in window) {
