@@ -1,4 +1,4 @@
-/* Page & Pawn · welcome screen timing. Shows once per visit (the inline script in <head> decides), never for reduced motion.
+/* Page & Pawn · welcome screen timing. Shows on every load (the inline script in <head> decides), never for reduced motion.
    0 to 3.2 s the scene plays, 3.2 to 4.0 s the curtain opens. Click, tap or any key skips straight to the curtain.
    The page, fonts and photos keep loading behind it. Silent: nothing here touches audio. */
 (() => {
