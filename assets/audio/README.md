@@ -1,6 +1,6 @@
 # Site sounds
 
-Source: the "daybook-sounds" pack Đạt supplied (rendered from the Daybook app's own Web Audio synth, so it is the owner's own material). The pack ships no licence file. The "in-use" set was converted to mono 64 kbps MP3 with a short fade out, 29 KB in total. Played by `js/sound.js` at 40% master volume with a tiny random pitch change.
+Source: the "daybook-sounds" pack Đạt supplied (rendered from the Daybook app's own Web Audio synth, so it is the owner's own material). The pack ships no licence file. The "in-use" set was converted to mono 64 kbps MP3 with a short fade out, 29 KB in total. Played by `js/sound.js` at a master gain of 1.48 (the sources are quiet, peaking between -10 and -29 dBFS) behind a -3 dB limiter with a tiny random pitch change.
 
 Sound is on by default after the first click, tap or key press, and off by default for visitors who prefer reduced motion. The speaker button in the header toggles it and remembers the choice in localStorage (`pp-sound`). Nothing plays on scroll, and hover sounds are skipped for touch.
 
