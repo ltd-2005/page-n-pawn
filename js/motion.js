@@ -63,7 +63,11 @@
   $$(".rv").forEach(el => io.observe(el));
   // the hero headline plays on load
   const h1 = $("#hero-title");
-  if (h1?.classList.contains("split")) { requestAnimationFrame(() => requestAnimationFrame(() => { h1.style.setProperty("--d0", "120ms"); h1.classList.add("go"); setTimeout(() => h1.classList.add("done"), 1700); })); }
+  const playH1 = () => requestAnimationFrame(() => requestAnimationFrame(() => { h1.style.setProperty("--d0", "120ms"); h1.classList.add("go"); setTimeout(() => h1.classList.add("done"), 1700); }));
+  if (h1?.classList.contains("split")) {
+    const root = document.documentElement;   // the welcome screen holds the headline until its curtain opens
+    if (root.classList.contains("sp") && !root.classList.contains("sp-go")) addEventListener("pp:hero", playH1, { once: true }); else playH1();
+  }
 
   /* ---------- expanders (packages) ---------- */
   document.addEventListener("click", e => {

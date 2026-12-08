@@ -58,6 +58,7 @@
     if (done) stop(); else raf = requestAnimationFrame(frame);
   }
   function onWheel(e) {
+    if (document.documentElement.classList.contains("sp-lock")) return;   // welcome screen: page stays put
     if (reduced.matches || e.defaultPrevented || e.ctrlKey || e.metaKey || e.shiftKey) return;
     if (!isNotch(e)) {                                                  // trackpads stay native, except through a pop-up's backdrop
       if (e.deltaY && scrollerFor(e.target, Math.sign(e.deltaY)) === CONTAINED) e.preventDefault();
