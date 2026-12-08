@@ -24,11 +24,12 @@ const LOC = PP.LOC_BY_ID;
 // Missing images fall back to a labelled placeholder. Drop the real file into assets/img/ with the same name.
 document.addEventListener("error", e => {
   const img = e.target;
-  if (img.tagName === "IMG" && img.parentElement?.classList.contains("ph")) { img.parentElement.classList.add("is-empty"); img.remove(); }
+  const ph = img.tagName === "IMG" && img.closest(".ph");
+  if (ph) { ph.classList.add("is-empty"); (img.closest("picture") || img).remove(); }
 }, true);
 document.addEventListener("load", e => {                                  // shown only once decoded, so it paints in one go (js/photos.js does the same for photos it fetches ahead)
   const i = e.target; if (i.tagName !== "IMG") return;
-  const on = () => i.parentElement?.classList.add("has-img");
+  const on = () => i.closest(".ph")?.classList.add("has-img");
   i.decode ? i.decode().then(on, on) : on();
 }, true);
 
@@ -37,7 +38,7 @@ function img(key, { cls = "", eager = false, small = false } = {}) {
   if (!m) return "";
   const n = String(m.n).padStart(2, "0");
   return `<span class="ph ${small ? "ph-small" : ""} ${cls}" style="--ar:${m.w}/${m.h}" data-n="#${n}" data-file="${key}.jpg · ${m.w}×${m.h}">` +
-    `<img src="assets/img/${key}.jpg" alt="${esc(m.alt)}" width="${m.w}" height="${m.h}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">` +
+    PP.pic(key, esc(m.alt), m.w, m.h, eager ? 'fetchpriority="high"' : 'loading="lazy"') +
     `<span class="ph-desc">${esc(m.alt)}</span></span>`;
 }
 function hydrate(root = document) {

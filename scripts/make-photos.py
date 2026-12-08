@@ -4,11 +4,11 @@ usage: python3 scripts/make-photos.py <folder with originals> [slot ...]
 
 Originals are matched to slots by file name (hero-table.jpg, story-began.png, ...: the names in images.md, any image extension).
 Each is cropped to the slot's ratio, resized to the slot's size from js/data.js (the largest it is ever shown, at 2x) and no bigger,
-and written to assets/img/<slot>.jpg as a progressive JPEG. Phone photos are 3 to 8 MB; these come out at 100 to 400 KB, which is what
+and written to assets/img/<slot>.jpg as a progressive JPEG (the fallback) plus <slot>.avif, the smallest encode that scores SSIM >= 0.96 against the resized photo. Phone photos are 3 to 8 MB; these come out at 100 to 400 KB, which is what
 lets the page have them in place before you scroll to them. Every original is trimmed first: a white frame (if any) and a 165 px corner at the right and bottom, where the generator's sparkle logo sits.
 Needs Pillow and numpy (pip install pillow numpy).
 When you replace a photo that is already live, give the new file a new slot filename or expect returning visitors to see the old one once."""
-import os, re, sys
+import io, os, re, sys
 import numpy as np
 from PIL import Image, ImageOps
 
@@ -49,6 +49,38 @@ def cover(im, w, h):
     return im.resize((w, h), Image.LANCZOS) if im.size[0] > w else im
 
 
+TARGET = 0.96          # each AVIF / WebP is the smallest encode whose SSIM against the resized photo is at least this
+STEPS = {"avif": range(50, 91, 4)}   # WebP was tried too: no smaller than the progressive JPG at this score, so it is not written
+
+
+def lum(im):
+    return np.asarray(im.convert("L"), dtype=np.float64)
+
+
+def box(a, k=8):
+    """Mean over k x k windows (summed-area table)."""
+    c = np.pad(a.cumsum(0).cumsum(1), ((1, 0), (1, 0)))
+    return (c[k:, k:] - c[:-k, k:] - c[k:, :-k] + c[:-k, :-k]) / (k * k)
+
+
+def ssim(a, b):
+    mx, my = box(a), box(b)
+    vx, vy, cv = box(a * a) - mx ** 2, box(b * b) - my ** 2, box(a * b) - mx * my
+    return float((((2 * mx * my + 6.5025) * (2 * cv + 58.5225)) / ((mx ** 2 + my ** 2 + 6.5025) * (vx + vy + 58.5225))).mean())
+
+
+def encode_scored(im, slot):
+    ref = lum(im)
+    for ext, qs in STEPS.items():
+        for q in qs:
+            buf = io.BytesIO()
+            im.save(buf, ext.upper(), quality=q, **({"speed": 4} if ext == "avif" else {"method": 6}))
+            if ssim(ref, lum(Image.open(io.BytesIO(buf.getvalue())))) >= TARGET or q == qs[-1]:
+                break
+        open(os.path.join(OUT, f"{slot}.{ext}"), "wb").write(buf.getvalue())
+        print(f"{'':22} .{ext} q{q}  {len(buf.getvalue()) // 1024} KB")
+
+
 def build(src, name, slot):
     w, h = slots[slot]
     im = ImageOps.exif_transpose(Image.open(os.path.join(src, name))).convert("RGB")
@@ -56,7 +88,8 @@ def build(src, name, slot):
     im = cover(im, w, h)
     dest = os.path.join(OUT, slot + ".jpg")
     im.save(dest, "JPEG", quality=HERO_QUALITY if slot == "hero-table" else QUALITY, optimize=True, progressive=True)
-    print(f"{slot:22} {im.size[0]}x{im.size[1]}  {os.path.getsize(dest) // 1024} KB")
+    print(f"{slot:22} {im.size[0]}x{im.size[1]}  jpg {os.path.getsize(dest) // 1024} KB")
+    encode_scored(im, slot)
 
 
 if __name__ == "__main__":

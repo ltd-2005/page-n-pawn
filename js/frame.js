@@ -15,3 +15,8 @@
   const sched = () => { if (!on) { on = true; requestAnimationFrame(run); } };
   window.PPFrame = { read(f) { R.push(f); sched(); }, write(f) { W.push(f); sched(); } };
 })();
+
+/* Photo markup shared by main.js and gallery.js: AVIF first, the JPG as the fallback every other browser can show (WebP was tried: about the same size as the JPG at this quality, so it is not shipped). */
+PP.pic = (key, alt, w, h, attrs) =>
+  `<picture><source srcset="assets/img/${key}.avif" type="image/avif">` +
+  `<img src="assets/img/${key}.jpg" alt="${alt}" width="${w}" height="${h}" ${attrs} decoding="async"></picture>`;
