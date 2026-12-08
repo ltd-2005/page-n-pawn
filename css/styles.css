@@ -84,7 +84,13 @@ img { display: block; max-width: 100%; }
 button { font: inherit; color: inherit; cursor: pointer; }
 a { color: var(--accent-ink); text-underline-offset: .18em; text-decoration-thickness: 1px; }
 a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+/* Pointer and touch never show a focus ring or the keyboard lift; keyboard keeps both. js/main.js sets data-input. */
+html[data-input="pointer"] :focus-visible { outline: none; }
+html[data-input="pointer"] .btn:focus-visible, html[data-input="pointer"] .token:focus-visible, html[data-input="pointer"] .icon-btn:focus-visible,
+html[data-input="pointer"] .stepper button:focus-visible, html[data-input="pointer"] .day:focus-visible { translate: 0 0; box-shadow: 0 0 0 0 var(--ink); }
+html[data-input="pointer"] .btn[aria-pressed="true"]:focus-visible, html[data-input="pointer"] .token[aria-pressed="true"]:focus-visible { translate: 0 0; }
+a, button, summary, [role="button"], [role="tab"] { -webkit-tap-highlight-color: transparent; }
 .skip { position: absolute; left: -999px; top: 8px; z-index: 100; background: var(--espresso); color: var(--cream); padding: .6rem 1rem; border-radius: 6px; }
 .skip:focus { left: 8px; }
 [hidden] { display: none !important; }
