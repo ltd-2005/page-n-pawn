@@ -1,6 +1,6 @@
 /* Page & Pawn · motion. Plain JS, no libraries. Loaded last, after main.js has rendered every section.
    - Section reveals (each section gets its own style via data-rv), split headlines
-   - Pointer reactions: hero parallax of the decorative pieces, decor that shies away
+   - Pointer reactions: hero parallax of the decorative pieces
    - Expanders for the private-table packages
    All pointer work is for mouse and pen only, runs from one rAF-throttled listener, and is off under prefers-reduced-motion. */
 (() => {
@@ -76,7 +76,6 @@
   /* ---------- pointer reactions ---------- */
   const hero = $(".hero"), table = $("#heroTable"), objs = $$(".obj[data-depth]", table).filter(o => o.tagName !== "BUTTON");
   const stamp = $(".stamp-disc");
-  const dcs = $$(".decor .dc");
 
   let px = innerWidth / 2, py = innerHeight / 2, raf = 0, pointerIn = false;
 
@@ -87,8 +86,6 @@
     const hr = hero ? hero.getBoundingClientRect() : null;
     const inside = !!hr && py > hr.top - 40 && py < hr.bottom + 40;
     const tr = inside ? table.getBoundingClientRect() : null;
-    const ds = [];
-    for (const d of dcs) if (d.parentElement.classList.contains("on")) ds.push([d, d.getBoundingClientRect()]);
 
     PPFrame.write(() => {
       // hero: parallax of the decorative pieces
@@ -99,12 +96,6 @@
         } else if (objs[0] && objs[0].style.getPropertyValue("--ox") !== "0px") {
           objs.forEach(o => { o.style.setProperty("--ox", "0px"); o.style.setProperty("--oy", "0px"); });
         }
-      }
-      // drifting decorations shy away from the pointer
-      for (const [d, r] of ds) {
-        const dx = r.left + r.width / 2 - px, dy = r.top + r.height / 2 - py, dist = Math.hypot(dx, dy);
-        if (dist < 170) { const k = (170 - dist) / 170 * 46 / (dist || 1); d.style.translate = `${(dx * k).toFixed(1)}px ${(dy * k).toFixed(1)}px`; d.dataset.rep = 1; }
-        else if (d.dataset.rep) { d.style.translate = ""; delete d.dataset.rep; }
       }
     });
   }
