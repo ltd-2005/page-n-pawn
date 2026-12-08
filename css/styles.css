@@ -147,6 +147,8 @@ body[data-accent="mustard"] .btn-primary { color: var(--espresso); }
 .ph { position: relative; display: block; width: 100%; aspect-ratio: var(--ar, 4/3); overflow: hidden;
   background-color: #E8DAC0; background-image: var(--grain), repeating-linear-gradient(-45deg, rgba(43,29,22,.07) 0 1px, transparent 1px 11px); }
 .ph img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity .5s var(--ease-out, ease-out); }
+.ph[style*="--blur"]:not(.has-img):not(.is-empty) { background-image: var(--blur); background-size: cover; background-position: center; }
+.ph[style*="--blur"]:not(.is-empty)::before, .ph[style*="--blur"]:not(.is-empty)::after, .ph[style*="--blur"]:not(.is-empty) .ph-desc { visibility: hidden; }   /* the preview stands in for the label while the photo loads */
 .ph.has-img img { opacity: 1; }   /* shown once loaded and decoded: fades in, never pops */
 .ph::before {
   content: attr(data-n); position: absolute; left: .7rem; top: .45rem; font: 700 1.17rem/1 var(--f-display); color: rgba(43,29,22,.55);
