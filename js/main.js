@@ -190,7 +190,7 @@ $("#heroCup").addEventListener("click", () => PPScroll.to($("#menu")));
 
 /* ================= 2. STORIES ================= */
 const seen = new Set(store.get("seen", []));
-$("#rings").innerHTML = PP.STORIES.map(s => `<li><button class="ring-btn ${seen.has(s.id) ? "seen" : ""}" data-story="${s.id}" aria-label="Story: ${esc(s.label)}">
+$("#rings").innerHTML = PP.STORIES.map(s => `<li><button class="ring-btn ${seen.has(s.id) ? "seen" : ""}" data-story="${s.id}" aria-label="Story from ${esc(s.label)}">
   <span class="ring"><span class="ring-in">${img(s.img, { small: true })}</span></span><span class="lbl">${esc(s.label)}</span></button></li>`).join("");
 $("#rings").addEventListener("click", e => { const b = e.target.closest("[data-story]"); if (b) go("#story-" + b.dataset.story); });
 
@@ -360,7 +360,7 @@ function locationPanel(id) {
     <div class="loc-body">
       <div>
         <h3>The room</h3><p style="margin-top:0">${esc(l.desc)}</p>
-        <p class="suits">Good for: ${esc(l.suits)}</p>
+        <p class="suits">Good for ${esc(l.suits)}</p>
         <h3>House games</h3><div class="strip">${l.houseGames.map(t => mini(t, "game")).join("")}</div>
         <h3>Local shelf</h3><div class="strip">${l.shelf.map(t => mini(t, "")).join("")}</div>
         <div class="loc-actions">
@@ -410,7 +410,7 @@ const MEEPLE = `<svg viewBox="0 0 40 40"><path fill="currentColor" d="M20 4a6 6 
   // stop 2: first rounds
   o("cards", 226, 50, "transform:rotate(-20deg)"); o("cards", 232, 52, "transform:rotate(-4deg)"); o("cards red", 238, 50, "transform:rotate(14deg)");
   o("glass", 252, 30); o("glass", 262, 74); o("mug", 274, 36); o("die", 248, 66, "", ""); o("die", 252, 70, "", "");
-  O.push(`<figure class="lt-o lt-print" style="left:282vw;top:40%;--rot:-6deg;margin:0">${img("longtable-print-2")}<figcaption>6:45, round one</figcaption></figure>`);
+  O.push(`<figure class="lt-o lt-print" style="left:282vw;top:40%;--rot:-6deg;margin:0">${img("longtable-print-2")}<figcaption>6.45, round one</figcaption></figure>`);
   // stop 3: late game
   o("score", 330, 40, "transform:rotate(-5deg)", "Ana &nbsp;&nbsp;12 · 31 · 58<br>Kofi &nbsp;19 · 33 · 55<br>Me &nbsp;&nbsp;&nbsp;&nbsp;8 · 26 · ??");
   o("pencil", 346, 82, "transform:rotate(-15deg)"); o("board", 360, 36, "transform:rotate(6deg);box-shadow:inset 0 0 0 8px #2F5D50");
@@ -418,7 +418,7 @@ const MEEPLE = `<svg viewBox="0 0 40 40"><path fill="currentColor" d="M20 4a6 6 
   // stop 4: last round
   o("chair", 440, 82, "transform:rotate(180deg)"); o("chair", 470, 84, "transform:rotate(180deg)");
   o("lamp", 478, 36); o("mug", 450, 54); o("book", 496, 60, "background:#2F5D50;transform:rotate(-8deg)");
-  O.push(`<figure class="lt-o lt-print" style="left:500vw;top:26%;--rot:4deg;margin:0;transform:translateX(-60%)">${img("longtable-print-3")}<figcaption>11:55, last lamp</figcaption></figure>`);
+  O.push(`<figure class="lt-o lt-print" style="left:500vw;top:26%;--rot:4deg;margin:0;transform:translateX(-60%)">${img("longtable-print-3")}<figcaption>11.55, last lamp</figcaption></figure>`);
   // lamp pools that switch on as evening comes
   [[240, 50], [360, 50], [470, 40]].forEach(([x, y]) => O.push(`<div class="lt-o lamp-pool" style="left:${x - 18}vw;top:${y - 40}%;width:36vw;height:80%"></div>`));
   // notecards
@@ -429,7 +429,7 @@ const MEEPLE = `<svg viewBox="0 0 40 40"><path fill="currentColor" d="M20 4a6 6 
 
   if (reduced) return;
   const clock = $("#ltClock"), bar = $("#ltBar");
-  const mins = PP.LONGTABLE.map(s => { const [h, m] = s.time.split(/[: ]/); return ((+h % 12) + (s.time.includes("pm") ? 12 : 0)) * 60 + +m; });
+  const mins = PP.LONGTABLE.map(s => { const [h, m] = s.time.split(/[. ]/); return ((+h % 12) + (s.time.includes("pm") ? 12 : 0)) * 60 + +m; });
   const lightA = $(".lt-light .a"), lightB = $(".lt-light .b"), shade = $(".lt-shade");
   let ticking = false, secTop = 0, secH = 0, maxX = 0, lastClock = "", lastSx = 1e9, lastSy = 1e9, lastLamp = -1;
   const cache = () => { secTop = scrollY + sec.getBoundingClientRect().top; secH = sec.offsetHeight; maxX = track.offsetWidth - innerWidth; };
@@ -448,7 +448,7 @@ const MEEPLE = `<svg viewBox="0 0 40 40"><path fill="currentColor" d="M20 4a6 6 
       if (lamp !== lastLamp) { lastLamp = lamp; track.style.setProperty("--lamp", lamp); }
       const f = p * (mins.length - 1), k = Math.min(Math.floor(f), mins.length - 2), m = mins[k] + (mins[k + 1] - mins[k]) * (f - k);
       const hh = Math.floor(m / 60), mm = Math.floor(m % 60 / 5) * 5;
-      const label = `${((hh + 11) % 12) + 1}:${String(mm).padStart(2, "0")} ${hh >= 12 ? "pm" : "am"}`;
+      const label = `${((hh + 11) % 12) + 1}.${String(mm).padStart(2, "0")} ${hh >= 12 ? "pm" : "am"}`;
       if (label !== lastClock) { clock.textContent = label; lastClock = label; }
       clock.parentElement.style.setProperty("--clock", (m / 720 * 360 % 360).toFixed(1) + "deg");
       bar.parentElement.style.setProperty("--p", p.toFixed(4));
@@ -502,7 +502,7 @@ function itemPanel(kind, s) {
     ? `<h2 class="display">${esc(it.title)}</h2><p class="by">${it.tags.join(" · ")}</p><p>${esc(it.desc)}</p>
        <div class="stats"><span class="stat">Players<b>${it.players}</b></span><span class="stat">Play time<b>${it.time}</b></span><span class="stat">Age<b>${it.age}</b></span></div>`
     : `<h2 class="display">${esc(it.title)}</h2><p class="by">${esc(it.author)}</p><p>“${esc(it.review)}”</p><div class="stats">${it.tags.map(t => `<span class="stat"><b>${t}</b></span>`).join("")}</div>`;
-  setTimeout(() => openPanel(`<div class="item-card">${coverHTML(it, kind)}<div>${body}<p class="avail">On the shelf at: ${whereList(it.where)}</p>
+  setTimeout(() => openPanel(`<div class="item-card">${coverHTML(it, kind)}<div>${body}<p class="avail">On the shelf at ${whereList(it.where)}</p>
     <button class="btn btn-primary btn-sm" data-book data-loc="${it.where[0]}">Save a table to ${kind === "game" ? "play" : "read"} it</button></div></div>`,
     { from: sp, small: true, label: it.title, onClose: () => sp?.classList.remove("pulled") }), sp && !reduced && layer.hidden ? 280 : 0);
 }
@@ -529,7 +529,7 @@ $("#menuGrid").innerHTML = PP.MENU.map((m, i) => `<article class="sheet rv" styl
 /* ================= 8. PEOPLE ================= */
 $("#staff").innerHTML = PP.STAFF.map(p => `<button class="person rv" aria-label="${esc(p.name)}, ${esc(p.role)}. Flip card" aria-pressed="false">
   <span class="person-in"><span class="person-front">${img(p.img)}<h3>${esc(p.name)}</h3><p><span>${esc(p.role)}</span><span class="hand">${LOC[p.loc].name}</span></p></span>
-  <span class="person-back"><span class="hand">Flip side</span><p>${esc(p.fact)}</p><span class="fav">Will happily teach you: <b>${esc(p.game)}</b></span></span></span></button>`).join("");
+  <span class="person-back"><span class="hand">Flip side</span><p>${esc(p.fact)}</p><span class="fav">Will happily teach you <b>${esc(p.game)}</b></span></span></span></button>`).join("");
 $("#staff").addEventListener("click", e => { const p = e.target.closest(".person"); if (!p) return; const f = p.classList.toggle("flipped"); p.setAttribute("aria-pressed", f); sound.play("flip"); });
 
 /* ================= 9. MEMORY WALL ================= */
@@ -545,7 +545,7 @@ function memHTML(m, i) {
   else if (m.type === "score") inner = `<span class="mem-score" style="display:block"><b>${esc(m.title)}</b>${m.rows.map(([n, s]) => `<span>${esc(n)}<span>${s}</span></span>`).join("")}<small>${esc(m.by)}</small></span>`;
   else if (m.type === "bookmark") inner = `<span class="mem-bookmark" style="display:block">${esc(m.text)}<small>${esc(m.by)}</small></span>`;
   else if (m.type === "napkin") inner = `<span class="mem-napkin">${NAPKIN}<span>${esc(m.by)}</span></span>`;
-  return `<button class="mem" style="--rot:${rot.toFixed(1)}deg" data-mem-i="${i}" data-loc="${m.loc}" aria-label="Memory from ${LOC[m.loc].name}: ${esc(m.front || m.text || m.title)}"><span class="pin ${m.loc}"></span>${inner}</button>`;
+  return `<button class="mem" style="--rot:${rot.toFixed(1)}deg" data-mem-i="${i}" data-loc="${m.loc}" aria-label="Memory from ${LOC[m.loc].name}, ${esc(m.front || m.text || m.title)}"><span class="pin ${m.loc}"></span>${inner}</button>`;
 }
 function renderWall(dropFirst = false) {
   $("#cork").innerHTML = memories.map(memHTML).join("") + `<button class="mem mem-add-btn" style="--rot:-2deg" id="pinBtn"><span class="mem-add">+ Pin your memory<span>Add a note to the wall. We read every one.</span></span></button>`;
@@ -593,7 +593,7 @@ onRoute("pin", () => {
   $("#memForm", p).addEventListener("submit", e => {
     e.preventDefault();
     const fd = new FormData(e.target);
-    const m = { type: "note", loc: fd.get("loc"), text: fd.get("text").trim(), by: "— " + fd.get("name").trim(), pending: true };
+    const m = { type: "note", loc: fd.get("loc"), text: fd.get("text").trim(), by: fd.get("name").trim(), pending: true };
     const mine = store.get("myMemories", []); mine.unshift(m); store.set("myMemories", mine);
     memories.unshift(m);
     closeRoute();
@@ -632,10 +632,10 @@ onRoute("event-", id => {
   renderDay(d, id); setTimeout(() => PPScroll.to($("#ev-" + id), { block: "center" }), 50);
 });
 function parseTime(str) {
-  const parts = str.split("–").map(s => s.trim().toLowerCase());
+  const parts = str.split(" to ").map(s => s.trim().toLowerCase());
   const conv = (s, mer) => {
     if (s === "noon") return [12, 0]; if (s === "midnight") return [24, 0]; if (s === "close") return null;
-    const m = s.match(/(\d+)(?::(\d+))?\s*(am|pm)?/); if (!m) return null;
+    const m = s.match(/(\d+)(?:[.:](\d+))?\s*(am|pm)?/); if (!m) return null;
     let h = +m[1]; const mm = +(m[2] || 0); const ap = m[3] || mer;
     if (ap === "pm" && h < 12) h += 12; if (ap === "am" && h === 12) h = 0; return [h, mm];
   };
@@ -651,7 +651,7 @@ function downloadICS(id) {
   const stamp = (h, m) => { const x = new Date(date); x.setHours(h, m, 0, 0); const p = n => String(n).padStart(2, "0"); return `${x.getFullYear()}${p(x.getMonth() + 1)}${p(x.getDate())}T${p(x.getHours())}${p(x.getMinutes())}00`; };
   const ics = ["BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Page & Pawn//Events//EN", "BEGIN:VEVENT", `UID:${id}-${stamp(h1, m1)}@pageandpawn.nyc`, `DTSTAMP:${stamp(new Date().getHours(), 0)}`,
     `DTSTART;TZID=America/New_York:${stamp(h1, m1)}`, `DTEND;TZID=America/New_York:${stamp(h2, m2)}`, `SUMMARY:${ev.title} · Page & Pawn ${l.name}`,
-    `LOCATION:${l.address.replace(/,/g, "\\,")}`, `DESCRIPTION:${ev.desc.replace(/,/g, "\\,")} Host: ${ev.host}. ${ev.price}.`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
+    `LOCATION:${l.address.replace(/,/g, "\\,")}`, `DESCRIPTION:${ev.desc.replace(/,/g, "\\,")} Host ${ev.host}. ${ev.price}.`, "END:VEVENT", "END:VCALENDAR"].join("\r\n");
   const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" })); a.download = `page-and-pawn-${id}.ics`; a.click();
   setTimeout(() => URL.revokeObjectURL(a.href), 2000);
   toast("Calendar file downloaded. See you there.");
@@ -707,8 +707,8 @@ let bk = { loc: null, size: 2 }, drawerUntrap = null, drawerFormHTML = $("#drawe
 function bookingWire() {
   $("#locTokens").innerHTML = PP.LOCATIONS.map(l => `<button type="button" class="token" data-bl="${l.id}" aria-pressed="false"><span class="dot dot-${l.id}"></span>${l.name}</button>`).join("");
   const sel = $("#bkTime"); const opts = [];
-  for (let m = 9 * 60; m <= 22 * 60; m += 30) { const h = Math.floor(m / 60), mm = m % 60; opts.push(`<option>${((h + 11) % 12) + 1}:${String(mm).padStart(2, "0")} ${h >= 12 ? "pm" : "am"}</option>`); }
-  sel.innerHTML = opts.join(""); sel.value = "6:30 pm";
+  for (let m = 9 * 60; m <= 22 * 60; m += 30) { const h = Math.floor(m / 60), mm = m % 60; opts.push(`<option>${((h + 11) % 12) + 1}${mm ? "." + String(mm).padStart(2, "0") : ""} ${h >= 12 ? "pm" : "am"}</option>`); }
+  sel.innerHTML = opts.join(""); sel.value = "6.30 pm";
   const d = new Date(), iso = new Date(d.getTime() - d.getTimezoneOffset() * 6e4).toISOString().slice(0, 10);
   $("#bkDate").min = iso; $("#bkDate").value = iso;
   $("#bkDate").addEventListener("change", bookingNote);
