@@ -50,35 +50,12 @@ function hydrate(root = document) {
   $$(".ph-host[data-img]", root).forEach(el => { if (!el.dataset.done) { el.innerHTML = img(el.dataset.img, { eager: el.dataset.img === "hero-table" }); el.dataset.done = 1; } });
 }
 
-/* ---------- Sound (off by default) ---------- */
-const sound = (() => {
-  let on = false, ctx;
-  const btn = $("#soundToggle");
-  btn.addEventListener("click", () => {
-    on = !on; btn.setAttribute("aria-pressed", on);
-    btn.setAttribute("aria-label", on ? "Sound on. Turn sound off" : "Sound off. Turn sound on");
-    if (on) { ctx = ctx || new (window.AudioContext || window.webkitAudioContext)(); play("pop"); }
-  });
-  function noise(t0, dur, freq, gain, q = 1) {
-    const len = Math.ceil(ctx.sampleRate * dur), buf = ctx.createBuffer(1, len, ctx.sampleRate), d = buf.getChannelData(0);
-    for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / len) ** 2;
-    const s = ctx.createBufferSource(), f = ctx.createBiquadFilter(), g = ctx.createGain();
-    s.buffer = buf; f.type = "bandpass"; f.frequency.value = freq; f.Q.value = q; g.gain.value = gain;
-    s.connect(f).connect(g).connect(ctx.destination); s.start(t0);
-  }
-  function play(kind) {
-    if (!on || !ctx) return;
-    const t = ctx.currentTime;
-    if (kind === "dice") for (let i = 0; i < 7; i++) noise(t + i * 0.07 + Math.random() * 0.03, 0.05, 2200 + Math.random() * 1600, 0.5, 4);
-    else if (kind === "flip") noise(t, 0.28, 1400, 0.35, 0.6);
-    else if (kind === "pop") noise(t, 0.06, 900, 0.5, 2);
-  }
-  return { play };
-})();
+/* ---------- Sound: see js/sound.js ---------- */
+const sound = window.PPSound || { play() {} };
 
 /* ---------- Toast ---------- */
 let toastT;
-function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 3600); }
+function toast(msg) { sound.play("success_done"); const t = $("#toast"); t.textContent = msg; t.classList.add("show"); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove("show"), 3600); }
 
 /* ---------- Routing: hash = open item, so every panel can be shared ---------- */
 let navDepth = 0;
@@ -134,13 +111,13 @@ function openPanel(html, { from, small = false, label = "", onClose } = {}) {
     ], { duration: 780, easing: "cubic-bezier(.22,.9,.3,1)" });
   } else if (!reduced) panel.animate([{ transform: "translateY(36px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 320, easing: "cubic-bezier(.3,.7,.25,1)" });
   panel.focus({ preventScroll: true });
-  sound.play("flip");
+  sound.play("sheet_open");
   closers.push(() => finishPanel());
   return panel;
 }
 function finishPanel(instant = false) {
   if (!panelState) return;
-  const { from, onClose, untrap } = panelState; panelState = null; untrap();
+  const { from, onClose, untrap } = panelState; panelState = null; untrap(); if (!instant) sound.play("sheet_close");
   const done = () => { layer.hidden = true; panel.innerHTML = ""; document.body.classList.remove("locked"); onClose?.(); };
   if (instant || reduced) return done();
   layer.classList.add("closing");
