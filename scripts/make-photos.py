@@ -5,9 +5,11 @@ usage: python3 scripts/make-photos.py <folder with originals> [slot ...]
 Originals are matched to slots by file name (hero-table.jpg, story-began.png, ...: the names in images.md, any image extension).
 Each is cropped to the slot's ratio, resized to the slot's size from js/data.js (the largest it is ever shown, at 2x) and no bigger,
 and written to assets/img/<slot>.jpg as a progressive JPEG. Phone photos are 3 to 8 MB; these come out at 100 to 400 KB, which is what
-lets the page have them in place before you scroll to them. Needs Pillow (pip install pillow).
+lets the page have them in place before you scroll to them. Every original is trimmed first: a white frame (if any) and a 165 px corner at the right and bottom, where the generator's sparkle logo sits.
+Needs Pillow and numpy (pip install pillow numpy).
 When you replace a photo that is already live, give the new file a new slot filename or expect returning visitors to see the old one once."""
 import os, re, sys
+import numpy as np
 from PIL import Image, ImageOps
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
@@ -16,6 +18,21 @@ QUALITY = 80
 HERO_QUALITY = 84      # the hero is looked at closely
 
 slots = {k: (int(w), int(h)) for k, w, h in re.findall(r'"([a-z0-9-]+)":\s*\{\s*n:\s*\d+,\s*w:\s*(\d+),\s*h:\s*(\d+)', open(os.path.join(ROOT, "js", "data.js")).read())}
+
+
+LOGO = 165  # px cut from the right and bottom of every original: the generator's sparkle watermark sits inside that corner
+
+
+def trim(im):
+    """Drop a white frame some originals have, then the watermark corner."""
+    a = np.asarray(im)
+    white = a.min(axis=2) > 245
+    rows = np.where(white.mean(axis=1) <= 0.95)[0]
+    cols = np.where(white.mean(axis=0) <= 0.95)[0]
+    x0, y0, x1, y1 = cols[0], rows[0], cols[-1] + 1, rows[-1] + 1
+    if (x0, y0, x1, y1) != (0, 0, im.size[0], im.size[1]):
+        x0, y0, x1, y1 = x0 + 4, y0 + 4, x1 - 4, y1 - 4
+    return im.crop((x0, y0, x1 - LOGO, y1 - LOGO))
 
 
 def cover(im, w, h):
@@ -35,6 +52,7 @@ def cover(im, w, h):
 def build(src, name, slot):
     w, h = slots[slot]
     im = ImageOps.exif_transpose(Image.open(os.path.join(src, name))).convert("RGB")
+    im = trim(im)
     im = cover(im, w, h)
     dest = os.path.join(OUT, slot + ".jpg")
     im.save(dest, "JPEG", quality=HERO_QUALITY if slot == "hero-table" else QUALITY, optimize=True, progressive=True)
