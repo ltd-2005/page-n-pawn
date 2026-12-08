@@ -14,6 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="assets/img/hero-table.jpg" fetchpriority="high">
 <link rel="stylesheet" href="css/styles.css">
 <link rel="stylesheet" href="css/decor.css">
 <link rel="stylesheet" href="css/motion.css">
@@ -91,10 +92,10 @@
       <div class="roll-result" id="rollResult" role="status" aria-live="polite"></div>
     </div>
     <div class="stamp" aria-hidden="true">
-      <svg viewBox="0 0 120 120"><defs><path id="stampArc" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs>
+      <svg class="stamp-disc" viewBox="0 0 120 120"><defs><path id="stampArc" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs>
         <circle cx="60" cy="60" r="58" class="stamp-bg"/>
-        <text class="stamp-text"><textPath href="#stampArc" startOffset="0" textLength="276" lengthAdjust="spacing">nobody is rushed · nobody is rushed · </textPath></text>
-        <path class="stamp-pawn" d="M60 36a7 7 0 0 1 4.2 12.6c2.3 1.6 4 4.6 4 8.4 0 2.3-.7 4.2-1.6 5.8H70l3.4 5.8v2.4H46.6v-2.4L50 63h3.6c-.9-1.6-1.6-3.5-1.6-5.8 0-3.8 1.7-6.8 4-8.4A7 7 0 0 1 60 36z"/></svg>
+        <text class="stamp-text"><textPath href="#stampArc" startOffset="0" textLength="276" lengthAdjust="spacing">nobody is rushed · nobody is rushed · </textPath></text></svg>
+      <svg class="stamp-core" viewBox="0 0 120 120"><path class="stamp-pawn" d="M60 36a7 7 0 0 1 4.2 12.6c2.3 1.6 4 4.6 4 8.4 0 2.3-.7 4.2-1.6 5.8H70l3.4 5.8v2.4H46.6v-2.4L50 63h3.6c-.9-1.6-1.6-3.5-1.6-5.8 0-3.8 1.7-6.8 4-8.4A7 7 0 0 1 60 36z"/></svg>
     </div>
     <p class="table-caption hand" aria-hidden="true">
       <span>dice → a table for you</span><span>book → stories</span><span>cup → menu</span>
@@ -142,7 +143,8 @@
         <div class="lt-wood" aria-hidden="true"></div>
         <!-- objects injected by JS -->
       </div>
-      <div class="lt-light" aria-hidden="true"></div>
+      <div class="lt-light" aria-hidden="true"><i class="a"></i><i class="b"></i></div>
+      <div class="lt-shade" aria-hidden="true"></div>
     </div>
     <div class="lt-progress" aria-hidden="true"><span id="ltBar"></span></div>
   </div>
@@ -347,10 +349,12 @@
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script src="js/data.js"></script>
+<script src="js/frame.js"></script>
 <script src="js/scroll.js"></script>
 <script src="js/main.js"></script>
 <script src="js/decor.js"></script>
 <script src="js/gallery.js"></script>
 <script src="js/motion.js"></script>
+<script src="js/photos.js"></script>
 </body>
 </html>

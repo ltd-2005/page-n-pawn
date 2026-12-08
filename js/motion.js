@@ -75,7 +75,7 @@
 
   /* ---------- pointer reactions ---------- */
   const hero = $(".hero"), table = $("#heroTable"), objs = $$(".obj[data-depth]", table).filter(o => o.tagName !== "BUTTON");
-  const stamp = $(".stamp-text");
+  const stamp = $(".stamp-disc");
   const HOSTS = ".pw-tile, .sheet, .event, .person-front, .box-lid, .team-photo, .chalk, .quiz-card, .mem-polaroid, .setup li, .print";
   const PZ = ".sheet, .team-photo, .setup li, .print";
   const dcs = $$(".decor .dc");
@@ -90,55 +90,65 @@
     lightRaf = Math.abs(px - lx) + Math.abs(py - ly) > .5 ? requestAnimationFrame(lightLoop) : 0;
   }
 
+  // One pass per frame, in two phases: everything that needs layout is read first, then every style is written. No layout is forced in between.
+  let heroSeen = true, lastSy = -1;
   function tick() {
     raf = 0;
-    // hero: lamp light, table tilt, parallax objects
-    if (hero) {
-      const r = hero.getBoundingClientRect();
-      const inside = py > r.top - 40 && py < r.bottom + 40;
-      if (inside) {
-        hero.style.setProperty("--mx", (px - (r.left + r.width / 2 - innerWidth / 2)).toFixed(0) + "px");
-        hero.style.setProperty("--my", (py - r.top).toFixed(0) + "px");
-        hero.style.setProperty("--lit", 1);
-        const t = table.getBoundingClientRect();
-        const nx = clamp((px - t.left) / t.width - .5, -.8, .8) * 2, ny = clamp((py - t.top) / t.height - .5, -.8, .8) * 2;
-        table.style.setProperty("--gx", ((px - t.left)).toFixed(0) + "px"); table.style.setProperty("--gy", ((py - t.top)).toFixed(0) + "px"); table.style.setProperty("--gl", 1);
-        objs.forEach(o => { const d = +o.dataset.depth; o.style.setProperty("--ox", (-nx * d * 14).toFixed(1) + "px"); o.style.setProperty("--oy", (-ny * d * 10).toFixed(1) + "px"); });
-      } else if (hero.style.getPropertyValue("--lit") !== "0") {
-        hero.style.setProperty("--lit", 0); table.style.setProperty("--gl", 0);
-        objs.forEach(o => { o.style.setProperty("--ox", "0px"); o.style.setProperty("--oy", "0px"); });
-      }
-    }
-    // cards: glow follows the pointer, photos shift against it
+    const hr = hero ? hero.getBoundingClientRect() : null;
+    const inside = !!hr && py > hr.top - 40 && py < hr.bottom + 40;
+    const tr = inside ? table.getBoundingClientRect() : null;
     const host = document.elementFromPoint(px, py)?.closest(HOSTS) || null;
-    if (hovered && hovered !== host) { reset(hovered); }
-    if (host) {
-      if (!host.classList.contains("gl")) { host.classList.add("gl"); if (host.matches(PZ)) host.classList.add("pz"); }
-      if (!host.matches(".setup li") && !host.querySelector(":scope > .glow")) { const g = document.createElement("i"); g.className = "glow"; g.setAttribute("aria-hidden", "true"); host.append(g); }
-      const r = host.getBoundingClientRect();
-      host.style.setProperty("--gx", (px - r.left).toFixed(0) + "px"); host.style.setProperty("--gy", (py - r.top).toFixed(0) + "px");
-      host.style.setProperty("--px", clamp((px - r.left) / r.width - .5, -.5, .5).toFixed(3)); host.style.setProperty("--py", clamp((py - r.top) / r.height - .5, -.5, .5).toFixed(3));
-    }
-    hovered = host;
-    // drifting decorations shy away from the pointer
-    dcs.forEach(d => {
-      if (!d.parentElement.classList.contains("on")) return;
-      const r = d.getBoundingClientRect(), dx = r.left + r.width / 2 - px, dy = r.top + r.height / 2 - py, dist = Math.hypot(dx, dy);
-      if (dist < 170) { const k = (170 - dist) / 170 * 46 / (dist || 1); d.style.translate = `${(dx * k).toFixed(1)}px ${(dy * k).toFixed(1)}px`; d.dataset.rep = 1; }
-      else if (d.dataset.rep) { d.style.translate = ""; delete d.dataset.rep; }
+    const rh = host ? host.getBoundingClientRect() : null;
+    const ds = [];
+    for (const d of dcs) if (d.parentElement.classList.contains("on")) ds.push([d, d.getBoundingClientRect()]);
+
+    PPFrame.write(() => {
+      // hero: lamp light, glare, parallax of the decorative pieces
+      if (hero) {
+        if (inside) {
+          hero.style.setProperty("--mx", (px - (hr.left + hr.width / 2 - innerWidth / 2)).toFixed(0) + "px");
+          hero.style.setProperty("--my", (py - hr.top).toFixed(0) + "px");
+          hero.style.setProperty("--lit", 1);
+          const nx = clamp((px - tr.left) / tr.width - .5, -.8, .8) * 2, ny = clamp((py - tr.top) / tr.height - .5, -.8, .8) * 2;
+          table.style.setProperty("--gx", (px - tr.left).toFixed(0) + "px"); table.style.setProperty("--gy", (py - tr.top).toFixed(0) + "px"); table.style.setProperty("--gl", 1);
+          objs.forEach(o => { const d = +o.dataset.depth; o.style.setProperty("--ox", (-nx * d * 14).toFixed(1) + "px"); o.style.setProperty("--oy", (-ny * d * 10).toFixed(1) + "px"); });
+        } else if (hero.style.getPropertyValue("--lit") !== "0") {
+          hero.style.setProperty("--lit", 0); table.style.setProperty("--gl", 0);
+          objs.forEach(o => { o.style.setProperty("--ox", "0px"); o.style.setProperty("--oy", "0px"); });
+        }
+      }
+      // cards: glow follows the pointer, photos shift against it
+      if (hovered && hovered !== host) reset(hovered);
+      if (host) {
+        if (!host.classList.contains("gl")) { host.classList.add("gl"); if (host.matches(PZ)) host.classList.add("pz"); }
+        if (!host.matches(".setup li") && !host.querySelector(":scope > .glow")) { const g = document.createElement("i"); g.className = "glow"; g.setAttribute("aria-hidden", "true"); host.append(g); }
+        host.style.setProperty("--gx", (px - rh.left).toFixed(0) + "px"); host.style.setProperty("--gy", (py - rh.top).toFixed(0) + "px");
+        host.style.setProperty("--px", clamp((px - rh.left) / rh.width - .5, -.5, .5).toFixed(3)); host.style.setProperty("--py", clamp((py - rh.top) / rh.height - .5, -.5, .5).toFixed(3));
+      }
+      hovered = host;
+      // drifting decorations shy away from the pointer
+      for (const [d, r] of ds) {
+        const dx = r.left + r.width / 2 - px, dy = r.top + r.height / 2 - py, dist = Math.hypot(dx, dy);
+        if (dist < 170) { const k = (170 - dist) / 170 * 46 / (dist || 1); d.style.translate = `${(dx * k).toFixed(1)}px ${(dy * k).toFixed(1)}px`; d.dataset.rep = 1; }
+        else if (d.dataset.rep) { d.style.translate = ""; delete d.dataset.rep; }
+      }
     });
   }
+  const want = () => { if (!raf) { raf = 1; PPFrame.read(tick); } };
   addEventListener("pointermove", e => {
     if (e.pointerType === "touch") return;
     px = e.clientX; py = e.clientY;
     if (!light.classList.contains("on")) { lx = px; ly = py; light.classList.add("on"); }
     if (!lightRaf) lightRaf = requestAnimationFrame(lightLoop);
-    if (!raf) raf = requestAnimationFrame(tick);
+    want();
   }, { passive: true });
-  document.documentElement.addEventListener("pointerleave", () => { light.classList.remove("on"); py = -9999; if (!raf) raf = requestAnimationFrame(tick); });
-  // the page moving under a still pointer also moves what the pointer is over
+  document.documentElement.addEventListener("pointerleave", () => { light.classList.remove("on"); py = -9999; want(); });
+
+  // the stamp's ring only turns while the hero is on screen; the page moving under a still pointer also moves what the pointer is over
+  const stampEl = $(".stamp");
+  if (stampEl) new IntersectionObserver(([e]) => { heroSeen = e.isIntersecting; stampEl.classList.toggle("idle", !heroSeen); }, { rootMargin: "100px" }).observe(stampEl);
   addEventListener("scroll", () => {
-    if (stamp) stamp.style.setProperty("--sy", scrollY);
-    if (light.classList.contains("on") && !raf) raf = requestAnimationFrame(tick);
+    if (stamp && heroSeen) { const y = Math.round(scrollY / 4) * 4; if (y !== lastSy) { lastSy = y; PPFrame.write(() => stamp.style.setProperty("--sy", y)); } }
+    if (light.classList.contains("on")) want();
   }, { passive: true });
 })();

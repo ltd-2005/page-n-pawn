@@ -23,6 +23,9 @@ python3 -m http.server 8000
 | `images.md` | Manifest of all 47 image slots (generated from `js/data.js`) |
 | `image-prompts.md` | One self-contained AI image prompt per slot, with ratio, size, style and negative prompt |
 | `assets/img/` | Drop real photos here, named as in `images.md` |
+| `scripts/make-photos.py` | Optional. `python3 scripts/make-photos.py <folder of originals>` crops and resizes originals (named like the slots) to each slot's size and writes lean progressive JPEGs into `assets/img/` |
+| `js/frame.js` | One frame scheduler: scroll and pointer effects read layout first, then write styles, so there is one layout per frame |
+| `js/photos.js` | Photo loading: near-screen photos load early, the rest arrive in idle time nearest first, photos show only once decoded (fade in), nav jumps and the lightbox warm what comes next |
 
 ## Replacing placeholder images
 

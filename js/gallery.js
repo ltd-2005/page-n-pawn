@@ -11,7 +11,7 @@
   const IM = PP.IMAGES;
   const ph = (key, eager = false) => {
     const m = IM[key], n = String(m.n).padStart(2, "0");
-    return `<span class="ph" style="--ar:${m.w}/${m.h}" data-n="#${n}" data-file="${key}.jpg · ${m.w}×${m.h}"><img src="assets/img/${key}.jpg" alt="${esc(m.alt)}" width="${m.w}" height="${m.h}" ${eager ? "" : 'loading="lazy"'} decoding="async"><span class="ph-desc">${esc(m.alt)}</span></span>`;
+    return `<span class="ph" style="--ar:${m.w}/${m.h}" data-n="#${n}" data-file="${key}.jpg · ${m.w}×${m.h}"><img src="assets/img/${key}.jpg" alt="${esc(m.alt)}" width="${m.w}" height="${m.h}" ${eager ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async"><span class="ph-desc">${esc(m.alt)}</span></span>`;
   };
 
   /* ---------- the wall ---------- */
@@ -108,6 +108,7 @@
     cap.innerHTML = `<b>#${String(m.n).padStart(2, "0")}</b> ${esc(m.alt)}`;
     counter.textContent = items.length > 1 ? `${idx + 1} / ${items.length}` : "";
     lb.classList.toggle("single", items.length < 2);
+    if (items.length > 1) window.PPPhotos?.warmKeys([items[(idx + 1) % items.length], items[(idx - 1 + items.length) % items.length], items[(idx + 2) % items.length]]);
     if (dir && !reduced) media.animate([{ opacity: 0, translate: `${dir * 70}px 0`, scale: .94 }, { opacity: 1, translate: "0 0", scale: 1 }], { duration: 520, easing: "cubic-bezier(.34,1.36,.64,1)" });
   }
   function open(list, i, from) {
