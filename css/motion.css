@@ -50,10 +50,8 @@
 @keyframes rv-slide { from { opacity: 0; translate: 64px 0; } }
 @keyframes rv-line { from { opacity: 0; clip-path: inset(0 100% 0 0); translate: 0 14px; } to { clip-path: inset(0 0 0 0); } }
 .setup li.in .ph { animation: wipe-r 1.05s var(--ease-out) .15s backwards; }
-.setup li.in .num { animation: rv-pop .75s var(--ease-spring) .4s backwards; }
+.setup li.in .num { animation: rv-fade .5s var(--ease-out) .3s backwards; }   /* number stays still: plain fade, no spin or roll */
 @keyframes wipe-r { from { clip-path: inset(0 100% 0 0 round var(--r-card)); } to { clip-path: inset(0 0 0 0 round var(--r-card)); } }
-.setup .num { transition: rotate .6s var(--pop); }
-@media (hover: hover) { .setup li:hover .num { rotate: 360deg; } }
 
 /* ---------- Hero: pointer tilt, parallax objects, stamp ---------- */
 .hero-table { transform: rotateX(var(--tilt, 0deg)) translateY(var(--lift, 0px)); transition: transform .5s var(--ease-out); }
@@ -139,5 +137,4 @@
   .marquee-track, .stamp-text { animation: none; }
   .marquee { overflow-x: auto; }
   .hero-table { transform: none !important; }
-  .setup li:hover .num { rotate: none; }
 }
