@@ -1,9 +1,11 @@
 /* Page & Pawn · custom cursor. A cartoon white glove pointing with its index finger.
-   Mouse and pen only: touch screens have no pointer to replace. The hotspot (12 2) is the fingertip. */
+   Mouse and pen only: touch screens have no pointer to replace. The hotspot (9 2) is the fingertip. */
 @media (hover: hover) and (pointer: fine) {
   :root {
-    --glove: url("../assets/cursor/glove.svg") 12 2;
+    --glove: url("../assets/cursor/glove.svg") 9 2;
   }
+  /* held left button: the finger curls down; the fingertip sits a little lower, so the hotspot does too */
+  html.pp-down { --glove: url("../assets/cursor/glove-down.svg") 9 5; }
   html, html * { cursor: var(--glove), auto !important; }
   a, a *, button, button *, summary, label, select, [role="button"], [role="tab"], [data-lb], [data-lb] *, .flip, .flip *, .toggle, .toggle * { cursor: var(--glove), pointer !important; }
   /* text fields keep the I-beam so you can see where you type */

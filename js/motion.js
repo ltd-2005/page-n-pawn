@@ -1,6 +1,6 @@
 /* Page & Pawn · motion. Plain JS, no libraries. Loaded last, after main.js has rendered every section.
    - Section reveals (each section gets its own style via data-rv), split headlines
-   - Pointer reactions: hero parallax of the decorative pieces, card glow, decor that shies away
+   - Pointer reactions: hero parallax of the decorative pieces, decor that shies away
    - Expanders for the private-table packages
    All pointer work is for mouse and pen only, runs from one rAF-throttled listener, and is off under prefers-reduced-motion. */
 (() => {
@@ -76,11 +76,9 @@
   /* ---------- pointer reactions ---------- */
   const hero = $(".hero"), table = $("#heroTable"), objs = $$(".obj[data-depth]", table).filter(o => o.tagName !== "BUTTON");
   const stamp = $(".stamp-disc");
-  const HOSTS = ".pw-tile, .sheet, .event, .person-front, .box-lid, .team-photo, .chalk, .quiz-card, .mem-polaroid, .setup li, .print";
   const dcs = $$(".decor .dc");
 
-  let px = innerWidth / 2, py = innerHeight / 2, raf = 0, hovered = null, pointerIn = false;
-  const reset = () => {};
+  let px = innerWidth / 2, py = innerHeight / 2, raf = 0, pointerIn = false;
 
   // One pass per frame, in two phases: everything that needs layout is read first, then every style is written. No layout is forced in between.
   let heroSeen = true, lastSy = -1;
@@ -89,13 +87,11 @@
     const hr = hero ? hero.getBoundingClientRect() : null;
     const inside = !!hr && py > hr.top - 40 && py < hr.bottom + 40;
     const tr = inside ? table.getBoundingClientRect() : null;
-    const host = document.elementFromPoint(px, py)?.closest(HOSTS) || null;
-    const rh = host ? host.getBoundingClientRect() : null;
     const ds = [];
     for (const d of dcs) if (d.parentElement.classList.contains("on")) ds.push([d, d.getBoundingClientRect()]);
 
     PPFrame.write(() => {
-      // hero: lamp light, glare, parallax of the decorative pieces
+      // hero: parallax of the decorative pieces
       if (hero) {
         if (inside) {
           const nx = clamp((px - tr.left) / tr.width - .5, -.8, .8) * 2, ny = clamp((py - tr.top) / tr.height - .5, -.8, .8) * 2;
@@ -104,14 +100,6 @@
           objs.forEach(o => { o.style.setProperty("--ox", "0px"); o.style.setProperty("--oy", "0px"); });
         }
       }
-      // cards: glow follows the pointer (photos only zoom, see gallery.css)
-      if (hovered && hovered !== host) reset(hovered);
-      if (host) {
-        if (!host.classList.contains("gl")) { host.classList.add("gl"); }
-        if (!host.matches(".setup li") && !host.querySelector(":scope > .glow")) { const g = document.createElement("i"); g.className = "glow"; g.setAttribute("aria-hidden", "true"); host.append(g); }
-        host.style.setProperty("--gx", (px - rh.left).toFixed(0) + "px"); host.style.setProperty("--gy", (py - rh.top).toFixed(0) + "px");
-      }
-      hovered = host;
       // drifting decorations shy away from the pointer
       for (const [d, r] of ds) {
         const dx = r.left + r.width / 2 - px, dy = r.top + r.height / 2 - py, dist = Math.hypot(dx, dy);
@@ -128,6 +116,12 @@
     want();
   }, { passive: true });
   document.documentElement.addEventListener("pointerleave", () => { pointerIn = false; py = -9999; want(); });
+
+  // held left button (mouse or pen): the glove curls its finger down, see css/cursor.css
+  const root = document.documentElement, up = () => root.classList.remove("pp-down");
+  addEventListener("pointerdown", e => { if (e.pointerType !== "touch" && e.button === 0) root.classList.add("pp-down"); }, { passive: true, capture: true });
+  ["pointerup", "pointercancel", "dragend", "blur"].forEach(t => addEventListener(t, up, true));
+  document.addEventListener("pointerleave", up);
 
   // the stamp's ring only turns while the hero is on screen; the page moving under a still pointer also moves what the pointer is over
   const stampEl = $(".stamp");
