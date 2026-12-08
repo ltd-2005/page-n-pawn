@@ -64,3 +64,10 @@
 @media (max-width: 700px) { .lb-nav { top: auto; bottom: 1rem; margin: 0; } .lb-prev { left: calc(50% - 64px); } .lb-next { right: calc(50% - 64px); } .lb-fig { padding-bottom: 4.5rem; } }
 
 @media (prefers-reduced-motion: reduce) { .pw-cap { translate: 0 0; transition: none; } .pw-tile { translate: none !important; } }
+
+/* Soft hover zoom: only the photo scales inside its clipped frame (individual `scale`, so opacity fade-in and reveals are untouched) */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .ph.has-img img { transition: opacity .5s var(--ease-out, ease-out), scale .8s cubic-bezier(.22,1,.36,1); }
+  .ph.has-img:hover img { scale: 1.06; will-change: scale; }
+  .lb-media .ph.has-img:hover img { scale: 1; will-change: auto; }
+}
