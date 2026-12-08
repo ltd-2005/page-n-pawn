@@ -79,6 +79,7 @@ body {
   background-image: var(--grain);
   overflow-x: clip;
 }
+html { scrollbar-gutter: stable; }   /* the scrollbar keeps its place when a panel locks the page, so nothing behind shifts */
 body.locked { overflow: hidden; }
 img { display: block; max-width: 100%; }
 button { font: inherit; color: inherit; cursor: pointer; }
@@ -292,8 +293,10 @@ button.obj:hover, button.obj:focus-visible { transform: translateY(-6px) rotate(
 .tale-plus::after { rotate: 90deg; }
 @media (max-width: 520px) { .tale-body { padding: .7rem .75rem 1rem; } .tale-body b { font-size: 1.05rem; } .tale-body span { font-size: .88rem; } .tale-plus { width: 30px; height: 30px; right: .5rem; top: .5rem; } }
 
-/* the opened story */
-.tale-panel { clear: both; display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: stretch; }
+/* the opened story: the close button sits over the photo as a zero-height sticky block, so nothing is pushed down and no sliver shows above the photo */
+.panel:has(.tale-panel) .panel-close { float: none; display: block; position: sticky; top: 10px; margin: 10px 10px -54px auto; }
+
+.tale-panel { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); align-items: stretch; }
 .tale-photo { border-right: var(--line); min-height: 100%; }
 .tale-photo .ph { height: 100%; min-height: 420px; aspect-ratio: auto; border-radius: calc(var(--r-frame) - 2px) 0 0 calc(var(--r-frame) - 2px); }
 .tale-text { padding: clamp(1.6rem, 4vw, 3rem) clamp(1.3rem, 4vw, 3rem) clamp(1.8rem, 4vw, 3rem); padding-right: clamp(3.4rem, 5vw, 4rem); }
