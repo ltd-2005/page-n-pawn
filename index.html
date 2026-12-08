@@ -16,6 +16,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/styles.css">
 <link rel="stylesheet" href="css/decor.css">
+<link rel="stylesheet" href="css/motion.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -88,11 +89,26 @@
 
       <div class="roll-result" id="rollResult" role="status" aria-live="polite"></div>
     </div>
+    <div class="stamp" aria-hidden="true">
+      <svg viewBox="0 0 120 120"><defs><path id="stampArc" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs>
+        <circle cx="60" cy="60" r="58" class="stamp-bg"/>
+        <text class="stamp-text"><textPath href="#stampArc" startOffset="0" textLength="276" lengthAdjust="spacing">nobody is rushed · nobody is rushed · </textPath></text>
+        <path class="stamp-pawn" d="M60 36a7 7 0 0 1 4.2 12.6c2.3 1.6 4 4.6 4 8.4 0 2.3-.7 4.2-1.6 5.8H70l3.4 5.8v2.4H46.6v-2.4L50 63h3.6c-.9-1.6-1.6-3.5-1.6-5.8 0-3.8 1.7-6.8 4-8.4A7 7 0 0 1 60 36z"/></svg>
+    </div>
     <p class="table-caption hand" aria-hidden="true">
       <span>dice → a table for you</span><span>book → stories</span><span>cup → menu</span>
     </p>
   </div>
 </section>
+
+<div class="marquee-wrap" aria-hidden="true">
+<div class="marquee">
+  <div class="marquee-track">
+    <span>612 games</span><i></i><span>a few thousand books</span><i></i><span>three boroughs</span><i></i><span>one rule: nobody is rushed</span><i></i>
+    <span>612 games</span><i></i><span>a few thousand books</span><i></i><span>three boroughs</span><i></i><span>one rule: nobody is rushed</span><i></i>
+  </div>
+</div>
+</div>
 
 <!-- ============ 2. Story rings ============ -->
 <section class="stories" id="stories" aria-labelledby="stories-title">
@@ -220,9 +236,12 @@
     <h2 id="priv-title" class="display">Birthdays, teams and other excuses</h2>
     <p>Take over the Greenpoint long table, the Astoria garden or a run of booths in Mott Haven. We'll pick the games, teach them, and keep the coffee coming.</p>
     <ul class="packages">
-      <li><b>The Long Table</b><span>Greenpoint · up to 18 · from $35 a head</span></li>
-      <li><b>The Garden</b><span>Astoria · up to 30 · from $30 a head · kids' parties welcome</span></li>
-      <li><b>The Booths</b><span>Mott Haven · up to 24 · from $32 a head · one-shot D&amp;D on request</span></li>
+      <li class="xp"><button class="xp-btn" aria-expanded="false" aria-controls="pk-0" id="pkb-0"><span><b>The Long Table</b><span>Greenpoint · up to 18 · from $35 a head</span></span><span class="pm" aria-hidden="true"></span></button>
+        <div class="xp-more" id="pk-0" role="region" aria-labelledby="pkb-0"><div><p>Eighteen seats under the print-shop windows, with the lamps on a dimmer so the cake looks good. We lay out a game for each end of the table and rotate a host between them.</p><button class="btn btn-primary btn-sm" data-book data-loc="greenpoint" data-group="12">Ask about the Long Table</button></div></div></li>
+      <li class="xp"><button class="xp-btn" aria-expanded="false" aria-controls="pk-1" id="pkb-1"><span><b>The Garden</b><span>Astoria · up to 30 · from $30 a head · kids' parties welcome</span></span><span class="pm" aria-hidden="true"></span></button>
+        <div class="xp-more" id="pk-1" role="region" aria-labelledby="pkb-1"><div><p>String lights, picnic tables and a shelf of games that survive a toddler. Rain plan is the back room. A host runs two rounds of something silly, then leaves you to the cake.</p><button class="btn btn-primary btn-sm" data-book data-loc="astoria" data-group="20">Ask about the Garden</button></div></div></li>
+      <li class="xp"><button class="xp-btn" aria-expanded="false" aria-controls="pk-2" id="pkb-2"><span><b>The Booths</b><span>Mott Haven · up to 24 · from $32 a head · one-shot D&amp;D on request</span></span><span class="pm" aria-hidden="true"></span></button>
+        <div class="xp-more" id="pk-2" role="region" aria-labelledby="pkb-2"><div><p>A run of brick-wall booths with low light and plenty of elbow room. Good for team nights, and for one-shot D&amp;D with a dungeon master, dice and character sheets all supplied.</p><button class="btn btn-primary btn-sm" data-book data-loc="motthaven" data-group="12">Ask about the Booths</button></div></div></li>
     </ul>
     <p class="small">Every package includes a game host, the library pass, drinks and a shared table spread. Write to <a href="mailto:parties@pageandpawn.nyc">parties@pageandpawn.nyc</a> or call any location.</p>
     <button class="btn btn-primary" data-book data-group="10">Ask about a party</button>
@@ -316,5 +335,6 @@
 <script src="js/scroll.js"></script>
 <script src="js/main.js"></script>
 <script src="js/decor.js"></script>
+<script src="js/motion.js"></script>
 </body>
 </html>
