@@ -163,4 +163,20 @@
 @media (prefers-reduced-motion: reduce) {
   .tale, .sheet, .person, .event, .setup li { transform: none; }
   .sheet { transform: rotate(var(--rot, 0deg)); }
+
+/* Film grain: one fixed layer, tiled noise PNG, never repainted on scroll.
+   Sits above the page and header (z 40-60), below panels, drawer, lightbox and toast (70+).
+   Slightly oversized so the flicker can step it a few pixels without exposing an edge. */
+.grain { position: fixed; inset: -96px; z-index: 65; pointer-events: none; opacity: .06;
+  background: url("../assets/img/grain.png") 0 0 / 192px 192px; contain: strict; }
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .grain { will-change: transform; animation: grain-step .9s steps(1, end) infinite; }
+}
+@keyframes grain-step {
+  0% { transform: translate(0, 0); }
+  17% { transform: translate(-61px, 38px); }
+  34% { transform: translate(44px, -72px); }
+  51% { transform: translate(-23px, -49px); }
+  68% { transform: translate(67px, 21px); }
+  85% { transform: translate(-80px, 63px); }
 }
