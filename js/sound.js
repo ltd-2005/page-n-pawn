@@ -7,7 +7,7 @@
   const GAIN = { hover_hover: 0.45, click_up: 0.7, success_done: 0.8 };
   /* names used by older calls in main.js */
   const ALIAS = { pop: "tab_select", flip: "pickup_pickup", dice: "drop_drop" };
-  const MASTER = 0.4 * 1.85; /* 85% louder; the limiter below catches any peak that would clip */
+  const MASTER = 0.4 * 1.85 * 2; /* 0.74 -> 1.48: 100% louder than before; loudest source peaks at -10 dBFS so this stays under the -3 dB limiter */
   const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   let stored = null;
