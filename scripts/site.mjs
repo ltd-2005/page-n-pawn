@@ -42,7 +42,7 @@ const cmd = process.argv[2];
 if (cmd === "manifest") { fs.writeFileSync(root + "images.md", manifest()); console.log("images.md written"); }
 else if (cmd === "check") {
   let bad = 0;
-  for (const f of ["js/data.js", "js/main.js", "js/scroll.js", "js/decor.js"]) { try { new vm.Script(read(f)); } catch (e) { console.error(`✗ ${f}: ${e.message}`); bad++; } }
+  for (const f of ["js/data.js", "js/main.js", "js/scroll.js", "js/decor.js", "js/motion.js"]) { try { new vm.Script(read(f)); } catch (e) { console.error(`✗ ${f}: ${e.message}`); bad++; } }
   const n = Object.keys(PP.IMAGES).length;
   const nums = Object.values(PP.IMAGES).map(m => m.n);
   if (n < 40 || n > 50) { console.error(`✗ ${n} image slots; must be 40–50`); bad++; }
