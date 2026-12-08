@@ -2,7 +2,7 @@
    Adapted from the Daybook scroll engine (smooth wheel glide, section jumps on one curve, scroll spy).
    - Mouse-wheel notches glide (exponential ease-out, starts on the first frame). Trackpads, touch and keyboard stay native.
    - Links to a section glide there on an ease-in-out curve; any wheel, touch or key during the glide takes over at once.
-   - The nav, the side rail and the progress bar follow whichever section is on screen.
+   - The nav and the progress bar follow whichever section is on screen.
    - Never use CSS scroll-behavior: smooth with this: it fights both the glide and the jump.
    - prefers-reduced-motion: no glide, jumps are instant. Pop-ups mark their backdrop data-scroll-contain so the wheel stays inside them. */
 (() => {
@@ -142,25 +142,19 @@
   }, true);
   addEventListener("hashchange", () => { const id = sectionOf(location.hash); if (id) toSection(id); });
 
-  /* ---------- nav, rail and progress ---------- */
+  /* ---------- nav and progress ---------- */
   const navLinks = [...document.querySelectorAll(".nav a")];
   const navBox = document.querySelector(".nav");
   const inkBar = document.createElement("span"); inkBar.className = "nav-ink"; inkBar.setAttribute("aria-hidden", "true"); navBox?.append(inkBar);
 
-  const rail = document.createElement("nav");
-  rail.className = "rail"; rail.setAttribute("aria-label", "Page sections");
-  rail.innerHTML = NAV.map(([id, label]) => `<a href="#${id}" data-id="${id}"><span class="rail-label">${label}</span><i></i></a>`).join("");
-  document.body.append(rail);
   const bar = document.createElement("div"); bar.className = "progress"; bar.setAttribute("aria-hidden", "true"); bar.innerHTML = "<i></i>";
   document.body.append(bar);
-  const railLinks = [...rail.querySelectorAll("a")];
 
   let active = ids[0];
   function setActive(id) {
     if (id === active && navBox?.dataset.ready) return;
     active = id;
     document.body.dataset.section = id;
-    railLinks.forEach(a => { const on = a.dataset.id === id; a.classList.toggle("on", on); if (on) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
     let cur = null;
     navLinks.forEach(a => { const on = sectionOf(a.getAttribute("href")) === id; a.classList.toggle("active", on); if (on) { a.setAttribute("aria-current", "true"); cur = a; } else a.removeAttribute("aria-current"); });
     if (navBox) {
