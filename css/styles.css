@@ -397,39 +397,39 @@ body[data-accent="mustard"] .loc-hero { color: var(--espresso); }
 .loc-actions { display: flex; gap: .6rem; flex-wrap: wrap; margin-top: 1.2rem; }
 
 /* ---------- 4. Long table (diorama) ---------- */
-.longtable { padding: 0; height: 520vh; background: var(--espresso); color: var(--cream); }
+.longtable { padding: 5.5rem 0 1.5rem; min-height: 100svh; display: flex; flex-direction: column; background: var(--espresso); color: var(--cream); }
 .longtable .section-sub { color: rgba(244,236,221,.75); }
-.lt-sticky { position: sticky; top: 0; height: 100svh; overflow: hidden; display: grid; grid-template-rows: auto 1fr auto; }
-.lt-head { width: var(--wrap); margin: 0 auto; padding: 5.5rem 0 1.2rem; position: relative; z-index: 3; }
-.lt-clock { position: absolute; right: max(1.25rem, (100% - 1200px)/2); top: 6rem; z-index: 3; display: flex; align-items: center; gap: .7rem; font: 600 1.4rem/1 var(--f-display); color: var(--mustard); }
-.lt-clock-hand { width: 40px; height: 40px; border-radius: 50%; border: 2px solid currentColor; position: relative; }
-.lt-clock-hand::after { content: ""; position: absolute; left: 50%; bottom: 50%; width: 2px; height: 15px; background: currentColor; transform-origin: bottom; transform: translateX(-50%) rotate(var(--clock, 60deg)); }
-.lt-viewport { position: relative; overflow: hidden; margin: 0 0 1rem; }
-.lt-track {
-  --p: 0; --sx: -18px; --sy: 14px; position: absolute; top: 0; bottom: 0; left: 0; width: 520vw; will-change: transform;
-}
-.lt-wood { position: absolute; inset: 4% 0; border-radius: 24px;
+.lt-head { width: var(--wrap); margin: 0 auto 1rem; }
+.lt-head .section-sub { margin-bottom: 0; }
+/* A static board: the warm-to-dark light is one painted gradient plus lamp glows, so nothing here is restyled while scrolling. */
+.lt-board { position: relative; flex: 1; width: var(--wrap); margin: 0 auto; min-height: 0; display: grid; grid-template-columns: repeat(5, 1fr); gap: .9rem; padding: 1.1rem; border-radius: 24px; overflow: hidden; isolation: isolate; }
+.lt-wood { position: absolute; inset: 0; z-index: -2; border-radius: 24px;
   background:
     repeating-linear-gradient(0deg, rgba(0,0,0,.05) 0 2px, transparent 2px 7px, rgba(255,255,255,.04) 7px 8px, transparent 8px 19px),
     linear-gradient(180deg, #9a6a43, #85573a 30%, #7a4f33 60%, #8a5c3b); box-shadow: inset 0 0 0 10px rgba(0,0,0,.18), inset 0 0 120px rgba(0,0,0,.35); }
-/* The afternoon-to-evening light is two stacked layers that cross-fade, and a shade layer that darkens: only opacity changes while you scroll, so the compositor does it. */
-.lt-light { position: absolute; inset: 0; pointer-events: none; z-index: 2; mix-blend-mode: soft-light; }
-.lt-light i { position: absolute; inset: 0; will-change: opacity; }
-.lt-light .a { background: radial-gradient(60% 90% at 100% 0%, rgba(255,220,150,.38), transparent 70%), linear-gradient(90deg, rgba(255,214,140,.16), rgba(255,170,80,0)); }
-.lt-light .b { opacity: 0; background: radial-gradient(60% 90% at 70% 0%, rgba(255,220,150,.08), transparent 70%), linear-gradient(90deg, rgba(255,214,140,.16), rgba(255,170,80,.22)); }
-.lt-shade { position: absolute; inset: 0; pointer-events: none; z-index: 2; background: rgb(15,8,30); opacity: 0; mix-blend-mode: multiply; will-change: opacity; }
-.lt-o { position: absolute; filter: drop-shadow(var(--sx) var(--sy) 6px rgba(10,5,2,.45)); }
-.lt-o.lamp-pool { filter: none; border-radius: 50%; background: radial-gradient(circle, rgba(255,200,110,.55), rgba(255,170,70,.18) 45%, transparent 70%); mix-blend-mode: screen; opacity: var(--lamp, 0); z-index: 3; pointer-events: none; transition: opacity .3s; }
-.lt-o.lamp { width: 90px; height: 90px; border-radius: 50%; box-shadow: 0 0 calc(var(--lamp, 0) * 140px) calc(var(--lamp, 0) * 50px) rgba(255,196,110,.45); background: radial-gradient(circle, #fff6d8, #f3cf86 40%, #3b2a1d 41% 48%, #241912 49%); }
-.lt-card { position: absolute; top: 10%; width: min(320px, 70vw); background: var(--paper); color: var(--espresso); padding: 1rem 1.2rem 1.1rem; border-radius: 4px; transform: rotate(var(--rot, -2deg)); z-index: 4;
-  box-shadow: 0 2px 0 rgba(0,0,0,.1), 12px 18px 24px rgba(0,0,0,.35); background-image: repeating-linear-gradient(transparent 0 27px, rgba(59,92,138,.2) 27px 28px); background-position: 0 2.6rem; }
-.lt-card::before { content: ""; position: absolute; left: 0; right: 0; top: 2.4rem; height: 2px; background: rgba(214,69,47,.45); }
-.lt-card .time { font: 700 1.25rem/1 var(--f-display); color: var(--tomato-deep); }
-.lt-card h3 { font: 600 1.4rem/1.15 var(--f-display); font-variation-settings: "SOFT" 100, "WONK" 1; margin: .9rem 0 .3rem; }
-.lt-card p { margin: 0; font: 500 1.01rem/28px var(--f-display); color: #34435f; }
-.lt-print { background: #fff; padding: 8px 8px 30px; transform: rotate(var(--rot)); width: clamp(150px, 16vw, 240px); }
+.lt-light { position: absolute; inset: 0; z-index: -1; pointer-events: none; border-radius: 24px;
+  background:
+    radial-gradient(34% 55% at 96% 62%, rgba(255,200,110,.34), transparent 70%),
+    linear-gradient(90deg, rgba(255,220,150,.30), rgba(255,170,80,.04) 40%, rgba(24,14,48,.55) 100%); }
+.lt-stop { position: relative; display: flex; flex-direction: column; gap: .8rem; min-height: 0; }
+.lt-scene { position: relative; flex: 1; min-height: 0; }
+.lt-o { position: absolute; translate: -50% -50%; rotate: var(--r, 0deg); scale: .6; filter: drop-shadow(5px 8px 5px rgba(10,5,2,.4)); }
+.lt-o.lamp { box-shadow: 0 0 90px 30px rgba(255,196,110,.5); }
+.lt-card { background: var(--paper); color: var(--espresso); padding: .8rem 1rem .9rem; border-radius: 4px; transform: rotate(var(--rot, -2deg)); position: relative;
+  box-shadow: 0 2px 0 rgba(0,0,0,.1), 6px 10px 16px rgba(0,0,0,.35); background-image: repeating-linear-gradient(transparent 0 23px, rgba(59,92,138,.2) 23px 24px); background-position: 0 2.2rem; }
+.lt-card::before { content: ""; position: absolute; left: 0; right: 0; top: 2rem; height: 2px; background: rgba(214,69,47,.45); }
+.lt-card .time { font: 700 1.15rem/1 var(--f-display); color: var(--tomato-deep); }
+.lt-card h3 { font: 600 1.25rem/1.15 var(--f-display); font-variation-settings: "SOFT" 100, "WONK" 1; margin: .75rem 0 .25rem; }
+.lt-card p { margin: 0; font: 500 .94rem/24px var(--f-display); color: #34435f; }
+@media (hover: hover) {
+  .lt-card { transition: transform .35s var(--pop), box-shadow .35s var(--pop); }
+  .lt-card:hover { transform: translateY(-8px) rotate(0deg); box-shadow: 0 2px 0 rgba(0,0,0,.1), 6px 18px 0 rgba(0,0,0,.4); }
+  .lt-o.lt-print { transition: translate .35s var(--pop); }
+  .lt-stop:hover .lt-o.lt-print { translate: -50% calc(-50% - 6px); }
+}
+.lt-print { background: #fff; padding: 6px 6px 24px; width: clamp(110px, 10vw, 160px); scale: 1; z-index: 2; }
 .lt-print .ph-desc { font-size: .72rem !important; }
-.lt-print figcaption { font: 600 0.86rem/1 var(--f-display); color: var(--ink-soft); text-align: center; padding-top: 7px; }
+.lt-print figcaption { font: 600 0.8rem/1 var(--f-display); color: var(--ink-soft); text-align: center; padding-top: 6px; }
 .lt-o.book { width: 120px; height: 170px; border-radius: 3px 7px 7px 3px; box-shadow: inset 6px 0 0 rgba(0,0,0,.2); }
 .lt-o.book.open { width: 230px; height: 160px; border-radius: 4px; background: linear-gradient(90deg, #f8f1e2 49%, #d9ccb3 50%, #f8f1e2 51%); box-shadow: inset 0 0 0 3px #e6dac4; }
 .lt-o.book.open::before { content: ""; position: absolute; inset: 14% 8% 14% 8%; background: repeating-linear-gradient(transparent 0 7px, rgba(43,29,22,.25) 7px 8px); mask: linear-gradient(90deg, #000 44%, transparent 44% 56%, #000 56%); }
@@ -449,8 +449,6 @@ body[data-accent="mustard"] .loc-hero { color: var(--espresso); }
 .lt-o.plate { width: 110px; height: 110px; border-radius: 50%; background: radial-gradient(circle, #fff 58%, #f0e8da 60%, #fff 72%); }
 .lt-o.plate::after { content: ""; position: absolute; left: 30%; top: 32%; width: 40%; height: 30%; border-radius: 40% 40% 30% 30%; background: #c98a45; transform: rotate(-20deg); }
 .lt-o.glass { width: 60px; height: 60px; border-radius: 50%; background: radial-gradient(circle, #e8a33a 50%, rgba(255,255,255,.6) 52% 62%, rgba(255,255,255,.2) 64%); }
-.lt-progress { width: var(--wrap); margin: 0 auto 1.6rem; height: 3px; background: rgba(244,236,221,.15); border-radius: 2px; overflow: hidden; }
-.lt-progress span { display: block; height: 100%; width: 100%; background: var(--mustard); transform-origin: left; transform: scaleX(var(--p, 0)); }
 
 /* ---------- 5. Shelf ---------- */
 .shelf-tools { width: var(--wrap); margin: 0 auto 1.6rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: center; }
@@ -754,10 +752,6 @@ body[data-accent="mustard"] .loc-tokens .token[aria-pressed="true"] { color: var
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .15s !important; }
   .rv { opacity: 1; }
   .box, .hero-table, .obj { transform: none !important; translate: none !important; }
-  .longtable { height: auto; }
-  .lt-sticky { position: relative; height: auto; }
-  .lt-viewport { height: 70svh; overflow-x: auto; scroll-snap-type: x mandatory; }
-  .lt-track { transform: none !important; }
   .steam { display: none; }
 }
 
@@ -768,9 +762,7 @@ body[data-accent="mustard"] .loc-tokens .token[aria-pressed="true"] { color: var
 @media (max-width: 520px) { .masthead { gap: .6rem; } .mast-actions .btn-sm { padding: .55rem .8rem; font-size: .85rem; } .brand { font-size: 1.2rem; } }
 .boxes { padding-bottom: 44px; }
 @media (max-width: 700px) {
-  .lt-o:not(.lamp-pool) { scale: .68; }
-  .lt-clock { top: 1.4rem; font-size: 1.5rem; }
-  .lt-head { padding-top: 4.4rem; }
+  .longtable { padding-top: 4.4rem; }
 }
 .spine.filler { pointer-events: none; filter: saturate(.7) brightness(.85); }
 .spine.filler.dim { opacity: .25; }
@@ -863,3 +855,11 @@ p, li, figcaption { text-wrap: pretty; }
 .rail a:hover .rail-label, .rail a:focus-visible .rail-label { opacity: 1; }
 .rail a:focus-visible { outline-offset: 2px; }
 @media (prefers-reduced-motion: reduce) { .nav-ink, .rail a i, .rail-label { transition: none; } }
+
+/* Long table: on desktop it is exactly one screen. Narrower screens stack the stops and scroll normally, with no sideways movement. */
+@media (min-width: 901px) { .longtable { height: 100svh; min-height: 640px; } }
+@media (max-width: 900px) {
+  .lt-board { grid-template-columns: 1fr; gap: 1.6rem; }
+  .lt-scene { flex: none; height: 240px; }
+  .lt-print { width: 140px; }
+}
