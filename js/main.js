@@ -177,11 +177,11 @@ $("#heroDice").addEventListener("click", () => {
   });
 });
 $("#rollResult").addEventListener("click", e => {
-  if (e.target.closest("[data-visit]")) { const id = e.target.closest("[data-visit]").dataset.visit; $("#rollResult").classList.remove("show"); $("#tables").scrollIntoView({ behavior: reduced ? "auto" : "smooth" }); setTimeout(() => go("#table-" + id), reduced ? 0 : 700); }
+  if (e.target.closest("[data-visit]")) { const id = e.target.closest("[data-visit]").dataset.visit; $("#rollResult").classList.remove("show"); PPScroll.to($("#tables")); setTimeout(() => go("#table-" + id), reduced ? 0 : 700); }
   if (e.target.closest("[data-reroll]")) $("#heroDice").click();
 });
-$("#heroBook").addEventListener("click", () => { sound.play("flip"); $("#stories").scrollIntoView({ behavior: reduced ? "auto" : "smooth" }); });
-$("#heroCup").addEventListener("click", () => $("#menu").scrollIntoView({ behavior: reduced ? "auto" : "smooth" }));
+$("#heroBook").addEventListener("click", () => { sound.play("flip"); PPScroll.to($("#stories")); });
+$("#heroCup").addEventListener("click", () => PPScroll.to($("#menu")));
 
 /* ================= 2. STORIES ================= */
 const seen = new Set(store.get("seen", []));
@@ -388,7 +388,7 @@ function locationPanel(id) {
     const gal = $("#gal", p);
     gal.addEventListener("scroll", () => { const i = Math.round(gal.scrollLeft / (gal.scrollWidth - gal.clientWidth || 1) * (l.gallery.length - 1)); $$(".gallery-nav button", p).forEach((b, k) => b.classList.toggle("on", k === i)); }, { passive: true });
     $(".gallery-nav", p).addEventListener("click", e => { const b = e.target.closest("[data-g]"); if (b) gal.children[+b.dataset.g].scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); });
-    p.addEventListener("click", e => { const m = e.target.closest("[data-mem]"); if (m) { const id = m.dataset.mem; closeRoute(); setTimeout(() => { setMemFilter(id); $("#memories").scrollIntoView({ behavior: reduced ? "auto" : "smooth" }); }, 450); } });
+    p.addEventListener("click", e => { const m = e.target.closest("[data-mem]"); if (m) { const id = m.dataset.mem; closeRoute(); setTimeout(() => { setMemFilter(id); PPScroll.to($("#memories")); }, 450); } });
   }, delay);
 }
 onRoute("table-", locationPanel);
@@ -590,7 +590,7 @@ onRoute("pin", () => {
     const mine = store.get("myMemories", []); mine.unshift(m); store.set("myMemories", mine);
     memories.unshift(m);
     closeRoute();
-    setTimeout(() => { if (memFilter !== "all" && memFilter !== m.loc) setMemFilter("all"); renderWall(true); sound.play("flip"); $("#cork").scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" }); toast("You are on the wall. Come and find your note."); }, 500);
+    setTimeout(() => { if (memFilter !== "all" && memFilter !== m.loc) setMemFilter("all"); renderWall(true); sound.play("flip"); PPScroll.to($("#cork")); toast("You are on the wall. Come and find your note."); }, 500);
   });
 });
 
@@ -622,7 +622,7 @@ $("#events").addEventListener("click", e => {
 });
 onRoute("event-", id => {
   const d = WEEK_ORDER.find(k => PP.WEEK[k].some(e => e.id === id)); if (!d) return;
-  renderDay(d, id); setTimeout(() => $("#ev-" + id)?.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "center" }), 50);
+  renderDay(d, id); setTimeout(() => PPScroll.to($("#ev-" + id), { block: "center" }), 50);
 });
 function parseTime(str) {
   const parts = str.split("–").map(s => s.trim().toLowerCase());
@@ -787,9 +787,6 @@ const io = new IntersectionObserver(es => {
   });
 }, { rootMargin: "0px 0px -8% 0px" });
 $$(".rv").forEach(el => io.observe(el));
-const navLinks = $$(".nav a");
-const spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) navLinks.forEach(a => a.classList.toggle("active", a.getAttribute("href") === "#" + e.target.id)); }), { rootMargin: "-45% 0px -50% 0px" });
-navLinks.forEach(a => { const s = $(a.getAttribute("href")); if (s) spy.observe(s); });
 
 hydrate();
 route();
