@@ -1,6 +1,6 @@
 /* Page & Pawn · motion. Plain JS, no libraries. Loaded last, after main.js has rendered every section.
    - Section reveals (each section gets its own style via data-rv), split headlines
-   - Pointer reactions: hero lamp + tilt + parallax, card glow, photo parallax, magnetic buttons, cursor lamp, decor that shies away
+   - Pointer reactions: hero lamp + glare + parallax of the decorative pieces, card glow, photo parallax, cursor lamp, decor that shies away
    - Expanders for the private-table packages
    All pointer work is for mouse and pen only, runs from one rAF-throttled listener, and is off under prefers-reduced-motion. */
 (() => {
@@ -74,13 +74,11 @@
   if (reduced || !fine) return;
 
   /* ---------- pointer reactions ---------- */
-  const hero = $(".hero"), table = $("#heroTable"), objs = $$(".obj[data-depth]", table);
+  const hero = $(".hero"), table = $("#heroTable"), objs = $$(".obj[data-depth]", table).filter(o => o.tagName !== "BUTTON");
   const stamp = $(".stamp-text");
   const HOSTS = ".pw-tile, .sheet, .event, .person-front, .box-lid, .team-photo, .chalk, .quiz-card, .mem-polaroid, .setup li, .print";
-  const PZ = ".pw-tile, .sheet, .person-front, .box-lid, .team-photo, .setup li, .mem-polaroid, .print";
-  const MAGNETS = ".hero-cta .btn, .mast-actions .btn, .private-copy .btn, .footer .btn, .loc-actions .btn";
-  $$(".hero-cta .btn, .mast-actions .btn, .private-copy .btn").forEach(b => b.setAttribute("data-magnet", ""));
-  const magnets = $$(MAGNETS), dcs = $$(".decor .dc");
+  const PZ = ".sheet, .team-photo, .setup li, .print";
+  const dcs = $$(".decor .dc");
   const light = document.createElement("div"); light.className = "cursor-light"; light.setAttribute("aria-hidden", "true"); document.body.append(light);
 
   let px = innerWidth / 2, py = innerHeight / 2, lx = px, ly = py, raf = 0, hovered = null, lightRaf = 0;
@@ -104,12 +102,10 @@
         hero.style.setProperty("--lit", 1);
         const t = table.getBoundingClientRect();
         const nx = clamp((px - t.left) / t.width - .5, -.8, .8) * 2, ny = clamp((py - t.top) / t.height - .5, -.8, .8) * 2;
-        table.style.setProperty("--ptx", (nx * 4).toFixed(2) + "deg"); table.style.setProperty("--pty", (-ny * 3).toFixed(2) + "deg");
         table.style.setProperty("--gx", ((px - t.left)).toFixed(0) + "px"); table.style.setProperty("--gy", ((py - t.top)).toFixed(0) + "px"); table.style.setProperty("--gl", 1);
         objs.forEach(o => { const d = +o.dataset.depth; o.style.setProperty("--ox", (-nx * d * 14).toFixed(1) + "px"); o.style.setProperty("--oy", (-ny * d * 10).toFixed(1) + "px"); });
       } else if (hero.style.getPropertyValue("--lit") !== "0") {
         hero.style.setProperty("--lit", 0); table.style.setProperty("--gl", 0);
-        ["--ptx", "--pty"].forEach(k => table.style.setProperty(k, "0deg"));
         objs.forEach(o => { o.style.setProperty("--ox", "0px"); o.style.setProperty("--oy", "0px"); });
       }
     }
@@ -124,12 +120,6 @@
       host.style.setProperty("--px", clamp((px - r.left) / r.width - .5, -.5, .5).toFixed(3)); host.style.setProperty("--py", clamp((py - r.top) / r.height - .5, -.5, .5).toFixed(3));
     }
     hovered = host;
-    // magnetic buttons
-    magnets.forEach(b => {
-      const r = b.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2, dx = px - cx, dy = py - cy, d = Math.hypot(dx, dy), reach = 90 + r.width / 4;
-      if (d < reach && r.bottom > 0 && r.top < innerHeight) { const k = (1 - d / reach); b.style.setProperty("transform", `translate(${(dx * .22 * k * 1.6).toFixed(1)}px, ${(dy * .3 * k * 1.6).toFixed(1)}px)`); b.dataset.mag = 1; }
-      else if (b.dataset.mag) { b.style.removeProperty("transform"); delete b.dataset.mag; }
-    });
     // drifting decorations shy away from the pointer
     dcs.forEach(d => {
       if (!d.parentElement.classList.contains("on")) return;

@@ -304,10 +304,6 @@ $("#boxes").innerHTML = PP.LOCATIONS.map(l => `
     </span>
   </button>`).join("");
 $$(".box").forEach(b => {
-  if (!reduced) {
-    b.addEventListener("pointermove", e => { const r = b.getBoundingClientRect(); const x = (e.clientX - r.left) / r.width - .5, y = (e.clientY - r.top) / r.height - .5; b.style.setProperty("--ry", (x * 8).toFixed(2) + "deg"); b.style.setProperty("--rx", (-y * 6).toFixed(2) + "deg"); });
-    b.addEventListener("pointerleave", () => { b.style.setProperty("--ry", "0deg"); b.style.setProperty("--rx", "0deg"); });
-  }
   b.addEventListener("click", () => go("#table-" + b.dataset.loc));
 });
 
