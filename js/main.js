@@ -103,13 +103,7 @@ function openPanel(html, { from, small = false, label = "", onClose } = {}) {
   hydrate(panel);
   const untrap = trap(panel, closeRoute);
   panelState = { from, onClose, untrap };
-  if (from && !reduced) {
-    const a = from.getBoundingClientRect(), b = panel.getBoundingClientRect();
-    panel.animate([
-      { transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})`, transformOrigin: "0 0", opacity: .6, borderRadius: "24px" },
-      { transform: "none", transformOrigin: "0 0", opacity: 1 }
-    ], { duration: 780, easing: "cubic-bezier(.22,.9,.3,1)" });
-  } else if (!reduced) panel.animate([{ transform: "translateY(36px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 320, easing: "cubic-bezier(.3,.7,.25,1)" });
+  if (!reduced) panel.animate([{ transform: "translateY(22px)", opacity: 0 }, { transform: "none", opacity: 1 }], { duration: 260, easing: "cubic-bezier(.2,.8,.2,1)" });
   panel.focus({ preventScroll: true });
   sound.play("sheet_open");
   closers.push(() => finishPanel());
@@ -121,13 +115,7 @@ function finishPanel(instant = false) {
   const done = () => { layer.hidden = true; panel.innerHTML = ""; document.body.classList.remove("locked"); onClose?.(); };
   if (instant || reduced) return done();
   layer.classList.add("closing");
-  let anim;
-  if (from && from.isConnected) {
-    const a = from.getBoundingClientRect(), b = panel.getBoundingClientRect();
-    anim = panel.animate([{ transform: "none", transformOrigin: "0 0", opacity: 1 },
-      { transform: `translate(${a.left - b.left}px, ${a.top - b.top}px) scale(${a.width / b.width}, ${a.height / b.height})`, transformOrigin: "0 0", opacity: 0 }],
-      { duration: 540, easing: "cubic-bezier(.4,0,.2,1)", fill: "forwards" });
-  } else anim = panel.animate([{ opacity: 1 }, { opacity: 0, transform: "translateY(36px)" }], { duration: 260, easing: "cubic-bezier(.5,0,.75,.4)", fill: "forwards" });
+  const anim = panel.animate([{ opacity: 1, transform: "none" }, { opacity: 0, transform: "translateY(14px)" }], { duration: 200, easing: "cubic-bezier(.4,0,.8,.4)", fill: "forwards" });
   anim.onfinish = () => { anim.cancel(); done(); };
 }
 layer.addEventListener("click", e => { if (e.target.closest("[data-close]")) closeRoute(); });
@@ -240,7 +228,6 @@ function tonight(locId) {
 function locationPanel(id) {
   const l = LOC[id]; if (!l) return closeAll();
   const box = $(`.box[data-loc="${id}"]`);
-  box?.classList.add("lifting");
   document.body.dataset.accent = l.accent;
   sound.play("pop");
   const mini = (t, kind) => { const c = coverColor(t); return `<span class="mini-cover ${kind} ${isLight(c) ? "light" : ""}" style="background:${c};${isLight(c) ? "color:#2B1D16" : ""}">${esc(t)}</span>`; };
@@ -274,14 +261,13 @@ function locationPanel(id) {
         ${tonight(l.id)}
       </div>
     </div>`;
-  const delay = box && !reduced && layer.hidden ? 260 : 0;
-  setTimeout(() => {
-    const p = openPanel(html, { from: box, label: `${l.name}, ${l.borough}`, onClose: () => { box?.classList.remove("lifting"); if (!$("#drawerLayer").hidden) return; delete document.body.dataset.accent; } });
+  {
+    const p = openPanel(html, { from: box, label: `${l.name}, ${l.borough}`, onClose: () => { if (!$("#drawerLayer").hidden) return; delete document.body.dataset.accent; } });
     const gal = $("#gal", p);
     gal.addEventListener("scroll", () => { const i = Math.round(gal.scrollLeft / (gal.scrollWidth - gal.clientWidth || 1) * (l.gallery.length - 1)); $$(".gallery-nav button", p).forEach((b, k) => b.classList.toggle("on", k === i)); }, { passive: true });
     $(".gallery-nav", p).addEventListener("click", e => { const b = e.target.closest("[data-g]"); if (b) gal.children[+b.dataset.g].scrollIntoView({ behavior: "smooth", inline: "center", block: "nearest" }); });
     p.addEventListener("click", e => { const m = e.target.closest("[data-mem]"); if (m) { const id = m.dataset.mem; closeRoute(); setTimeout(() => { setMemFilter(id); PPScroll.to($("#memories")); }, 450); } });
-  }, delay);
+  }
 }
 onRoute("table-", locationPanel);
 
@@ -343,14 +329,14 @@ const whereList = w => w.map(id => `<span class="dot dot-${id}"></span>${LOC[id]
 function itemPanel(kind, s) {
   const it = (kind === "game" ? PP.GAMES : PP.BOOKS).find(x => slug(x.title) === s); if (!it) return closeAll();
   const sp = $(`.spine[data-${kind}="${s}"]`);
-  sp?.classList.add("pulled"); sound.play("flip");
+  sound.play("flip");
   const body = kind === "game"
     ? `<h2 class="display">${esc(it.title)}</h2><p class="by">${it.tags.join(" · ")}</p><p>${esc(it.desc)}</p>
        <div class="stats"><span class="stat">Players<b>${it.players}</b></span><span class="stat">Play time<b>${it.time}</b></span><span class="stat">Age<b>${it.age}</b></span></div>`
     : `<h2 class="display">${esc(it.title)}</h2><p class="by">${esc(it.author)}</p><p>“${esc(it.review)}”</p><div class="stats">${it.tags.map(t => `<span class="stat"><b>${t}</b></span>`).join("")}</div>`;
-  setTimeout(() => openPanel(`<div class="item-card">${coverHTML(it, kind)}<div>${body}<p class="avail">On the shelf at: ${whereList(it.where)}</p>
+  openPanel(`<div class="item-card">${coverHTML(it, kind)}<div>${body}<p class="avail">On the shelf at: ${whereList(it.where)}</p>
     <button class="btn btn-primary btn-sm" data-book data-loc="${it.where[0]}">Save a table to ${kind === "game" ? "play" : "read"} it</button></div></div>`,
-    { from: sp, small: true, label: it.title, onClose: () => sp?.classList.remove("pulled") }), sp && !reduced && layer.hidden ? 280 : 0);
+    { from: sp, small: true, label: it.title });
 }
 onRoute("game-", s => itemPanel("game", s));
 onRoute("book-", s => itemPanel("book", s));
