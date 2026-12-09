@@ -1,0 +1,28 @@
+/* Page & Pawn · the scrollbar. One bar for the whole site: the page, panels, the booking drawer and the horizontal strips.
+   It is always drawn and always the same size, so opening or closing anything never changes the width or height of what is behind it.
+   Ink thumb on a cream track, hard 2px lines, no blur or shadow. Chip rows (.tokens, .days) and the marquee keep no bar on purpose. */
+:root { --sb: 14px; --sb-thumb: var(--espresso, #2B1D16); --sb-track: var(--cream, #F4ECDD); }
+html, .panel, .drawer, .gallery, .strip, .shelf-row { scrollbar-gutter: stable; }
+.panel, .drawer { overflow-y: scroll; }                       /* the bar is always there, so content growing inside never narrows it */
+
+::-webkit-scrollbar { width: var(--sb); height: var(--sb); background: var(--sb-track); }
+::-webkit-scrollbar-track { background: var(--sb-track); }
+::-webkit-scrollbar:vertical { border-left: 2px solid var(--sb-thumb); }
+::-webkit-scrollbar:horizontal { border-top: 2px solid var(--sb-thumb); }
+::-webkit-scrollbar-thumb { background: var(--sb-thumb); border: 3px solid var(--sb-track); border-radius: 99px; min-height: 36px; min-width: 36px; }
+::-webkit-scrollbar-thumb:hover, ::-webkit-scrollbar-thumb:active { background: var(--tomato-deep, #B8391F); }
+::-webkit-scrollbar-corner { background: var(--sb-track); }
+::-webkit-scrollbar-button { display: none; width: 0; height: 0; }
+
+/* Firefox: no pseudo-elements, so thumb and track colours only (the width is fixed by the browser's own "thin"/"auto") */
+@supports not selector(::-webkit-scrollbar) {
+  html, .panel, .drawer, .gallery, .strip, .shelf-row { scrollbar-color: var(--sb-thumb) var(--sb-track); }
+}
+/* chip rows and the marquee: bar-less, drag/swipe still works */
+.tokens, .days, .marquee { scrollbar-width: none; }
+.tokens::-webkit-scrollbar, .days::-webkit-scrollbar, .marquee::-webkit-scrollbar { display: none; }
+
+/* panels sit on a dark scrim; the bar keeps the paper look inside them */
+.panel, .drawer, .gallery, .strip { --sb-track: var(--paper, #FAF5EA); }
+.shelf-row { --sb-track: #4a2f1d; --sb-thumb: var(--cream, #F4ECDD); }
+.footer, .chalk, .longtable { --sb-thumb: var(--cream, #F4ECDD); }
