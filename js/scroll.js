@@ -26,7 +26,7 @@
   function canScroll(el, dir) {
     const root = el === document.scrollingElement;
     if (!root) { const oy = getComputedStyle(el).overflowY; if (oy !== "auto" && oy !== "scroll" && oy !== "overlay") return false; }
-    else if (getComputedStyle(document.documentElement).overflowY === "hidden" || getComputedStyle(document.body).overflowY === "hidden") return false;
+    else if (document.body.classList.contains("locked") || document.documentElement.classList.contains("sp-lock")) return false;
     if (el.scrollHeight <= el.clientHeight + 1) return false;
     return dir > 0 ? el.scrollTop + el.clientHeight < el.scrollHeight - 1 : el.scrollTop > 0;
   }

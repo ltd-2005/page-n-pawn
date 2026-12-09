@@ -4,7 +4,7 @@
 .splash { display: none; }
 html.sp .splash { display: block; position: fixed; inset: 0; z-index: 9999; overflow: hidden; touch-action: none; overscroll-behavior: none; cursor: pointer; color: #F4ECDD; }
 html.sp { background: #2B1D16; }
-html.sp-lock { overflow: hidden; }   /* scrollbar-gutter: stable in styles.css keeps the gutter, so nothing shifts when it unlocks */
+/* html.sp-lock: js/scrollbar.js holds the page still; the scrollbar stays drawn so nothing shifts when it unlocks */
 
 /* the curtain: two halves that part at the end */
 .sp-half { position: absolute; top: 0; bottom: 0; width: 50.2%; background: #2B1D16; will-change: transform; }

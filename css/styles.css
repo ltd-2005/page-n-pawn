@@ -89,9 +89,8 @@ body {
   background-size: auto, auto, auto, var(--check) var(--check), var(--check) var(--check);
   overflow-x: clip;
 }
-html { scrollbar-gutter: stable; }
+html { overflow-y: scroll; scrollbar-gutter: stable; }   /* the bar is always drawn, so locking the page behind a panel never adds or removes it (see css/scrollbar.css, js/scrollbar.js) */
 @media (max-width: 700px) { body { --check: 56px; } }   /* the scrollbar keeps its place when a panel locks the page, so nothing behind shifts */
-body.locked { overflow: hidden; }
 img { display: block; max-width: 100%; }
 button { font: inherit; color: inherit; cursor: pointer; }
 a { color: var(--accent-ink); text-underline-offset: .18em; text-decoration-thickness: 1px; }
@@ -376,7 +375,7 @@ button.obj:hover, button.obj:focus-visible { transform: translateY(-6px) rotate(
 body[data-accent="mustard"] .loc-hero { color: var(--espresso); }
 .loc-hero h2 { font-size: clamp(2.4rem, 6vw, 4rem); margin: 0 0 .1rem; }
 .loc-hero .hand { color: inherit; opacity: .9; }
-.gallery { display: flex; gap: .8rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 1.2rem clamp(1.2rem, 3vw, 2.5rem) .4rem; }
+.gallery { display: flex; gap: .8rem; overflow-x: scroll; scroll-snap-type: x mandatory; padding: 1.2rem clamp(1.2rem, 3vw, 2.5rem) .4rem; }
 .gallery .ph-host { flex: 0 0 min(78%, 560px); scroll-snap-align: center; }
 .gallery .ph { border-radius: var(--r-paper); border: var(--line); box-shadow: var(--shadow-1); }
 .gallery-nav { display: flex; gap: .4rem; justify-content: center; padding: .3rem 0 0; }
@@ -393,7 +392,7 @@ body[data-accent="mustard"] .loc-hero { color: var(--espresso); }
 .hours { display: grid; grid-template-columns: auto 1fr; gap: .1rem .9rem; }
 .sub-bullet { display: inline-grid; place-items: center; width: 1.45em; height: 1.45em; border-radius: 50%; color: #fff; font: 600 .8rem/1 var(--f-body); margin-right: .35rem; background: #6CBE45; }
 .sub-bullet.N, .sub-bullet.W { background: #FCCC0A; color: #000; } .sub-bullet.s6 { background: #00933C; }
-.strip { display: flex; gap: .6rem; overflow-x: auto; padding-bottom: .4rem; }
+.strip { display: flex; gap: .6rem; overflow-x: scroll; padding-bottom: .4rem; }
 .mini-cover { flex: 0 0 92px; aspect-ratio: 3/4; border-radius: var(--r-paper); padding: .55rem .5rem; color: #fff; font: 600 .78rem/1.1 var(--f-display); display: flex; align-items: flex-end; box-shadow: inset 4px 0 0 rgba(0,0,0,.18); border: var(--line); text-align: left; }
 .mini-cover.game { aspect-ratio: 1; box-shadow: inset 0 0 0 4px rgba(255,255,255,.2); }
 .map { position: relative; aspect-ratio: 4/3; border-radius: var(--r-card); overflow: hidden; background: #EFE5D2; border: var(--line); }
@@ -460,8 +459,7 @@ body[data-accent="mustard"] .loc-hero { color: var(--espresso); }
 /* ---------- 5. Shelf ---------- */
 .shelf-tools { width: var(--wrap); margin: 0 auto 1.6rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; align-items: center; }
 .bookcase { width: var(--wrap); margin: 0 auto; background: linear-gradient(#5a3a24, #4a2f1d); padding: 1.4rem 1.4rem 0; border-radius: var(--r-frame) var(--r-frame) var(--r-paper) var(--r-paper); border: var(--line); box-shadow: var(--shadow-3), inset 0 0 0 10px #3e2717; overflow: hidden; }
-.shelf-row { display: flex; align-items: flex-end; gap: 3px; min-height: 200px; padding: 0 .6rem; overflow-x: auto; overflow-y: visible; scrollbar-width: none; background: linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.1)); padding-top: 26px; }
-.shelf-row::-webkit-scrollbar { display: none; }
+.shelf-row { display: flex; align-items: flex-end; gap: 3px; min-height: 200px; padding: 0 .6rem; overflow-x: scroll; overflow-y: visible; background: linear-gradient(rgba(0,0,0,.35), rgba(0,0,0,.1)); padding-top: 26px; }
 .shelf-row--games { min-height: 150px; align-items: flex-end; }
 .shelf-plank { height: 18px; margin: 0 -1.4rem; background: linear-gradient(#a3754d, #7a5134); box-shadow: 0 6px 0 rgba(0,0,0,.35); }
 .spine {
