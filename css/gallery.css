@@ -71,3 +71,12 @@
   .ph.has-img:hover img { scale: 1.06; will-change: scale; }
   .lb-media .ph.has-img:hover img { scale: 1; will-change: auto; }
 }
+
+/* ---------- Scrollers without bars: wheel, swipe and mouse drag still work ---------- */
+.panel, .drawer, .gallery, .strip, .shelf-row, .marquee { scrollbar-width: none; -ms-overflow-style: none; }
+.panel::-webkit-scrollbar, .drawer::-webkit-scrollbar, .gallery::-webkit-scrollbar, .strip::-webkit-scrollbar, .shelf-row::-webkit-scrollbar, .marquee::-webkit-scrollbar { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  .gallery, .strip, .shelf-row { cursor: grab; }
+  .gallery.dragging, .strip.dragging, .shelf-row.dragging { cursor: grabbing; scroll-snap-type: none; user-select: none; }
+  .gallery.dragging *, .strip.dragging *, .shelf-row.dragging * { cursor: grabbing; }
+}

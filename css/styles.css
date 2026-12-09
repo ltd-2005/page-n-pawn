@@ -376,7 +376,7 @@ button.obj:hover, button.obj:focus-visible { transform: translateY(-6px) rotate(
 body[data-accent="mustard"] .loc-hero { color: var(--espresso); }
 .loc-hero h2 { font-size: clamp(2.4rem, 6vw, 4rem); margin: 0 0 .1rem; }
 .loc-hero .hand { color: inherit; opacity: .9; }
-.gallery { display: flex; gap: .8rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 1.2rem clamp(1.2rem, 3vw, 2.5rem) .4rem; scrollbar-width: thin; }
+.gallery { display: flex; gap: .8rem; overflow-x: auto; scroll-snap-type: x mandatory; padding: 1.2rem clamp(1.2rem, 3vw, 2.5rem) .4rem; }
 .gallery .ph-host { flex: 0 0 min(78%, 560px); scroll-snap-align: center; }
 .gallery .ph { border-radius: var(--r-paper); border: var(--line); box-shadow: var(--shadow-1); }
 .gallery-nav { display: flex; gap: .4rem; justify-content: center; padding: .3rem 0 0; }
