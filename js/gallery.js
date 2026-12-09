@@ -183,3 +183,26 @@
   markViewable(document);
   new MutationObserver(() => markViewable($("#panel"))).observe($("#panel"), { childList: true });
 })();
+
+/* Mouse click-drag for the horizontal strips (touch already swipes). Snap is paused while dragging and comes back on release. */
+(() => {
+  const SEL = ".gallery, .strip, .shelf-row";
+  let el = null, x0 = 0, s0 = 0, moved = false;
+  document.addEventListener("pointerdown", e => {
+    if (e.pointerType !== "mouse" || e.button !== 0) return;
+    const t = e.target.closest(SEL);
+    if (!t || t.scrollWidth <= t.clientWidth) return;
+    el = t; x0 = e.clientX; s0 = t.scrollLeft; moved = false;
+  });
+  window.addEventListener("pointermove", e => {
+    if (!el) return;
+    const dx = e.clientX - x0;
+    if (!moved && Math.abs(dx) < 5) return;
+    moved = true; el.classList.add("dragging");
+    el.scrollLeft = s0 - dx;
+  });
+  const end = () => { if (!el) return; el.classList.remove("dragging"); el = null; if (moved) setTimeout(() => { moved = false; }, 0); };
+  window.addEventListener("pointerup", end); window.addEventListener("pointercancel", end);
+  document.addEventListener("click", e => { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
+  document.addEventListener("dragstart", e => { if (e.target.closest?.(SEL)) e.preventDefault(); });
+})();
