@@ -75,6 +75,24 @@
     const li = b.parentElement; PP.exclusive(b, li, [...li.parentElement.children], ".xp-btn");
   });
 
+  // hero 3D centrepiece: the poster (a still of the same model) shows until js/hero3d.js and the model are in; reduced motion, Save-Data, 2G and no-WebGL keep the poster
+  (() => {
+    const box = $("#hero3d"); if (!box || reduced) return;
+    const net = navigator.connection || {};
+    if (net.saveData || /(^|-)2g$/.test(net.effectiveType || "")) return;
+    try { if (!document.createElement("canvas").getContext("webgl2")) return; } catch (e) { return; }
+    const boot = () => {
+      const s = document.createElement("script"); s.src = "js/hero3d.js";
+      s.onload = () => {
+        const h = window.PPHero = PPHero3D.start({ canvas: box.querySelector(".hero-canvas"), url: "assets/models/hero-box.glb", onReady: () => PPFrame.write(() => box.classList.add("live")) });
+        new IntersectionObserver(([e]) => h.setActive(e.isIntersecting), { rootMargin: "50px" }).observe(box);
+      };
+      document.head.append(s);
+    };
+    const go = () => (window.requestIdleCallback ? requestIdleCallback(boot, { timeout: 1500 }) : setTimeout(boot, 200));
+    document.readyState === "complete" ? go() : addEventListener("load", go, { once: true });
+  })();
+
   // the floating photos only drift while the hero is on screen
   const heroEl = $(".hero");
   if (heroEl) new IntersectionObserver(([e]) => heroEl.classList.toggle("idle", !e.isIntersecting), { rootMargin: "100px" }).observe(heroEl);

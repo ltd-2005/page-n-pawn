@@ -64,9 +64,12 @@
 | 50 | `assets/img/hero-float-3.jpg` | 1200 × 1200 | 1:1 | Hero · small tilted photo floating around the big cutout, drifting gently (hero-table is the largest, lower left). Keep the subject in the middle, edges get trimmed by rounded corners | Hero floating photo, square: two mugs and a handful of dice on a table, top-down |
 | 51 | `assets/img/hero-float-4.jpg` | 1200 × 1500 | 4:5 | Hero · small tilted photo floating around the big cutout, drifting gently (hero-table is the largest, lower left). Keep the subject in the middle, edges get trimmed by rounded corners | Hero floating photo, portrait: a stack of paperbacks with a bookmark and a wooden meeple on top |
 
-## Hero cutout (not a photo slot)
+## Hero 3D centrepiece (not a photo slot)
 
-`assets/img/hero-cutout.png` · 1200 × 1500 px (4:5), **transparent PNG**, a single object or subject cut out cleanly, centred, with a little empty margin. It stands in the middle of the hero: the big "Pull up" line sits behind it and the outlined "a chair" line sits in front of it. It is a flat placeholder pawn until you replace the file (same name, no script needed). Keep it under about 400 KB.
+The big object in the middle of the hero is a 3D model: `assets/models/hero-box.glb` (the Ticket to Ride box, optimised to about 1.5 MB, meshopt-compressed, 1024 px textures). The big "Pull up" line sits behind it and the outlined "a chair" line in front of it. `js/hero3d.js` loads it after the page has loaded and swaps in the live canvas.
+
+- Until the model has loaded (and for visitors with reduced motion, Save-Data or no WebGL) the page shows `assets/img/hero-cutout.webp` (1200 × 900, transparent): a still render of the same model in its resting pose.
+- To use another model or another still, see `scripts/hero3d/README.md` (optimise the GLB, rebuild nothing, re-render the poster).
 
 ## Floating objects (14 transparent PNG cutouts, not photo slots)
 
