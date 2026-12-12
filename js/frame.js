@@ -36,10 +36,3 @@ PP.exclusive = (btn, item, siblings, btnSel) => {
   return open;
 };
 
-/* The stamp's ring text waits for Fraunces (SVG text would otherwise paint in the fallback serif). */
-(() => {
-  const ok = () => document.documentElement.classList.add("fonts-ok");
-  if (!document.fonts || !document.fonts.load) return ok();
-  Promise.all([document.fonts.load('700 12.5px "Fraunces"', "nobody is rushed ·"), document.fonts.ready]).then(ok, ok);
-  setTimeout(ok, 4000);
-})();

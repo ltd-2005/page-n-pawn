@@ -284,7 +284,6 @@ button.obj:hover, button.obj:focus-visible { transform: translateY(-6px) rotate(
   .hero-title { font-size: clamp(4rem, 23vw, 9.5rem); }
   .h-back { top: 19%; } .h-front { top: 40%; }
   .hero-3d { top: 24%; bottom: auto; width: min(100%, 440px); }
-  .stamp { display: none; }
   .fl-1 { width: min(30%, 13rem); bottom: auto; top: calc(clamp(430px, 112vw, 560px) - 4.6rem); left: 0; }
   .fl-2 { width: min(25%, 8.5rem); top: 0; } .fl-3 { width: min(27%, 9.5rem); top: 0; left: 0; }
   .obj-book, .obj-cup { display: none; }
