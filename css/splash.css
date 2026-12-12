@@ -45,9 +45,9 @@ html.sp { background: #2B1D16; }
 .sp-exit .sp-hint { opacity: 0; }
 
 /* hero waits behind the curtain, then each part arrives */
-html.sp:not(.sp-go) .hero-text, html.sp:not(.sp-go) .hero-cutout, html.sp:not(.sp-go) .fl, html.sp:not(.sp-go) .hero .obj, html.sp:not(.sp-go) .masthead { opacity: 0; }
+html.sp:not(.sp-go) .hero-text, html.sp:not(.sp-go) .hero-3d, html.sp:not(.sp-go) .fl, html.sp:not(.sp-go) .hero .obj, html.sp:not(.sp-go) .masthead { opacity: 0; }
 html.sp-go .hero-text { animation: sp-hero-up .9s cubic-bezier(.22, .9, .3, 1) .5s backwards; }
-html.sp-go .hero-cutout { animation: sp-hero-fade .9s ease-out .15s backwards; }
+html.sp-go .hero-3d { animation: sp-hero-fade .9s ease-out .15s backwards; }
 html.sp-go .fl, html.sp-go .hero .obj { animation: sp-hero-fade .9s ease-out .45s backwards; }
 html.sp-go .masthead { animation: sp-hero-fade .8s ease-out .3s backwards; }
 

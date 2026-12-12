@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/img/hero-cutout.png" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/hero-cutout.webp" fetchpriority="high">
 <script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.className+=" sp sp-lock"}}catch(e){}</script>
 <link rel="stylesheet" href="css/splash.css">
 <link rel="stylesheet" href="css/styles.css">
@@ -84,7 +84,10 @@
   <div class="hero-stage" id="heroStage">
     <h1 id="hero-title" class="display hero-title"><span class="h-back" data-depth="0.1">Pull up</span> <span class="h-front" data-depth="0.34">a chair</span></h1>
 
-    <img class="hero-cutout" data-depth="0.2" src="assets/img/hero-cutout.png" width="1200" height="1500" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
+    <div class="hero-3d" id="hero3d" data-depth="0.2" aria-hidden="true">
+      <img class="hero-poster" src="assets/img/hero-cutout.webp" width="1200" height="900" alt="" fetchpriority="high" decoding="async">
+      <canvas class="hero-canvas"></canvas>
+    </div>
 
     <figure class="fl fl-1" data-depth="0.5" aria-hidden="true"><div class="fl-in"><div class="ph-host" data-img="hero-table"></div></div></figure>
     <figure class="fl fl-2" data-depth="0.8" aria-hidden="true"><div class="fl-in"><div class="ph-host" data-img="hero-float-1"></div></div></figure>

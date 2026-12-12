@@ -610,6 +610,7 @@ function onScroll() {                                                   // read 
   PPFrame.write(() => {
     if (inHero) {
       heroDone = false;
+      if (window.PPHero) PPHero.setScroll(y);
       driftEls.forEach(o => o.style.setProperty("--drift", (-y * o.dataset.depth * .18).toFixed(1) + "px"));
     } else heroDone = true;
     if (hide !== mastHidden) { mast.classList.toggle("hide", hide); mastHidden = hide; }

@@ -46,9 +46,11 @@ function manifest() {
     `- To change a description, filename or size, edit \`PP.IMAGES\` in \`js/data.js\` and run \`node scripts/site.mjs manifest\`.\n\n`;
   out += `| # | Filename | Size (px) | Ratio | Where it appears | What goes there |\n|---|---|---|---|---|---|\n`;
   for (const [k, m] of rows) out += `| ${String(m.n).padStart(2, "0")} | \`assets/img/${k}.jpg\` | ${m.w} × ${m.h} | ${ratio(m.w, m.h)} | ${WHERE.find(([re]) => re.test(k))?.[1] || ""} | ${m.alt} |\n`;
-  out += `\n## Hero cutout (not a photo slot)\n\n` +
-    `\`assets/img/hero-cutout.png\` · 1200 × 1500 px (4:5), **transparent PNG**, a single object or subject cut out cleanly, centred, with a little empty margin. ` +
-    `It stands in the middle of the hero: the big "Pull up" line sits behind it and the outlined "a chair" line sits in front of it. It is a flat placeholder pawn until you replace the file (same name, no script needed). Keep it under about 400 KB.\n`;
+  out += `\n## Hero 3D centrepiece (not a photo slot)\n\n` +
+    `The big object in the middle of the hero is a 3D model: \`assets/models/hero-box.glb\` (the Ticket to Ride box, optimised to about 1.5 MB, meshopt-compressed, 1024 px textures). ` +
+    `The big "Pull up" line sits behind it and the outlined "a chair" line in front of it. \`js/hero3d.js\` loads it after the page has loaded and swaps in the live canvas.\n\n` +
+    `- Until the model has loaded (and for visitors with reduced motion, Save-Data or no WebGL) the page shows \`assets/img/hero-cutout.webp\` (1200 × 900, transparent): a still render of the same model in its resting pose.\n` +
+    `- To use another model or another still, see \`scripts/hero3d/README.md\` (optimise the GLB, rebuild nothing, re-render the poster).\n`;
   const objs = Object.entries(PP.OBJECTS).sort((a, b) => a[1].n - b[1].n);
   out += `\n## Floating objects (${objs.length} transparent PNG cutouts, not photo slots)\n\n` +
     `Single isolated objects that float around the hero (five of them) and drift in the margins of the other sections (the decorations in \`js/decor.js\`). ` +
@@ -64,7 +66,7 @@ const cmd = process.argv[2];
 if (cmd === "manifest") { fs.writeFileSync(root + "images.md", manifest()); console.log("images.md written"); }
 else if (cmd === "check") {
   let bad = 0;
-  for (const f of ["js/data.js", "js/frame.js", "js/main.js", "js/scroll.js", "js/decor.js", "js/floaters.js", "js/motion.js", "js/gallery.js", "js/photos.js", "js/sound.js"]) { try { new vm.Script(read(f)); } catch (e) { console.error(`✗ ${f}: ${e.message}`); bad++; } }
+  for (const f of ["js/data.js", "js/frame.js", "js/main.js", "js/scroll.js", "js/decor.js", "js/floaters.js", "js/motion.js", "js/gallery.js", "js/photos.js", "js/sound.js", "js/hero3d.js"]) { try { new vm.Script(read(f)); } catch (e) { console.error(`✗ ${f}: ${e.message}`); bad++; } }
   const n = Object.keys(PP.IMAGES).length;
   const nums = Object.values(PP.IMAGES).map(m => m.n);
   if (n < 40 || n > 60) { console.error(`✗ ${n} image slots; must be 40–60`); bad++; }
