@@ -101,8 +101,6 @@
 
   /* ---------- pointer reactions ---------- */
   // No cursor-follow motion in the hero: its floating photos drift on their own (CSS) and shift with scroll (main.js).
-  const stamp = $(".stamp-disc");
-  let heroSeen = true, lastSy = -1;
 
   // card tilt: the card under the pointer leans toward it (about 7 degrees at most), as one rigid piece; it eases back on leave.
   // Rects are measured in the read phase, vars are written in the write phase. Mouse and pen only (this code is behind the hover and motion checks).
@@ -140,11 +138,4 @@
   ["pointerup", "pointercancel", "dragend", "blur"].forEach(t => addEventListener(t, up, true));
   document.addEventListener("pointerleave", up);
 
-  // the stamp's ring only turns while the hero is on screen; the page moving under a still pointer also moves what the pointer is over
-  const stampEl = $(".stamp");
-  if (stampEl) new IntersectionObserver(([e]) => { heroSeen = e.isIntersecting; stampEl.classList.toggle("idle", !heroSeen); }, { rootMargin: "100px" }).observe(stampEl);
-  addEventListener("scroll", () => {
-    if (stamp && heroSeen) { const y = Math.round(scrollY / 4) * 4; if (y !== lastSy) { lastSy = y; PPFrame.write(() => stamp.style.setProperty("--sy", y)); } }
-    if (pointerIn) want();
-  }, { passive: true });
 })();
