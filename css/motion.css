@@ -59,7 +59,7 @@
 /* ---------- Marquee ---------- */
 .marquee-wrap { overflow: hidden; padding: 1.8rem 0 clamp(2rem, 3.8vw, 3rem); position: relative; z-index: 2; }
 .marquee { width: 106%; margin: 0 -3%; rotate: -1.2deg; overflow: hidden; background: var(--kraft); border-block: var(--line); padding: .85rem 0; position: relative; z-index: 2; }
-.marquee-track { display: flex; align-items: center; gap: 1.6rem; width: max-content; padding-right: 1.6rem; font: 600 clamp(1.35rem, 2.8vw, 2.1rem)/1 var(--f-display); font-variation-settings: "SOFT" 100, "WONK" 1; white-space: nowrap; animation: marq 46s linear infinite; }
+.marquee-track { display: flex; align-items: center; gap: 1.6rem; width: max-content; padding-right: 1.6rem; font: 400 clamp(1.35rem, 2.8vw, 2.1rem)/1 var(--f-display); white-space: nowrap; animation: marq 46s linear infinite; }
 .marquee-track i { width: .5em; height: .5em; border-radius: 28%; background: var(--accent); border: var(--bw) solid var(--ink); rotate: 45deg; flex: none; transition: background-color .6s; }
 @keyframes marq { to { transform: translateX(-50%); } }
 .marquee-b { background: var(--pine); color: var(--paper); rotate: 1.4deg; margin-top: -.3rem; z-index: 3; }

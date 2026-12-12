@@ -206,7 +206,7 @@ function mapSVG(l) {
     <g transform="translate(${sx * 4} ${sy * 3})"><circle r="9" fill="#2B1D16"/><text y="4" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" style="font-family:var(--f-body)">M</text>
       <text x="14" y="4" font-size="12" font-weight="700" fill="#2B1D16" style="font-family:var(--f-body)">${esc(stop)}</text></g>
     <g transform="translate(${px * 4} ${py * 3})"><ellipse cx="0" cy="4" rx="10" ry="4" fill="rgba(0,0,0,.2)"/><path d="M0 0 C -14 -16, -14 -34, 0 -34 C 14 -34, 14 -16, 0 0Z" fill="${c}"/><circle cy="-23" r="5" fill="#F4ECDD"/>
-      <text x="16" y="-18" style="font-family:var(--f-display);font-variation-settings:'SOFT' 100,'WONK' 1" font-size="17" font-weight="600" fill="#2B1D16">we're here</text></g>
+      <text x="16" y="-18" style="font-family:var(--f-display);" font-size="17" font-weight="400" fill="#2B1D16">we're here</text></g>
   </svg>`;
 }
 function coverColor(title) { return [...PP.GAMES, ...PP.BOOKS].find(x => x.title === title)?.color || "#7A6A52"; }

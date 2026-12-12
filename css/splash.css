@@ -30,11 +30,11 @@ html.sp { background: #2B1D16; }
 .sp-meeple { right: calc(50% - min(37vw, 200px)); top: 30%; --r: 12deg; animation: sp-bit-r .8s cubic-bezier(.3, 1.4, .5, 1) .75s backwards; }
 
 /* the name and the welcome */
-.sp-word { margin: 0; overflow: hidden; padding: .12em .1em .2em; font: 600 clamp(2.7rem, 9vw, 5.2rem)/1 var(--f-display, "Fraunces", Georgia, serif); letter-spacing: -.03em; text-align: center; font-variation-settings: "SOFT" 100, "WONK" 1; }
+.sp-word { margin: 0; overflow: hidden; padding: .12em .1em .2em; font: 400 clamp(2.7rem, 9vw, 5.2rem)/1 var(--f-display, "Young Serif", Georgia, serif); letter-spacing: -.03em; text-align: center; }
 .sp-word span { display: block; animation: sp-rise .8s cubic-bezier(.22, .9, .3, 1) 1.55s backwards; }
 .sp-word b { font-weight: inherit; color: #E4A92F; }
-.sp-line { margin: 0; font: 500 clamp(1rem, 2.6vw, 1.25rem)/1.3 var(--f-body, "Figtree", system-ui, sans-serif); color: #E6D6BA; text-align: center; animation: sp-fade .7s ease-out 2s backwards; }
-.sp-hint { position: absolute; left: 0; right: 0; bottom: max(1.4rem, env(safe-area-inset-bottom)); margin: 0; text-align: center; font: 500 .85rem/1 var(--f-body, "Figtree", system-ui, sans-serif); color: #E6D6BA; opacity: .55; animation: sp-hint .6s ease-out 1.2s backwards; }
+.sp-line { margin: 0; font: 500 clamp(1rem, 2.6vw, 1.25rem)/1.3 var(--f-body, "DM Sans", system-ui, sans-serif); color: #E6D6BA; text-align: center; animation: sp-fade .7s ease-out 2s backwards; }
+.sp-hint { position: absolute; left: 0; right: 0; bottom: max(1.4rem, env(safe-area-inset-bottom)); margin: 0; text-align: center; font: 500 .85rem/1 var(--f-body, "DM Sans", system-ui, sans-serif); color: #E6D6BA; opacity: .55; animation: sp-hint .6s ease-out 1.2s backwards; }
 
 /* exit: the scene steps back, then the halves slide apart */
 .sp-exit { pointer-events: none; }
