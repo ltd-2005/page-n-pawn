@@ -308,18 +308,18 @@ PP.WEEK = {
 PP.OBJECTS = {
   "meeple-red":  { n: 1,  w: 800, h: 800, alt: "A single glossy tomato-red wooden meeple standing upright, three-quarter view from slightly above" },
   "meeple-blue": { n: 2,  w: 800, h: 800, alt: "A single denim-blue wooden meeple lying tilted on its back, as if just tipped over" },
-  "die-d6":      { n: 3,  w: 800, h: 800, alt: "One ivory six-sided die with espresso pips, a corner towards the viewer, three faces visible" },
-  "die-d20":     { n: 4,  w: 800, h: 800, alt: "One twenty-sided die in translucent pine-green resin with mustard numerals, a triangular face towards the viewer" },
-  "pawns":       { n: 5,  w: 800, h: 800, alt: "Two turned wooden game pawns side by side, one mustard yellow, one tomato red, the second slightly behind" },
-  "cards":       { n: 6,  w: 800, h: 800, alt: "A small fan of three playing cards with cream backs and a simple tomato-red pattern, no faces or letters" },
-  "book":        { n: 7,  w: 800, h: 800, alt: "A single closed pine-green clothbound hardback at an angle, mustard ribbon bookmark hanging from the bottom" },
-  "book-stack":  { n: 8,  w: 800, h: 800, alt: "A stack of three worn paperbacks and hardbacks in tomato, denim and cream, spines facing the viewer, slightly offset" },
-  "teacup":      { n: 9,  w: 800, h: 800, alt: "A cream porcelain teacup on its saucer with a small teaspoon, seen from a raised side angle, light steam" },
-  "mug":         { n: 10, w: 800, h: 800, alt: "A chunky mustard-glazed ceramic coffee mug with a loop handle, seen from the side and a little above" },
-  "game-box":    { n: 11, w: 800, h: 800, alt: "A closed tabletop game box seen at a three-quarter angle, matte denim-blue lid with a plain cream label panel, no text" },
+  "pawns":       { n: 3,  w: 800, h: 800, alt: "Two turned wooden game pawns side by side, one mustard yellow, one tomato red, the second slightly behind" },
+  "token-stack": { n: 4, w: 800, h: 800, alt: "A short stack of five wooden game tokens in mustard, pine and cream, with one token leaning against the stack" },
+  "die-d6":      { n: 5,  w: 800, h: 800, alt: "One ivory six-sided die with espresso pips, a corner towards the viewer, three faces visible" },
+  "die-d20":     { n: 6,  w: 800, h: 800, alt: "One twenty-sided die in translucent pine-green resin with mustard numerals, a triangular face towards the viewer" },
+  "cards":       { n: 7,  w: 800, h: 800, alt: "A small fan of three playing cards with cream backs and a simple tomato-red pattern, no faces or letters" },
+  "game-box":    { n: 8, w: 800, h: 800, alt: "A closed tabletop game box seen at a three-quarter angle, matte denim-blue lid with a plain cream label panel, no text" },
+  "hourglass":   { n: 9, w: 800, h: 800, alt: "A small wooden sand timer with brass-coloured end caps and tomato-red sand, upright, three-quarter view" },
+  "book":        { n: 10,  w: 800, h: 800, alt: "A single closed pine-green clothbound hardback at an angle, mustard ribbon bookmark hanging from the bottom" },
+  "book-stack":  { n: 11,  w: 800, h: 800, alt: "A stack of three worn paperbacks and hardbacks in tomato, denim and cream, spines facing the viewer, slightly offset" },
   "bookmark":    { n: 12, w: 800, h: 800, alt: "A tomato-red leather bookmark with a notched tail, tilted, a short tassel at the top" },
-  "token-stack": { n: 13, w: 800, h: 800, alt: "A short stack of five wooden game tokens in mustard, pine and cream, with one token leaning against the stack" },
-  "hourglass":   { n: 14, w: 800, h: 800, alt: "A small wooden sand timer with brass-coloured end caps and tomato-red sand, upright, three-quarter view" }
+  "teacup":      { n: 13,  w: 800, h: 800, alt: "A cream porcelain teacup on its saucer with a small teaspoon, seen from a raised side angle, light steam" },
+  "mug":         { n: 14, w: 800, h: 800, alt: "A chunky mustard-glazed ceramic coffee mug with a loop handle, seen from the side and a little above" }
 };
 
 /* ---------- Quiz ---------- */
