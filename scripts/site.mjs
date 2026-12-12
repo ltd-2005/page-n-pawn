@@ -10,7 +10,7 @@ vm.runInContext(read("js/data.js"), ctx);
 const PP = ctx.PP;
 
 const WHERE = [
-  [/^hero/, "Hero · the open table. Once the photo is in, the drawn board and grain hide (the score sheet and meeple drift in the page margins instead); the clickable book (left), cup (top right) and dice (bottom right) stay on top, so leave those areas fairly clear"],
+  [/^hero/, "Hero · small tilted photo floating around the big cutout, drifting gently (hero-table is the largest, lower left). Keep the subject in the middle, edges get trimmed by rounded corners"],
   [/^story-/, "Tales from the tables · card photo and story panel photo"],
   [/-lid$/, "Location box lid (Three tables section)"],
   [/^(greenpoint|astoria|motthaven)-\d/, "Location panel gallery (opens when a box lid is lifted)"],
@@ -36,6 +36,9 @@ function manifest() {
     `- To change a description, filename or size, edit \`PP.IMAGES\` in \`js/data.js\` and run \`node scripts/site.mjs manifest\`.\n\n`;
   out += `| # | Filename | Size (px) | Ratio | Where it appears | What goes there |\n|---|---|---|---|---|---|\n`;
   for (const [k, m] of rows) out += `| ${String(m.n).padStart(2, "0")} | \`assets/img/${k}.jpg\` | ${m.w} × ${m.h} | ${ratio(m.w, m.h)} | ${WHERE.find(([re]) => re.test(k))?.[1] || ""} | ${m.alt} |\n`;
+  out += `\n## Hero cutout (not a photo slot)\n\n` +
+    `\`assets/img/hero-cutout.png\` · 1200 × 1500 px (4:5), **transparent PNG**, a single object or subject cut out cleanly, centred, with a little empty margin. ` +
+    `It stands in the middle of the hero: the big "Pull up" line sits behind it and the outlined "a chair" line sits in front of it. It is a flat placeholder pawn until you replace the file (same name, no script needed). Keep it under about 400 KB.\n`;
   return out;
 }
 
@@ -46,7 +49,7 @@ else if (cmd === "check") {
   for (const f of ["js/data.js", "js/frame.js", "js/main.js", "js/scroll.js", "js/decor.js", "js/motion.js", "js/gallery.js", "js/photos.js", "js/sound.js"]) { try { new vm.Script(read(f)); } catch (e) { console.error(`✗ ${f}: ${e.message}`); bad++; } }
   const n = Object.keys(PP.IMAGES).length;
   const nums = Object.values(PP.IMAGES).map(m => m.n);
-  if (n < 40 || n > 50) { console.error(`✗ ${n} image slots; must be 40–50`); bad++; }
+  if (n < 40 || n > 60) { console.error(`✗ ${n} image slots; must be 40–60`); bad++; }
   if (new Set(nums).size !== n) { console.error("✗ duplicate slot numbers"); bad++; }
   if (read("images.md") !== manifest()) { console.error("✗ images.md is out of date: run node scripts/site.mjs manifest"); bad++; }
   const html = read("index.html");

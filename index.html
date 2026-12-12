@@ -14,7 +14,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Fraunces:opsz,wght,SOFT,WONK@9..144,300..900,0..100,0..1&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="assets/img/hero-table.avif" type="image/avif" fetchpriority="high">
+<link rel="preload" as="image" href="assets/img/hero-cutout.png" fetchpriority="high">
 <script>try{if(!matchMedia("(prefers-reduced-motion: reduce)").matches){document.documentElement.className+=" sp sp-lock"}}catch(e){}</script>
 <link rel="stylesheet" href="css/splash.css">
 <link rel="stylesheet" href="css/styles.css">
@@ -80,57 +80,44 @@
 
 <!-- ============ 1. Hero: the open table ============ -->
 <section class="hero" id="top" aria-labelledby="hero-title">
-  <div class="hero-copy">
-    <h1 id="hero-title" class="display">Pull up<br>a chair</h1>
-    <p class="lede">Three tables, 612 games and a few thousand books. A cafe in Greenpoint, Astoria and Mott Haven where the table is yours until you decide to leave.</p>
-    <div class="hero-cta">
-      <a class="btn btn-primary" href="#tables">Find your table</a>
-      <button class="btn btn-ghost" data-book>Save us a seat</button>
-    </div>
-  </div>
+  <div class="hero-stage" id="heroStage">
+    <h1 id="hero-title" class="display hero-title"><span class="h-back" data-depth="0.1">Pull up</span> <span class="h-front" data-depth="0.34">a chair</span></h1>
 
-  <div class="hero-table-wrap">
-    <div class="hero-table" id="heroTable">
-      <div class="ph-host table-photo" data-img="hero-table"></div>
-      <div class="table-grain" aria-hidden="true"></div>
+    <img class="hero-cutout" data-depth="0.2" src="assets/img/hero-cutout.png" width="1200" height="1500" alt="" aria-hidden="true" fetchpriority="high" decoding="async">
 
-      <div class="obj obj-board" data-depth="0.25" aria-hidden="true">
-        <div class="board-grid"></div>
-        <span class="pawn p1"></span><span class="pawn p2"></span><span class="pawn p3"></span>
+    <figure class="fl fl-1" data-depth="0.5" aria-hidden="true"><div class="fl-in"><div class="ph-host" data-img="hero-table"></div></div></figure>
+    <figure class="fl fl-2" data-depth="0.8" aria-hidden="true"><div class="fl-in"><div class="ph-host" data-img="hero-float-1"></div></div></figure>
+    <figure class="fl fl-3" data-depth="0.65" aria-hidden="true"><div class="fl-in"><div class="ph-host" data-img="hero-float-2"></div></div></figure>
+    <figure class="fl fl-4" data-depth="0.4" aria-hidden="true"><div class="fl-in"><div class="ph-host" data-img="hero-float-3"></div></div></figure>
+    <figure class="fl fl-5" data-depth="0.9" aria-hidden="true"><div class="fl-in"><div class="ph-host" data-img="hero-float-4"></div></div></figure>
+
+    <button class="obj obj-book" data-depth="0.6" id="heroBook" aria-label="Open the book: read stories from the tables">
+      <span class="book-cover"><b>Tales from<br>the Tables</b><small>Vol. 9</small></span>
+      <span class="book-ribbon"></span>
+    </button>
+    <button class="obj obj-cup" data-depth="0.8" id="heroCup" aria-label="Coffee cup: see the menu">
+      <span class="saucer"></span><span class="cup"><span class="crema"></span></span><span class="steam"><i></i><i></i><i></i></span>
+    </button>
+    <button class="obj obj-dice" data-depth="1" id="heroDice" aria-label="Roll the dice to pick a location for you">
+      <span class="die" id="die1"></span><span class="die" id="die2"></span>
+    </button>
+
+    <div class="hero-text">
+      <p class="lede">Three tables, 612 games and a few thousand books. A cafe in Greenpoint, Astoria and Mott Haven where the table is yours until you decide to leave.</p>
+      <div class="hero-cta">
+        <a class="btn btn-primary" href="#tables">Find your table</a>
+        <button class="btn btn-ghost" data-book>Save us a seat</button>
       </div>
-
-      <button class="obj obj-book" data-depth="0.6" id="heroBook" aria-label="Open the book: read stories from the tables">
-        <span class="book-cover"><b>Tales from<br>the Tables</b><small>Vol. 9</small></span>
-        <span class="book-ribbon"></span>
-      </button>
-
-      <button class="obj obj-cup" data-depth="0.8" id="heroCup" aria-label="Coffee cup: see the menu">
-        <span class="saucer"></span><span class="cup"><span class="crema"></span></span><span class="steam"><i></i><i></i><i></i></span>
-      </button>
-      <span class="obj obj-cup obj-cup--two" data-depth="0.5" aria-hidden="true"><span class="saucer"></span><span class="cup"><span class="crema"></span></span></span>
-
-      <button class="obj obj-dice" data-depth="1" id="heroDice" aria-label="Roll the dice to pick a location for you">
-        <span class="die" id="die1"></span><span class="die" id="die2"></span>
-      </button>
-
-      <span class="obj obj-bookmark" data-depth="0.4" aria-hidden="true"><span>P&amp;P</span></span>
-      <span class="obj obj-score" data-depth="0.35" aria-hidden="true">
-        <b>Score</b>
-        <span><em>Ana</em><em>41</em></span><span><em>Kofi</em><em>38</em></span><span><em>me</em><em>12?</em></span>
-      </span>
-      <span class="obj obj-meeple" data-depth="0.9" aria-hidden="true"><svg viewBox="0 0 40 40"><path d="M20 4a6 6 0 0 1 6 6c0 2-1 3-2 4l9 4c2 1 3 3 1 5l-6 1 4 12h-8l-4-8-4 8H8l4-12-6-1c-2-2-1-4 1-5l9-4c-1-1-2-2-2-4a6 6 0 0 1 6-6z"/></svg></span>
-
-      <div class="roll-result" id="rollResult" role="status" aria-live="polite"></div>
+      <p class="table-caption hand" aria-hidden="true"><span>dice → a table for you</span><span>book → stories</span><span>cup → menu</span></p>
     </div>
+
+    <div class="roll-result" id="rollResult" role="status" aria-live="polite"></div>
     <div class="stamp" aria-hidden="true">
       <svg class="stamp-disc" viewBox="0 0 120 120"><defs><path id="stampArc" d="M60 60m-45 0a45 45 0 1 1 90 0a45 45 0 1 1-90 0"/></defs>
         <circle cx="60" cy="60" r="58" class="stamp-bg"/>
         <text class="stamp-text"><textPath href="#stampArc" startOffset="0" textLength="282.7" lengthAdjust="spacing">nobody is rushed · nobody is rushed ·&#160;</textPath></text></svg>
       <svg class="stamp-core" viewBox="0 0 120 120"><path class="stamp-pawn" d="M60 36a7 7 0 0 1 4.2 12.6c2.3 1.6 4 4.6 4 8.4 0 2.3-.7 4.2-1.6 5.8H70l3.4 5.8v2.4H46.6v-2.4L50 63h3.6c-.9-1.6-1.6-3.5-1.6-5.8 0-3.8 1.7-6.8 4-8.4A7 7 0 0 1 60 36z"/></svg>
     </div>
-    <p class="table-caption hand" aria-hidden="true">
-      <span>dice → a table for you</span><span>book → stories</span><span>cup → menu</span>
-    </p>
   </div>
 </section>
 

@@ -1,6 +1,6 @@
 # Image manifest
 
-47 image slots. Every image on the page is a placeholder until a real file is added.
+51 image slots. Every image on the page is a placeholder until a real file is added.
 
 **To add a photo:** put the original in a folder under the exact filename below and run `python3 scripts/make-photos.py <folder>`. It writes the sized JPG and the AVIF the page loads first into `assets/img/`; nothing else needs to change. Until a file exists, the slot shows a hatched card with its number, filename and description.
 
@@ -12,7 +12,7 @@
 
 | # | Filename | Size (px) | Ratio | Where it appears | What goes there |
 |---|---|---|---|---|---|
-| 01 | `assets/img/hero-table.jpg` | 2400 × 1600 | 3:2 | Hero · the open table. Once the photo is in, the drawn board and grain hide (the score sheet and meeple drift in the page margins instead); the clickable book (left), cup (top right) and dice (bottom right) stay on top, so leave those areas fairly clear | Top-down view of a cafe table mid-game, board, two coffees, dice and a stack of paperbacks |
+| 01 | `assets/img/hero-table.jpg` | 2400 × 1600 | 3:2 | Hero · small tilted photo floating around the big cutout, drifting gently (hero-table is the largest, lower left). Keep the subject in the middle, edges get trimmed by rounded corners | Top-down view of a cafe table mid-game, board, two coffees, dice and a stack of paperbacks (floats at the lower left of the hero, tilted) |
 | 02 | `assets/img/story-began.jpg` | 1080 × 1620 | 2:3 | Tales from the tables · card photo and story panel photo | Old wooden table propped up on a paperback, with a battered Carcassonne box beside it |
 | 03 | `assets/img/story-longest.jpg` | 1080 × 1620 | 2:3 | Tales from the tables · card photo and story panel photo | A table covered in a late-game sprawl, four empty mugs, window dark outside |
 | 04 | `assets/img/story-regulars.jpg` | 1080 × 1620 | 2:3 | Tales from the tables · card photo and story panel photo | Weathered hands around a mug with a name written on masking tape, a paperback beside it |
@@ -59,3 +59,11 @@
 | 45 | `assets/img/private-2.jpg` | 1600 × 1067 | 3:2 | Birthdays & private tables · photo print | A team-night table set up for Codenames, a grid of word cards, lanyards and bags on the chairs |
 | 46 | `assets/img/footer-skyline.jpg` | 2400 × 800 | 3:1 | Footer · wide dusk photo above the contact details | Dusk over the East River, rooftops of Brooklyn, Queens and the Bronx with warm lit cafe windows glowing in the foreground |
 | 47 | `assets/img/staff-team.jpg` | 1800 × 900 | 2:1 | People behind the counter · wide photo of the whole crew at work, above the cards (the one photo with several people, all facing away) | The Page & Pawn crew working together at the counter and the game wall, seen from behind |
+| 48 | `assets/img/hero-float-1.jpg` | 1200 × 1500 | 4:5 | Hero · small tilted photo floating around the big cutout, drifting gently (hero-table is the largest, lower left). Keep the subject in the middle, edges get trimmed by rounded corners | Hero floating photo, portrait: a hand sliding a card across a wooden table, warm window light |
+| 49 | `assets/img/hero-float-2.jpg` | 1500 × 1200 | 5:4 | Hero · small tilted photo floating around the big cutout, drifting gently (hero-table is the largest, lower left). Keep the subject in the middle, edges get trimmed by rounded corners | Hero floating photo, landscape: stacked game boxes on a shelf, a ladder leaning against them |
+| 50 | `assets/img/hero-float-3.jpg` | 1200 × 1200 | 1:1 | Hero · small tilted photo floating around the big cutout, drifting gently (hero-table is the largest, lower left). Keep the subject in the middle, edges get trimmed by rounded corners | Hero floating photo, square: two mugs and a handful of dice on a table, top-down |
+| 51 | `assets/img/hero-float-4.jpg` | 1200 × 1500 | 4:5 | Hero · small tilted photo floating around the big cutout, drifting gently (hero-table is the largest, lower left). Keep the subject in the middle, edges get trimmed by rounded corners | Hero floating photo, portrait: a stack of paperbacks with a bookmark and a wooden meeple on top |
+
+## Hero cutout (not a photo slot)
+
+`assets/img/hero-cutout.png` · 1200 × 1500 px (4:5), **transparent PNG**, a single object or subject cut out cleanly, centred, with a little empty margin. It stands in the middle of the hero: the big "Pull up" line sits behind it and the outlined "a chair" line sits in front of it. It is a flat placeholder pawn until you replace the file (same name, no script needed). Keep it under about 400 KB.

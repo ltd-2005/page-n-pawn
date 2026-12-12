@@ -598,7 +598,7 @@ drawer.addEventListener("submit", e => {
 });
 
 /* ================= Scroll niceties ================= */
-const heroTable = $("#heroTable"), objs = $$(".obj[data-depth]");
+const driftEls = $$(".hero [data-depth]");
 const mast = $("#masthead"); let lastY = scrollY, heroDone = false, mastHidden = false, sQ = false;
 function onScroll() {                                                   // read phase
   sQ = false;
@@ -610,10 +610,7 @@ function onScroll() {                                                   // read 
   PPFrame.write(() => {
     if (inHero) {
       heroDone = false;
-      const k = Math.min(y / innerHeight, 1);
-      heroTable.style.setProperty("--tilt", (k * 14).toFixed(2) + "deg");
-      heroTable.style.setProperty("--lift", (k * -20).toFixed(1) + "px");
-      objs.forEach(o => o.style.setProperty("--drift", (-y * o.dataset.depth * .18).toFixed(1) + "px"));
+      driftEls.forEach(o => o.style.setProperty("--drift", (-y * o.dataset.depth * .18).toFixed(1) + "px"));
     } else heroDone = true;
     if (hide !== mastHidden) { mast.classList.toggle("hide", hide); mastHidden = hide; }
   });
