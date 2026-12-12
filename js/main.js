@@ -200,13 +200,13 @@ function mapSVG(l) {
     <path d="M0 210 C 90 200, 140 260, 220 300 L0 300Z" fill="#cfe0dc" opacity=".8"/>
     <g stroke="#fffaf0" stroke-width="14" stroke-linecap="round" fill="none"><path d="M-10 120 H410"/><path d="M-10 230 Q 200 215 410 240"/><path d="M110 -10 V310"/><path d="M290 -10 L 270 310"/></g>
     <g stroke="rgba(43,29,22,.12)" stroke-width="6" fill="none"><path d="M-10 60 H410"/><path d="M200 -10 V310"/><path d="M40 -10 V310"/><path d="M350 -10 V310"/></g>
-    <g font-family="Figtree, system-ui, sans-serif" font-size="11" font-weight="600" fill="#5A4638">
+    <g style="font-family:var(--f-body)" font-size="11" font-weight="600" fill="#5A4638">
       <text x="8" y="112">${esc(l.map.streets[0])}</text><text x="8" y="222" transform="rotate(-2 8 222)">${esc(l.map.streets[1])}</text>
       <text x="118" y="20" transform="rotate(90 118 20)">${esc(l.map.streets[2])}</text><text x="298" y="20" transform="rotate(92 298 20)">${esc(l.map.streets[3])}</text></g>
-    <g transform="translate(${sx * 4} ${sy * 3})"><circle r="9" fill="#2B1D16"/><text y="4" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" font-family="Figtree, system-ui, sans-serif">M</text>
-      <text x="14" y="4" font-size="12" font-weight="700" fill="#2B1D16" font-family="Figtree, system-ui, sans-serif">${esc(stop)}</text></g>
+    <g transform="translate(${sx * 4} ${sy * 3})"><circle r="9" fill="#2B1D16"/><text y="4" text-anchor="middle" font-size="10" font-weight="700" fill="#fff" style="font-family:var(--f-body)">M</text>
+      <text x="14" y="4" font-size="12" font-weight="700" fill="#2B1D16" style="font-family:var(--f-body)">${esc(stop)}</text></g>
     <g transform="translate(${px * 4} ${py * 3})"><ellipse cx="0" cy="4" rx="10" ry="4" fill="rgba(0,0,0,.2)"/><path d="M0 0 C -14 -16, -14 -34, 0 -34 C 14 -34, 14 -16, 0 0Z" fill="${c}"/><circle cy="-23" r="5" fill="#F4ECDD"/>
-      <text x="16" y="-18" font-family="Fraunces, Georgia, serif" style="font-variation-settings:'SOFT' 100,'WONK' 1" font-size="17" font-weight="600" fill="#2B1D16">we're here</text></g>
+      <text x="16" y="-18" style="font-family:var(--f-display);font-variation-settings:'SOFT' 100,'WONK' 1" font-size="17" font-weight="600" fill="#2B1D16">we're here</text></g>
   </svg>`;
 }
 function coverColor(title) { return [...PP.GAMES, ...PP.BOOKS].find(x => x.title === title)?.color || "#7A6A52"; }
