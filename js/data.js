@@ -193,7 +193,7 @@ PP.GAMES = [
 
 /* ---------- Hero card fan carousel (js/fan.js) ----------
    Each card is a game box. Title, players, time and age come from PP.GAMES (Ticket to Ride is not on that list, so its facts are here).
-   Art: drop assets/img/card/<slug>.png (square, 900 x 900) and it replaces the placeholder (a floating-object PNG on a tinted panel).
+   Art: drop a photo at assets/img/card/<slug>.jpg (square, 900 x 900) and it fills the card's art window in place of the placeholder (a floating-object PNG on a tinted panel).
    The first card is the 3D Ticket to Ride box (assets/models/hero-box.glb), drawn live while that card is in front. */
 PP.CARDS = [
   { slug: "ticket-to-ride", title: "Ticket to Ride", color: "#C5532F", fallback: "game-box", players: "2 to 5", time: "30 to 60 min", age: "8+", where: ["astoria"], three: true },

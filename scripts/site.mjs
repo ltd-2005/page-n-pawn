@@ -51,10 +51,10 @@ function manifest() {
     `The five floating photos above (hero-table and hero-float-1 to 4) sit at its edges.\n\n` +
     `**The 3D card.** The first card is Ticket to Ride: \`assets/models/hero-box.glb\` (optimised to about 1.5 MB, meshopt-compressed, 1024 px textures) drawn live by \`js/hero3d.js\` while that card is in front. ` +
     `Until the model has loaded (and always for reduced motion, Save-Data, 2G or no WebGL) the card shows \`assets/img/hero-cutout.webp\` (1200 × 900, transparent): a still render of the same model. To change the model or the still, see \`scripts/hero3d/README.md\`.\n\n` +
-    `**Card art.** Each other card has an art window. Until you add a file it shows a floating-object PNG on a tinted panel. Save square art as \`assets/img/card/<slug>.png\` (900 × 900, transparent or full-bleed, under about 200 KB) and the page swaps it in; no script needed. ` +
-    `The title, players, time and age on the card come from \`PP.GAMES\`. Prompts C01 to C08 in [image-prompts.md](image-prompts.md). To add a card, add a line to \`PP.CARDS\`.\n\n` +
+    `**Card art.** Each other card has an art window. Until you add a file it shows a floating-object PNG on a tinted panel. Save a square photo as \`assets/img/card/<slug>.jpg\` (900 × 900, JPG quality 78–82, under about 200 KB) and the page fills the art window with it; no script needed. ` +
+    `The title, players, time and age on the card come from \`PP.GAMES\`. Prompts C01 to C09 in [image-prompts.md](image-prompts.md). To add a card, add a line to \`PP.CARDS\`.\n\n` +
     `| # | Filename | Size (px) | Card | Placeholder until the file exists |\n|---|---|---|---|---|\n`;
-  PP.CARDS.filter(c => !c.three).forEach((c, i) => { out += `| C${String(i + 1).padStart(2, "0")} | \`assets/img/card/${c.slug}.png\` | 900 × 900 | ${c.title} (${c.color}) | \`assets/img/obj/${c.fallback}.png\` |\n`; });
+  PP.CARDS.forEach((c, i) => { out += `| C${String(i + 1).padStart(2, "0")} | \`assets/img/card/${c.slug}.jpg\` | 900 × 900 | ${c.title} (${c.color}) | ${c.three ? "the live 3D box (the photo is a spare, not shown while the 3D card exists)" : `\`assets/img/obj/${c.fallback}.png\``} |\n`; });
   const objs = Object.entries(PP.OBJECTS).sort((a, b) => a[1].n - b[1].n);
   out += `\n## Floating objects (${objs.length} transparent PNG cutouts, not photo slots)\n\n` +
     `Single isolated objects that drift in the margins of the other sections (the decorations in \`js/decor.js\`; a few double as placeholder art on the hero cards). ` +

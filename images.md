@@ -70,18 +70,19 @@ The hero is a fan of nine game-box cards (`js/fan.js`, cards listed in `PP.CARDS
 
 **The 3D card.** The first card is Ticket to Ride: `assets/models/hero-box.glb` (optimised to about 1.5 MB, meshopt-compressed, 1024 px textures) drawn live by `js/hero3d.js` while that card is in front. Until the model has loaded (and always for reduced motion, Save-Data, 2G or no WebGL) the card shows `assets/img/hero-cutout.webp` (1200 × 900, transparent): a still render of the same model. To change the model or the still, see `scripts/hero3d/README.md`.
 
-**Card art.** Each other card has an art window. Until you add a file it shows a floating-object PNG on a tinted panel. Save square art as `assets/img/card/<slug>.png` (900 × 900, transparent or full-bleed, under about 200 KB) and the page swaps it in; no script needed. The title, players, time and age on the card come from `PP.GAMES`. Prompts C01 to C08 in [image-prompts.md](image-prompts.md). To add a card, add a line to `PP.CARDS`.
+**Card art.** Each other card has an art window. Until you add a file it shows a floating-object PNG on a tinted panel. Save a square photo as `assets/img/card/<slug>.jpg` (900 × 900, JPG quality 78–82, under about 200 KB) and the page fills the art window with it; no script needed. The title, players, time and age on the card come from `PP.GAMES`. Prompts C01 to C09 in [image-prompts.md](image-prompts.md). To add a card, add a line to `PP.CARDS`.
 
 | # | Filename | Size (px) | Card | Placeholder until the file exists |
 |---|---|---|---|---|
-| C01 | `assets/img/card/catan.png` | 900 × 900 | Catan (#E4A92F) | `assets/img/obj/token-stack.png` |
-| C02 | `assets/img/card/wingspan.png` | 900 × 900 | Wingspan (#7FA38C) | `assets/img/obj/book.png` |
-| C03 | `assets/img/card/codenames.png` | 900 × 900 | Codenames (#2B1D16) | `assets/img/obj/cards.png` |
-| C04 | `assets/img/card/azul.png` | 900 × 900 | Azul (#3B7BA8) | `assets/img/obj/die-d6.png` |
-| C05 | `assets/img/card/pandemic.png` | 900 × 900 | Pandemic (#2F5D50) | `assets/img/obj/die-d20.png` |
-| C06 | `assets/img/card/carcassonne.png` | 900 × 900 | Carcassonne (#3B5C8A) | `assets/img/obj/meeple-blue.png` |
-| C07 | `assets/img/card/root.png` | 900 × 900 | Root (#B8391F) | `assets/img/obj/meeple-red.png` |
-| C08 | `assets/img/card/dixit.png` | 900 × 900 | Dixit (#B97AA8) | `assets/img/obj/bookmark.png` |
+| C01 | `assets/img/card/ticket-to-ride.jpg` | 900 × 900 | Ticket to Ride (#C5532F) | the live 3D box (the photo is a spare, not shown while the 3D card exists) |
+| C02 | `assets/img/card/catan.jpg` | 900 × 900 | Catan (#E4A92F) | `assets/img/obj/token-stack.png` |
+| C03 | `assets/img/card/wingspan.jpg` | 900 × 900 | Wingspan (#7FA38C) | `assets/img/obj/book.png` |
+| C04 | `assets/img/card/codenames.jpg` | 900 × 900 | Codenames (#2B1D16) | `assets/img/obj/cards.png` |
+| C05 | `assets/img/card/azul.jpg` | 900 × 900 | Azul (#3B7BA8) | `assets/img/obj/die-d6.png` |
+| C06 | `assets/img/card/pandemic.jpg` | 900 × 900 | Pandemic (#2F5D50) | `assets/img/obj/die-d20.png` |
+| C07 | `assets/img/card/carcassonne.jpg` | 900 × 900 | Carcassonne (#3B5C8A) | `assets/img/obj/meeple-blue.png` |
+| C08 | `assets/img/card/root.jpg` | 900 × 900 | Root (#B8391F) | `assets/img/obj/meeple-red.png` |
+| C09 | `assets/img/card/dixit.jpg` | 900 × 900 | Dixit (#B97AA8) | `assets/img/obj/bookmark.png` |
 
 ## Floating objects (14 transparent PNG cutouts, not photo slots)
 
