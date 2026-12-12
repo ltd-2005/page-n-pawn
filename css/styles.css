@@ -203,10 +203,10 @@ body[data-accent="mustard"] .btn-primary { color: var(--espresso); }
 .hero-stage { --stage-h: clamp(560px, calc(100svh - 5.5rem), 860px); position: relative; isolation: isolate; height: var(--stage-h); }
 .hero-title { margin: 0; font-weight: 600; letter-spacing: -.035em; line-height: .86; font-size: clamp(4.4rem, 15.5vw, 15.5rem); text-align: center; pointer-events: none; }
 .hero-title > span { position: absolute; left: 0; right: 0; display: block; white-space: nowrap; translate: 0 var(--drift, 0px); }
-.h-back { top: 2%; z-index: 1; color: var(--ink); }
-.h-front { top: 31%; z-index: 4; color: rgba(250, 245, 234, .55); -webkit-text-stroke: 3px var(--ink); paint-order: stroke fill; }
+.h-back { top: 6%; z-index: 1; color: var(--tomato); }
+.h-front { top: 37%; z-index: 4; color: var(--ink); }
 /* the 3D centrepiece: a 4:3 box, poster image first, the live canvas fades in over it (js/hero3d.js). Width follows the stage height so the box never outgrows the stage. */
-.hero-3d { position: absolute; z-index: 2; left: 50%; bottom: 0; width: min(72%, calc(var(--stage-h) * .94 * 1.3333)); aspect-ratio: 4 / 3; translate: -50% var(--drift, 0px); pointer-events: none; user-select: none; }
+.hero-3d { position: absolute; z-index: 2; left: 50%; bottom: 6%; width: min(72%, calc(var(--stage-h) * .94 * 1.3333)); aspect-ratio: 4 / 3; translate: -50% var(--drift, 0px); pointer-events: none; user-select: none; }
 .hero-poster, .hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .hero-poster { object-fit: contain; }
 .hero-canvas { opacity: 0; transition: opacity .5s var(--ease-out, ease-out); }
@@ -282,8 +282,8 @@ button.obj:hover, button.obj:focus-visible { transform: translateY(-6px) rotate(
   .hero { padding-bottom: 1.5rem; }
   .hero-stage { height: auto; display: grid; grid-template-rows: clamp(430px, 112vw, 560px) auto; }
   .hero-title { font-size: clamp(4rem, 23vw, 9.5rem); }
-  .h-back { top: 19%; } .h-front { top: 40%; -webkit-text-stroke-width: 2px; }
-  .hero-3d { top: 29%; bottom: auto; width: min(100%, 440px); }
+  .h-back { top: 19%; } .h-front { top: 40%; }
+  .hero-3d { top: 24%; bottom: auto; width: min(100%, 440px); }
   .fl-1 { width: min(30%, 13rem); bottom: auto; top: calc(clamp(430px, 112vw, 560px) - 4.6rem); left: 0; }
   .fl-2 { width: min(25%, 8.5rem); top: 0; } .fl-3 { width: min(27%, 9.5rem); top: 0; left: 0; }
   .obj-book, .obj-cup { display: none; }

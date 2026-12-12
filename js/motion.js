@@ -86,6 +86,10 @@
       s.onload = () => {
         const h = window.PPHero = PPHero3D.start({ canvas: box.querySelector(".hero-canvas"), url: "assets/models/hero-box.glb", onReady: () => PPFrame.write(() => box.classList.add("live")) });
         new IntersectionObserver(([e]) => h.setActive(e.isIntersecting), { rootMargin: "50px" }).observe(box);
+        if (fine) {                                  // mouse and pen turn the box toward the pointer (Đạt's request: the one cursor-follow on the site); touch never does
+          addEventListener("pointermove", e => { if (e.pointerType !== "touch") h.setPointer((e.clientX / innerWidth) * 2 - 1, (e.clientY / innerHeight) * 2 - 1); }, { passive: true });
+          document.documentElement.addEventListener("pointerleave", () => h.setPointer(0, 0));
+        }
       };
       document.head.append(s);
     };
