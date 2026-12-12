@@ -3,9 +3,13 @@
 
 window.PP = {};
 
-/* ---------- Image slots (47) ---------- */
+/* ---------- Image slots (51) ---------- */
 PP.IMAGES = {
-  "hero-table":        { n: 1,  w: 2400, h: 1600, alt: "Top-down view of a cafe table mid-game, board, two coffees, dice and a stack of paperbacks" },
+  "hero-table":        { n: 1,  w: 2400, h: 1600, alt: "Top-down view of a cafe table mid-game, board, two coffees, dice and a stack of paperbacks (floats at the lower left of the hero, tilted)" },
+  "hero-float-1":      { n: 48, w: 1200, h: 1500, alt: "Hero floating photo, portrait: a hand sliding a card across a wooden table, warm window light" },
+  "hero-float-2":      { n: 49, w: 1500, h: 1200, alt: "Hero floating photo, landscape: stacked game boxes on a shelf, a ladder leaning against them" },
+  "hero-float-3":      { n: 50, w: 1200, h: 1200, alt: "Hero floating photo, square: two mugs and a handful of dice on a table, top-down" },
+  "hero-float-4":      { n: 51, w: 1200, h: 1500, alt: "Hero floating photo, portrait: a stack of paperbacks with a bookmark and a wooden meeple on top" },
 
   "story-began":       { n: 2,  w: 1080, h: 1620, alt: "Old wooden table propped up on a paperback, with a battered Carcassonne box beside it" },
   "story-longest":     { n: 3,  w: 1080, h: 1620, alt: "A table covered in a late-game sprawl, four empty mugs, window dark outside" },

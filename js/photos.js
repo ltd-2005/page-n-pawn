@@ -61,5 +61,5 @@
   // the hero photo goes first; everything else waits for it (or for 2.6 s, so a slow network never holds the rest back)
   const hero = document.querySelector(".hero .ph img");
   const heroDone = hero ? Promise.race([settle(hero), new Promise(r => setTimeout(r, 2600))]) : Promise.resolve();
-  heroDone.then(() => startAhead(!document.querySelector(".hero .ph.is-empty")));
+  heroDone.then(() => startAhead(!document.querySelector('.hero [data-img="hero-table"] .ph.is-empty')));
 })();

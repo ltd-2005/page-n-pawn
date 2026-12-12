@@ -75,42 +75,16 @@
     const li = b.parentElement; PP.exclusive(b, li, [...li.parentElement.children], ".xp-btn");
   });
 
+  // the floating photos only drift while the hero is on screen
+  const heroEl = $(".hero");
+  if (heroEl) new IntersectionObserver(([e]) => heroEl.classList.toggle("idle", !e.isIntersecting), { rootMargin: "100px" }).observe(heroEl);
+
   if (reduced || !fine) return;
 
   /* ---------- pointer reactions ---------- */
-  const hero = $(".hero"), table = $("#heroTable"), objs = $$(".obj[data-depth]", table).filter(o => o.tagName !== "BUTTON");
+  // No cursor-follow motion in the hero: its floating photos drift on their own (CSS) and shift with scroll (main.js).
   const stamp = $(".stamp-disc");
-
-  let px = innerWidth / 2, py = innerHeight / 2, raf = 0, pointerIn = false;
-
-  // One pass per frame, in two phases: everything that needs layout is read first, then every style is written. No layout is forced in between.
   let heroSeen = true, lastSy = -1;
-  function tick() {
-    raf = 0;
-    const hr = hero ? hero.getBoundingClientRect() : null;
-    const inside = !!hr && py > hr.top - 40 && py < hr.bottom + 40;
-    const tr = inside ? table.getBoundingClientRect() : null;
-
-    PPFrame.write(() => {
-      // hero: parallax of the decorative pieces
-      if (hero) {
-        if (inside) {
-          const nx = clamp((px - tr.left) / tr.width - .5, -.8, .8) * 2, ny = clamp((py - tr.top) / tr.height - .5, -.8, .8) * 2;
-          objs.forEach(o => { const d = +o.dataset.depth; o.style.setProperty("--ox", (-nx * d * 14).toFixed(1) + "px"); o.style.setProperty("--oy", (-ny * d * 10).toFixed(1) + "px"); });
-        } else if (objs[0] && objs[0].style.getPropertyValue("--ox") !== "0px") {
-          objs.forEach(o => { o.style.setProperty("--ox", "0px"); o.style.setProperty("--oy", "0px"); });
-        }
-      }
-    });
-  }
-  const want = () => { if (!raf) { raf = 1; PPFrame.read(tick); } };
-  addEventListener("pointermove", e => {
-    if (e.pointerType === "touch") return;
-    px = e.clientX; py = e.clientY;
-    pointerIn = true;
-    want();
-  }, { passive: true });
-  document.documentElement.addEventListener("pointerleave", () => { pointerIn = false; py = -9999; want(); });
 
   // card tilt: the card under the pointer leans toward it (about 7 degrees at most), as one rigid piece; it eases back on leave.
   // Rects are measured in the read phase, vars are written in the write phase. Mouse and pen only (this code is behind the hover and motion checks).
