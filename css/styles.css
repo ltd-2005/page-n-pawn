@@ -772,7 +772,7 @@ body[data-accent="mustard"] .loc-tokens .token[aria-pressed="true"] { color: var
 }
 .spine.filler { pointer-events: none; filter: saturate(.7) brightness(.85); }
 .spine.filler.dim { opacity: .25; }
-.spine.game { font-size: .78rem; }
+.spine.game { font-size: .7rem; padding: 6px 3px; letter-spacing: -.01em; }
 .book-stack { display: flex; flex-direction: column-reverse; align-self: flex-end; gap: 1px; margin: 0 6px; transition: opacity .4s; }
 .book-stack i { display: block; height: 20px; background: var(--c); border-radius: 2px; box-shadow: inset 0 -3px 0 rgba(0,0,0,.2), inset 0 2px 0 rgba(255,255,255,.12); }
 .book-stack i:nth-child(2) { margin-left: 6px; } .book-stack i:nth-child(4) { margin-left: -4px; }
