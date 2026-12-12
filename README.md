@@ -18,6 +18,7 @@ python3 -m http.server 8000
 | `index.html` | Page skeleton: 13 sections plus the story viewer, panels and booking drawer |
 | `css/styles.css` | Palette, type, textures and every component style |
 | `js/data.js` | **All content**: locations, stories, games, books, menu, staff, memories, weekly events, quiz, house rules, image slots |
+| `js/fan.js` | Hero card fan carousel (drag, swipe, keys), card art slots, live 3D Ticket to Ride box |
 | `js/main.js` | Interactions: hero dice, story viewer, box-to-panel morph, long-table diorama, shelf, memory wall, week tabs, quiz, booking drawer, hash routing |
 | `js/decor.js` + `css/decor.css` | The hand-drawn game pieces (meeple, dice, pawn, cup, book, card, tag) as slow-drifting decorations in the page margins. Aria-hidden, paused off screen, static with reduced motion, hidden on phones |
 | `images.md` | Manifest of all 47 image slots (generated from `js/data.js`) |
@@ -33,7 +34,7 @@ Every image is a placeholder until a file with the matching name exists in `asse
 
 ## Sections
 
-1. Hero: the open table (dice pick a location, book opens stories, cup jumps to the menu)
+1. Hero: a draggable 3D fan of game cards whose front card names the headline (dice pick a location, book opens stories, cup jumps to the menu)
 2. Tales from the tables (story rings and full-screen story viewer)
 3. Three tables, three boroughs (game boxes that open into location panels)
 4. A day at the long table (scroll-driven tabletop diorama, light warms from afternoon to night)

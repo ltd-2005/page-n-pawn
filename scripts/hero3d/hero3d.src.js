@@ -28,7 +28,7 @@ function start({ canvas, url, onReady, still }) {
     cam.lookAt(0, 0, 0);
   };
   const size = () => {
-    const r = canvas.getBoundingClientRect(); if (!r.width) return;
+    const r = { width: canvas.clientWidth, height: canvas.clientHeight }; if (!r.width) return;   // layout size, so a rotated or scaled parent (the carousel card) does not distort it
     const dpr = Math.min(devicePixelRatio || 1, innerWidth < 700 ? 1.5 : 2);
     w = Math.round(r.width * dpr); h = Math.round(r.height * dpr);
     renderer.setPixelRatio(1); renderer.setSize(w, h, false);
