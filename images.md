@@ -72,19 +72,19 @@
 
 Single isolated objects that float around the hero (five of them) and drift in the margins of the other sections (the decorations in `js/decor.js`). Save each as a **transparent PNG** in `assets/img/obj/` under the exact filename below (no script needed: drop the file in and it replaces the flat placeholder). Square canvas, the object centred with a little empty margin, clean alpha edge, no baked-in shadow (the page adds its own hard shadow), no text, no faces. Keep each under about 150 KB. They show between about 45 and 130 px wide on screen, so 800 × 800 is plenty. Prompts: object prompts O01 to O14 in [image-prompts.md](image-prompts.md).
 
-| # | Filename | Size (px) | Where it floats | What it is |
-|---|---|---|---|---|
-| O01 | `assets/img/obj/meeple-red.png` | 800 × 800 | Margins (Tales, Menu, Memories and others) | A single glossy tomato-red wooden meeple standing upright, three-quarter view from slightly above |
-| O02 | `assets/img/obj/meeple-blue.png` | 800 × 800 | Hero, left of the headline | A single denim-blue wooden meeple lying tilted on its back, as if just tipped over |
-| O03 | `assets/img/obj/die-d6.png` | 800 × 800 | Margins (top of page, Tables, Quiz, Photos and others) | One ivory six-sided die with espresso pips, a corner towards the viewer, three faces visible |
-| O04 | `assets/img/obj/die-d20.png` | 800 × 800 | Hero, top right | One twenty-sided die in translucent pine-green resin with mustard numerals, a triangular face towards the viewer |
-| O05 | `assets/img/obj/pawns.png` | 800 × 800 | Hero, right of the headline, and margins | Two turned wooden game pawns side by side, one mustard yellow, one tomato red, the second slightly behind |
-| O06 | `assets/img/obj/cards.png` | 800 × 800 | Hero, far left, and margins | A small fan of three playing cards with cream backs and a simple tomato-red pattern, no faces or letters |
-| O07 | `assets/img/obj/book.png` | 800 × 800 | Margins (Shelf, Rules) | A single closed pine-green clothbound hardback at an angle, mustard ribbon bookmark hanging from the bottom |
-| O08 | `assets/img/obj/book-stack.png` | 800 × 800 | Hero, lower left | A stack of three worn paperbacks and hardbacks in tomato, denim and cream, spines facing the viewer, slightly offset |
-| O09 | `assets/img/obj/teacup.png` | 800 × 800 | Margin of the Menu section | A cream porcelain teacup on its saucer with a small teaspoon, seen from a raised side angle, light steam |
-| O10 | `assets/img/obj/mug.png` | 800 × 800 | Margin of the Menu section | A chunky mustard-glazed ceramic coffee mug with a loop handle, seen from the side and a little above |
-| O11 | `assets/img/obj/game-box.png` | 800 × 800 | Margin of the Locations section | A closed tabletop game box seen at a three-quarter angle, matte denim-blue lid with a plain cream label panel, no text |
-| O12 | `assets/img/obj/bookmark.png` | 800 × 800 | Margins (top of page, People, Photos) | A tomato-red leather bookmark with a notched tail, tilted, a short tassel at the top |
-| O13 | `assets/img/obj/token-stack.png` | 800 × 800 | Margins (Stories, How it works, Memories) | A short stack of five wooden game tokens in mustard, pine and cream, with one token leaning against the stack |
-| O14 | `assets/img/obj/hourglass.png` | 800 × 800 | Margin of the This week section | A small wooden sand timer with brass-coloured end caps and tomato-red sand, upright, three-quarter view |
+| # | Group | Filename | Size (px) | Where it floats | What it is |
+|---|---|---|---|---|---|
+| O01 | Game pieces | `assets/img/obj/meeple-red.png` | 800 × 800 | Margins (Tales, Menu, Memories and others) | A single glossy tomato-red wooden meeple standing upright, three-quarter view from slightly above |
+| O02 | Game pieces | `assets/img/obj/meeple-blue.png` | 800 × 800 | Hero, left of the headline | A single denim-blue wooden meeple lying tilted on its back, as if just tipped over |
+| O03 | Game pieces | `assets/img/obj/pawns.png` | 800 × 800 | Hero, right of the headline, and margins | Two turned wooden game pawns side by side, one mustard yellow, one tomato red, the second slightly behind |
+| O04 | Game pieces | `assets/img/obj/token-stack.png` | 800 × 800 | Margins (Stories, How it works, Memories) | A short stack of five wooden game tokens in mustard, pine and cream, with one token leaning against the stack |
+| O05 | Dice, cards and the game box | `assets/img/obj/die-d6.png` | 800 × 800 | Margins (top of page, Tables, Quiz, Photos and others) | One ivory six-sided die with espresso pips, a corner towards the viewer, three faces visible |
+| O06 | Dice, cards and the game box | `assets/img/obj/die-d20.png` | 800 × 800 | Hero, top right | One twenty-sided die in translucent pine-green resin with mustard numerals, a triangular face towards the viewer |
+| O07 | Dice, cards and the game box | `assets/img/obj/cards.png` | 800 × 800 | Hero, far left, and margins | A small fan of three playing cards with cream backs and a simple tomato-red pattern, no faces or letters |
+| O08 | Dice, cards and the game box | `assets/img/obj/game-box.png` | 800 × 800 | Margin of the Locations section | A closed tabletop game box seen at a three-quarter angle, matte denim-blue lid with a plain cream label panel, no text |
+| O09 | Dice, cards and the game box | `assets/img/obj/hourglass.png` | 800 × 800 | Margin of the This week section | A small wooden sand timer with brass-coloured end caps and tomato-red sand, upright, three-quarter view |
+| O10 | Books and reading | `assets/img/obj/book.png` | 800 × 800 | Margins (Shelf, Rules) | A single closed pine-green clothbound hardback at an angle, mustard ribbon bookmark hanging from the bottom |
+| O11 | Books and reading | `assets/img/obj/book-stack.png` | 800 × 800 | Hero, lower left | A stack of three worn paperbacks and hardbacks in tomato, denim and cream, spines facing the viewer, slightly offset |
+| O12 | Books and reading | `assets/img/obj/bookmark.png` | 800 × 800 | Margins (top of page, People, Photos) | A tomato-red leather bookmark with a notched tail, tilted, a short tassel at the top |
+| O13 | Cafe | `assets/img/obj/teacup.png` | 800 × 800 | Margin of the Menu section | A cream porcelain teacup on its saucer with a small teaspoon, seen from a raised side angle, light steam |
+| O14 | Cafe | `assets/img/obj/mug.png` | 800 × 800 | Margin of the Menu section | A chunky mustard-glazed ceramic coffee mug with a loop handle, seen from the side and a little above |

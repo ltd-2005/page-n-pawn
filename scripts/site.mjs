@@ -23,6 +23,7 @@ const WHERE = [
   [/^private/, "Birthdays & private tables · photo print"],
   [/^footer/, "Footer · wide dusk photo above the contact details"]
 ];
+const OBJ_GROUP = {"meeple-red": "Game pieces", "meeple-blue": "Game pieces", "pawns": "Game pieces", "token-stack": "Game pieces", "die-d6": "Dice, cards and the game box", "die-d20": "Dice, cards and the game box", "cards": "Dice, cards and the game box", "game-box": "Dice, cards and the game box", "hourglass": "Dice, cards and the game box", "book": "Books and reading", "book-stack": "Books and reading", "bookmark": "Books and reading", "teacup": "Cafe", "mug": "Cafe"};
 const OBJ_WHERE = {
   "meeple-red": "Margins (Tales, Menu, Memories and others)", "meeple-blue": "Hero, left of the headline",
   "die-d6": "Margins (top of page, Tables, Quiz, Photos and others)", "die-d20": "Hero, top right",
@@ -54,8 +55,8 @@ function manifest() {
     `Save each as a **transparent PNG** in \`assets/img/obj/\` under the exact filename below (no script needed: drop the file in and it replaces the flat placeholder). ` +
     `Square canvas, the object centred with a little empty margin, clean alpha edge, no baked-in shadow (the page adds its own hard shadow), no text, no faces. Keep each under about 150 KB. ` +
     `They show between about 45 and 130 px wide on screen, so 800 × 800 is plenty. Prompts: object prompts O01 to O14 in [image-prompts.md](image-prompts.md).\n\n`;
-  out += `| # | Filename | Size (px) | Where it floats | What it is |\n|---|---|---|---|---|\n`;
-  for (const [k, m] of objs) out += `| O${String(m.n).padStart(2, "0")} | \`assets/img/obj/${k}.png\` | ${m.w} × ${m.h} | ${OBJ_WHERE[k] || ""} | ${m.alt} |\n`;
+  out += `| # | Group | Filename | Size (px) | Where it floats | What it is |\n|---|---|---|---|---|---|\n`;
+  for (const [k, m] of objs) out += `| O${String(m.n).padStart(2, "0")} | ${OBJ_GROUP[k]} | \`assets/img/obj/${k}.png\` | ${m.w} × ${m.h} | ${OBJ_WHERE[k] || ""} | ${m.alt} |\n`;
   return out;
 }
 
