@@ -23,6 +23,15 @@ const WHERE = [
   [/^private/, "Birthdays & private tables · photo print"],
   [/^footer/, "Footer · wide dusk photo above the contact details"]
 ];
+const OBJ_WHERE = {
+  "meeple-red": "Margins (Tales, Menu, Memories and others)", "meeple-blue": "Hero, left of the headline",
+  "die-d6": "Margins (top of page, Tables, Quiz, Photos and others)", "die-d20": "Hero, top right",
+  "pawns": "Hero, right of the headline, and margins", "cards": "Hero, far left, and margins",
+  "book": "Margins (Shelf, Rules)", "book-stack": "Hero, lower left",
+  "teacup": "Margin of the Menu section", "mug": "Margin of the Menu section",
+  "game-box": "Margin of the Locations section", "bookmark": "Margins (top of page, People, Photos)",
+  "token-stack": "Margins (Stories, How it works, Memories)", "hourglass": "Margin of the This week section"
+};
 function manifest() {
   const rows = Object.entries(PP.IMAGES).sort((a, b) => a[1].n - b[1].n);
   const ratio = (w, h) => { for (const [a, b] of [[3, 2], [2, 3], [4, 3], [1, 1], [4, 5], [3, 1]]) if (Math.abs(w / h - a / b) < 0.01) return `${a}:${b}`; const g = (a, b) => b ? g(b, a % b) : a; const k = g(w, h); return `${w / k}:${h / k}`; };
@@ -39,6 +48,14 @@ function manifest() {
   out += `\n## Hero cutout (not a photo slot)\n\n` +
     `\`assets/img/hero-cutout.png\` · 1200 × 1500 px (4:5), **transparent PNG**, a single object or subject cut out cleanly, centred, with a little empty margin. ` +
     `It stands in the middle of the hero: the big "Pull up" line sits behind it and the outlined "a chair" line sits in front of it. It is a flat placeholder pawn until you replace the file (same name, no script needed). Keep it under about 400 KB.\n`;
+  const objs = Object.entries(PP.OBJECTS).sort((a, b) => a[1].n - b[1].n);
+  out += `\n## Floating objects (${objs.length} transparent PNG cutouts, not photo slots)\n\n` +
+    `Single isolated objects that float around the hero (five of them) and drift in the margins of the other sections (the decorations in \`js/decor.js\`). ` +
+    `Save each as a **transparent PNG** in \`assets/img/obj/\` under the exact filename below (no script needed: drop the file in and it replaces the flat placeholder). ` +
+    `Square canvas, the object centred with a little empty margin, clean alpha edge, no baked-in shadow (the page adds its own hard shadow), no text, no faces. Keep each under about 150 KB. ` +
+    `They show between about 45 and 130 px wide on screen, so 800 × 800 is plenty. Prompts: object prompts O01 to O14 in [image-prompts.md](image-prompts.md).\n\n`;
+  out += `| # | Filename | Size (px) | Where it floats | What it is |\n|---|---|---|---|---|\n`;
+  for (const [k, m] of objs) out += `| O${String(m.n).padStart(2, "0")} | \`assets/img/obj/${k}.png\` | ${m.w} × ${m.h} | ${OBJ_WHERE[k] || ""} | ${m.alt} |\n`;
   return out;
 }
 
@@ -46,7 +63,7 @@ const cmd = process.argv[2];
 if (cmd === "manifest") { fs.writeFileSync(root + "images.md", manifest()); console.log("images.md written"); }
 else if (cmd === "check") {
   let bad = 0;
-  for (const f of ["js/data.js", "js/frame.js", "js/main.js", "js/scroll.js", "js/decor.js", "js/motion.js", "js/gallery.js", "js/photos.js", "js/sound.js"]) { try { new vm.Script(read(f)); } catch (e) { console.error(`✗ ${f}: ${e.message}`); bad++; } }
+  for (const f of ["js/data.js", "js/frame.js", "js/main.js", "js/scroll.js", "js/decor.js", "js/floaters.js", "js/motion.js", "js/gallery.js", "js/photos.js", "js/sound.js"]) { try { new vm.Script(read(f)); } catch (e) { console.error(`✗ ${f}: ${e.message}`); bad++; } }
   const n = Object.keys(PP.IMAGES).length;
   const nums = Object.values(PP.IMAGES).map(m => m.n);
   if (n < 40 || n > 60) { console.error(`✗ ${n} image slots; must be 40–60`); bad++; }

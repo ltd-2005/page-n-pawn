@@ -1,0 +1,14 @@
+/* Floating objects: transparent PNG cutouts with placeholder art (see js/floaters.js). Hard (blur 0) shadows only, no pointer interaction. */
+.fo-layer { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+/* .fo is placed and scroll-shifted (individual translate); .fo-in drifts (transform only), so the two never fight */
+.fo { position: absolute; aspect-ratio: 1; min-width: 44px; rotate: var(--r, 0deg); translate: 0 var(--drift, 0px); }
+.fo-in { display: block; width: 100%; height: 100%; filter: drop-shadow(3px 6px 0 rgba(43,29,22,.24)); animation: fo-drift var(--dur, 10s) ease-in-out var(--dl, 0s) infinite alternate; }
+.fo-in svg, .fo-in img { display: block; width: 100%; height: 100%; object-fit: contain; }
+@keyframes fo-drift { from { transform: translate3d(-3px, 5px, 0) rotate(-3deg); } to { transform: translate3d(4px, -9px, 0) rotate(4deg); } }
+.hero.idle .fo-in { animation-play-state: paused; }
+/* phones: only the objects flagged for them, smaller and closer to the corners */
+@media (max-width: 860px) {
+  .fo:not(.fo-ph) { display: none; }
+  .fo-ph { left: var(--ml) !important; top: var(--mt) !important; width: var(--mw) !important; }
+}
+@media (prefers-reduced-motion: reduce) { .fo, .fo-in { translate: none !important; animation: none !important; } }
