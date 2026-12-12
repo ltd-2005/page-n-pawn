@@ -2,7 +2,7 @@
    A hand of game-box cards fanned around a point below them. Drag, swipe, arrow keys or the two buttons turn the fan; the card in front sets the big name behind it
    (and its colour). Plain CSS 3D transforms, one rAF loop through PPFrame that only runs while something moves. Cards come from PP.CARDS (js/data.js).
    Ticket to Ride is the 3D card: its box is the live three.js model (js/hero3d.js, loaded after the page, never for reduced motion, Save-Data, 2G or no WebGL;
-   the transparent still stays otherwise). Card art slots: assets/img/card/<slug>.png (see images.md). */
+   the transparent still stays otherwise). Card art slots: assets/img/card/<slug>.jpg (see images.md). */
 (() => {
   "use strict";
   const fan = document.getElementById("fan"), host = document.getElementById("fanCards"), stage = document.getElementById("heroStage");
@@ -31,13 +31,13 @@
   // your own art replaces the placeholder once its file exists (assets/img/card/<slug>.png); probed when the browser is idle
   const probe = () => cards.forEach((c, i) => {
     if (c.three) return;
-    const im = new Image(); im.onload = () => { const t = bodies[i].querySelector(".fc-art img"); t.src = im.src; };
-    im.src = `assets/img/card/${c.slug}.png`;
+    const im = new Image(); im.onload = () => { const t = bodies[i].querySelector(".fc-art img"); t.src = im.src; t.closest(".fc-art").classList.add("photo"); };
+    im.src = `assets/img/card/${c.slug}.jpg`;
   });
   (window.requestIdleCallback || (f => setTimeout(f, 600)))(probe);
 
   /* ---------- state ---------- */
-  let pos = 0, target = 0, active = -1, busy = false, drag = null, step = 160, deg = 10, vis = 3.1, mobile = false, inView = true, hover = false, stopped = false;
+  let pos = 0, target = 0, active = -1, busy = false, drag = null, step = 160, deg = 10, vis = 3.1, mobile = false, inView = true, hover = false, lastTouch = -1e9;
   const wrap = x => x - N * Math.round(x / N);
   const readSizes = () => {
     const cs = getComputedStyle(stage);
@@ -89,7 +89,7 @@
   }
   const go = n => { target = Math.round(target) + n; kick(); };
   const goTo = i => { const d = Math.round(wrap(i - Math.round(pos))); go(d); };
-  const touched = () => { stopped = true; };
+  const touched = () => { lastTouch = performance.now(); };
 
   /* ---------- input ---------- */
   fan.addEventListener("pointerdown", e => {
@@ -111,7 +111,7 @@
   });
   const end = e => {
     if (!drag || e.pointerId !== drag.id) return;
-    const d = drag; drag = null; fan.classList.remove("dragging");
+    const d = drag; drag = null; touched(); fan.classList.remove("dragging");
     if (e.type === "pointercancel") { target = Math.round(pos); kick(); return; }
     if (d.moved) {
       const s = d.s, dt = Math.max(e.timeStamp - s[0][1], 1), v = (e.clientX - s[0][0]) / dt;      // px per ms
@@ -135,14 +135,14 @@
   fan.addEventListener("pointerenter", () => { hover = true; }); fan.addEventListener("pointerleave", () => { hover = false; });
   fan.addEventListener("focusin", () => { hover = true; }); fan.addEventListener("focusout", () => { hover = false; });
 
-  /* ---------- gentle auto-turn: a few cards at the start so the headline shows it changes; any touch of the fan stops it for good ---------- */
+  /* ---------- auto-turn: the next card every 1.5 s, looping. Paused while the fan is dragged, hovered or focused and for 2.5 s after any manual turn;
+     off while the hero is off screen, the tab is hidden or the welcome screen is up; never under reduced motion ---------- */
   if (!reduced) {
-    let n = 0;
-    const timer = setInterval(() => {
-      if (stopped || n >= 5) return clearInterval(timer);
-      if (hover || !inView || document.hidden || document.documentElement.classList.contains("sp-lock")) return;
-      n++; go(1);
-    }, 4200);
+    setInterval(() => {
+      if (drag || hover || !inView || document.hidden || document.documentElement.classList.contains("sp-lock")) return;
+      if (performance.now() - lastTouch < 2500) return;
+      go(1);
+    }, 1500);
   }
 
   /* ---------- visibility, size ---------- */
