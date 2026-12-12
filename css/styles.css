@@ -197,36 +197,9 @@ body[data-accent="mustard"] .btn-primary { color: var(--espresso); }
 
 /* ---------- 1. Hero ---------- */
 .hero { width: var(--wrap); margin: 0 auto; padding: 1rem 0 3rem; }
-/* The stage: headline behind the cutout, the second line in front of it, photos floating round the edges.
-   z order: .h-back 1, cutout 2, floats 3, .h-front 4, text block and objects 5, roll result 8. Floats and objects stay in the corner zones; the headline and text block keep the middle. */
-.hero-stage { --stage-h: clamp(560px, calc(100svh - 5.5rem), 860px); position: relative; isolation: isolate; height: var(--stage-h); }
-.hero-title { margin: 0; font-weight: 400; letter-spacing: -.035em; line-height: .86; font-size: clamp(4.4rem, 15.5vw, 15.5rem); text-align: center; pointer-events: none; }
-.hero-title > span { position: absolute; left: 0; right: 0; display: block; white-space: nowrap; translate: 0 var(--drift, 0px); }
-.h-back { top: 6%; z-index: 1; color: var(--tomato); }
-.h-front { top: 37%; z-index: 4; color: var(--ink); }
-/* the 3D centrepiece: a 4:3 box, poster image first, the live canvas fades in over it (js/hero3d.js). Width follows the stage height so the box never outgrows the stage. */
-.hero-3d { position: absolute; z-index: 2; left: 50%; bottom: 6%; width: min(72%, calc(var(--stage-h) * .94 * 1.3333)); aspect-ratio: 4 / 3; translate: -50% var(--drift, 0px); pointer-events: none; user-select: none; }
-.hero-poster, .hero-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
-.hero-poster { object-fit: contain; }
-.hero-canvas { opacity: 0; transition: opacity .5s var(--ease-out, ease-out); }
-.hero-3d.live .hero-canvas { opacity: 1; }
-.hero-3d.live .hero-poster { opacity: 0; transition: opacity .5s var(--ease-out, ease-out) .1s; }
 .lede { font-size: clamp(1.05rem, 1.4vw, 1.2rem); max-width: 34ch; color: var(--ink-soft); margin: 0 0 1.2rem; }
 .hero-cta { display: flex; gap: .8rem; flex-wrap: wrap; }
-.hero-text { position: absolute; z-index: 5; right: 0; bottom: 1.2rem; width: min(25rem, 30%); }
-.hero-text .lede { font-weight: 500; color: var(--ink); }
 
-/* floating photos: .fl is placed and scroll-shifted, .fl-in drifts (transform animation only), .ph is the framed photo */
-.fl { position: absolute; z-index: 3; margin: 0; translate: 0 var(--drift, 0px); rotate: var(--rot, 0deg); }
-.fl .ph { border: var(--line); border-radius: var(--r-paper); box-shadow: var(--hard-sm); aspect-ratio: var(--ar, 4/3); }
-.fl .ph::before { font-size: .95rem; left: .5rem; top: .3rem; } .fl .ph::after { font-size: .56rem; left: .5rem; right: .5rem; bottom: .4rem; }
-.fl .ph-desc { display: none; }
-.fl-in { animation: fl-drift var(--dur, 9s) ease-in-out var(--dl, 0s) infinite alternate; }
-.fl-1 { --rot: -6deg; --dur: 10s; left: 0; bottom: 2%; width: 21%; }
-.fl-2 { --rot: 5deg; --dur: 8s; --dl: -3s; right: 0; top: 2%; width: 13%; }
-.fl-3 { --rot: -4deg; --dur: 11s; --dl: -6s; left: 1%; top: 3%; width: 15%; }
-.fl-4 { --rot: 7deg; --dur: 9s; --dl: -2s; right: 2%; top: 44%; width: 10.5%; }
-.fl-5 { --rot: -8deg; --dur: 12s; --dl: -8s; left: 1%; top: 46%; width: 10%; }
 @keyframes fl-drift { from { transform: translate3d(0, 0, 0) rotate(-.8deg); } to { transform: translate3d(0, -14px, 0) rotate(.8deg); } }
 .hero.idle .fl-in, .hero.idle .steam i { animation-play-state: paused; }
 
@@ -273,24 +246,7 @@ button.obj:hover, button.obj:focus-visible { transform: translateY(-6px) rotate(
 .roll-result .row { display: flex; gap: .5rem; justify-content: center; }
 .table-caption { display: flex; gap: .3rem 1.2rem; margin: .9rem 0 0; font-size: 1.05rem; flex-wrap: wrap; }
 
-@media (max-width: 860px) {
-  .table-caption { display: none; }
-  .fl-4, .fl-5 { display: none; }
-}
-@media (max-width: 860px) {
-  .hero { padding-bottom: 1.5rem; }
-  .hero-stage { height: auto; display: grid; grid-template-rows: clamp(430px, 112vw, 560px) auto; }
-  .hero-title { font-size: clamp(4rem, 23vw, 9.5rem); }
-  .h-back { top: 19%; } .h-front { top: 40%; }
-  .hero-3d { top: 24%; bottom: auto; width: min(100%, 440px); }
-  .fl-1 { width: min(30%, 13rem); bottom: auto; top: calc(clamp(430px, 112vw, 560px) - 4.6rem); left: 0; }
-  .fl-2 { width: min(25%, 8.5rem); top: 0; } .fl-3 { width: min(27%, 9.5rem); top: 0; left: 0; }
-  .obj-book, .obj-cup { display: none; }
-  .obj-dice { top: calc(clamp(430px, 112vw, 560px) - 4.4rem); right: 2%; width: min(28%, 8rem); min-width: 0; }
-  .hero-text { position: static; grid-row: 2; width: auto; padding-top: .8rem; }
-  .hero-text .lede { max-width: none; }
-}
-
+@media (max-width: 860px) { .table-caption { display: none; } }
 /* ---------- 2. Tales from the tables: cards that open into a panel ---------- */
 .tales { list-style: none; margin: 0 auto; padding: 0 0 .5rem; width: var(--wrap); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: clamp(1rem, 2vw, 1.6rem); }
 @media (max-width: 960px) { .tales { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
@@ -757,8 +713,7 @@ body[data-accent="mustard"] .loc-tokens .token[aria-pressed="true"] { color: var
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .15s !important; }
   .rv { opacity: 1; }
-  .box, .obj, .fl, .fl-in, .hero-title > span { transform: none !important; translate: none !important; animation: none !important; }
-  .hero-3d { translate: -50% 0 !important; }
+  .box, .obj, .fl, .fl-in, .h-back > span { transform: none !important; translate: none !important; animation: none !important; }
   .steam { display: none; }
 }
 
@@ -859,5 +814,3 @@ p, li, figcaption { text-wrap: pretty; }
   .lt-print { width: 140px; }
 }
 
-/* tablet: the lower-left photo is wider than on a phone, so it starts higher and stays clear of the text row */
-@media (min-width: 601px) and (max-width: 860px) { .fl-1 { top: calc(clamp(430px, 112vw, 560px) - 9.2rem); } }

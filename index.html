@@ -21,6 +21,7 @@
 <link rel="stylesheet" href="css/scrollbar.css">
 <link rel="stylesheet" href="css/decor.css">
 <link rel="stylesheet" href="css/floaters.css">
+<link rel="stylesheet" href="css/fan.css">
 <link rel="stylesheet" href="css/motion.css">
 <link rel="stylesheet" href="css/gallery.css">
 <link rel="stylesheet" href="css/cursor.css">
@@ -79,21 +80,31 @@
 
 <main id="main">
 
-<!-- ============ 1. Hero: the open table ============ -->
+<!-- ============ 1. Hero: the card fan ============ -->
 <section class="hero" id="top" aria-labelledby="hero-title">
   <div class="hero-stage" id="heroStage">
-    <h1 id="hero-title" class="display hero-title"><span class="h-back" data-depth="0.1">Pull up</span> <span class="h-front" data-depth="0.34">a chair</span></h1>
+    <div class="h-back" id="heroName" aria-hidden="true" data-depth="0.1"><span>Ticket to Ride</span></div>
 
-    <div class="hero-3d" id="hero3d" data-depth="0.2" aria-hidden="true">
-      <img class="hero-poster" src="assets/img/hero-cutout.webp" width="1200" height="900" alt="" fetchpriority="high" decoding="async">
-      <canvas class="hero-canvas"></canvas>
+    <div class="fan-photos" aria-hidden="true">
+      <figure class="fl fl-1" data-depth="0.5"><div class="fl-in"><div class="ph-host" data-img="hero-table"></div></div></figure>
+      <figure class="fl fl-2" data-depth="0.8"><div class="fl-in"><div class="ph-host" data-img="hero-float-1"></div></div></figure>
+      <figure class="fl fl-3" data-depth="0.65"><div class="fl-in"><div class="ph-host" data-img="hero-float-2"></div></div></figure>
+      <figure class="fl fl-4" data-depth="0.4"><div class="fl-in"><div class="ph-host" data-img="hero-float-3"></div></div></figure>
+      <figure class="fl fl-5" data-depth="0.9"><div class="fl-in"><div class="ph-host" data-img="hero-float-4"></div></div></figure>
     </div>
 
-    <figure class="fl fl-1" data-depth="0.5" aria-hidden="true"><div class="fl-in"><div class="ph-host" data-img="hero-table"></div></div></figure>
-    <figure class="fl fl-2" data-depth="0.8" aria-hidden="true"><div class="fl-in"><div class="ph-host" data-img="hero-float-1"></div></div></figure>
-    <figure class="fl fl-3" data-depth="0.65" aria-hidden="true"><div class="fl-in"><div class="ph-host" data-img="hero-float-2"></div></div></figure>
-    <figure class="fl fl-4" data-depth="0.4" aria-hidden="true"><div class="fl-in"><div class="ph-host" data-img="hero-float-3"></div></div></figure>
-    <figure class="fl fl-5" data-depth="0.9" aria-hidden="true"><div class="fl-in"><div class="ph-host" data-img="hero-float-4"></div></div></figure>
+    <div class="fan" id="fan" role="group" aria-roledescription="carousel" aria-label="Games on our shelves. Drag, swipe or use the arrow keys to turn the cards." tabindex="0" data-depth="0.25">
+      <div class="fan-cards" id="fanCards"></div>
+    </div>
+
+    <h1 id="hero-title" class="display h-front" data-depth="0.4">Pull up a chair</h1>
+
+    <div class="fan-bar">
+      <button class="btn btn-ghost fan-btn" id="fanPrev" aria-label="Previous game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <p class="fan-meta" id="fanMeta"></p>
+      <button class="btn btn-ghost fan-btn" id="fanNext" aria-label="Next game"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    </div>
+    <p class="sr-only" id="fanLive" role="status" aria-live="polite"></p>
 
     <button class="obj obj-book" data-depth="0.6" id="heroBook" aria-label="Open the book: read stories from the tables">
       <span class="book-cover"><b>Tales from<br>the Tables</b><small>Vol. 9</small></span>
@@ -106,13 +117,14 @@
       <span class="die" id="die1"></span><span class="die" id="die2"></span>
     </button>
 
+    <p class="table-caption hand" aria-hidden="true"><span>dice → a table for you</span><span>book → stories</span><span>cup → menu</span></p>
+
     <div class="hero-text">
       <p class="lede">Three tables, 612 games and a few thousand books. A cafe in Greenpoint, Astoria and Mott Haven where the table is yours until you decide to leave.</p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#tables">Find your table</a>
         <button class="btn btn-ghost" data-book>Save us a seat</button>
       </div>
-      <p class="table-caption hand" aria-hidden="true"><span>dice → a table for you</span><span>book → stories</span><span>cup → menu</span></p>
     </div>
 
     <div class="roll-result" id="rollResult" role="status" aria-live="polite"></div>
@@ -359,6 +371,7 @@
 <script src="js/scroll.js"></script>
 <script src="js/scrollbar.js"></script>
 <script src="js/main.js"></script>
+<script src="js/fan.js"></script>
 <script src="js/floaters.js"></script>
 <script src="js/decor.js"></script>
 <script src="js/gallery.js"></script>

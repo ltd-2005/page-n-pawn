@@ -12,7 +12,7 @@
 
 | # | Filename | Size (px) | Ratio | Where it appears | What goes there |
 |---|---|---|---|---|---|
-| 01 | `assets/img/hero-table.jpg` | 2400 × 1600 | 3:2 | Hero · small tilted photo floating around the big cutout, drifting gently (hero-table is the largest, lower left). Keep the subject in the middle, edges get trimmed by rounded corners | Top-down view of a cafe table mid-game, board, two coffees, dice and a stack of paperbacks (floats at the lower left of the hero, tilted) |
+| 01 | `assets/img/hero-table.jpg` | 2400 × 1600 | 3:2 | Hero · small tilted photo floating at the edge of the card fan, drifting gently (hero-table is the largest, upper left; hero-float-4 is spare). Keep the subject in the middle, edges get trimmed by rounded corners | Top-down view of a cafe table mid-game, board, two coffees, dice and a stack of paperbacks (floats at the lower left of the hero, tilted) |
 | 02 | `assets/img/story-began.jpg` | 1080 × 1620 | 2:3 | Tales from the tables · card photo and story panel photo | Old wooden table propped up on a paperback, with a battered Carcassonne box beside it |
 | 03 | `assets/img/story-longest.jpg` | 1080 × 1620 | 2:3 | Tales from the tables · card photo and story panel photo | A table covered in a late-game sprawl, four empty mugs, window dark outside |
 | 04 | `assets/img/story-regulars.jpg` | 1080 × 1620 | 2:3 | Tales from the tables · card photo and story panel photo | Weathered hands around a mug with a name written on masking tape, a paperback beside it |
@@ -59,35 +59,47 @@
 | 45 | `assets/img/private-2.jpg` | 1600 × 1067 | 3:2 | Birthdays & private tables · photo print | A team-night table set up for Codenames, a grid of word cards, lanyards and bags on the chairs |
 | 46 | `assets/img/footer-skyline.jpg` | 2400 × 800 | 3:1 | Footer · wide dusk photo above the contact details | Dusk over the East River, rooftops of Brooklyn, Queens and the Bronx with warm lit cafe windows glowing in the foreground |
 | 47 | `assets/img/staff-team.jpg` | 1800 × 900 | 2:1 | People behind the counter · wide photo of the whole crew at work, above the cards (the one photo with several people, all facing away) | The Page & Pawn crew working together at the counter and the game wall, seen from behind |
-| 48 | `assets/img/hero-float-1.jpg` | 1200 × 1500 | 4:5 | Hero · small tilted photo floating around the big cutout, drifting gently (hero-table is the largest, lower left). Keep the subject in the middle, edges get trimmed by rounded corners | Hero floating photo, portrait: a hand sliding a card across a wooden table, warm window light |
-| 49 | `assets/img/hero-float-2.jpg` | 1500 × 1200 | 5:4 | Hero · small tilted photo floating around the big cutout, drifting gently (hero-table is the largest, lower left). Keep the subject in the middle, edges get trimmed by rounded corners | Hero floating photo, landscape: stacked game boxes on a shelf, a ladder leaning against them |
-| 50 | `assets/img/hero-float-3.jpg` | 1200 × 1200 | 1:1 | Hero · small tilted photo floating around the big cutout, drifting gently (hero-table is the largest, lower left). Keep the subject in the middle, edges get trimmed by rounded corners | Hero floating photo, square: two mugs and a handful of dice on a table, top-down |
-| 51 | `assets/img/hero-float-4.jpg` | 1200 × 1500 | 4:5 | Hero · small tilted photo floating around the big cutout, drifting gently (hero-table is the largest, lower left). Keep the subject in the middle, edges get trimmed by rounded corners | Hero floating photo, portrait: a stack of paperbacks with a bookmark and a wooden meeple on top |
+| 48 | `assets/img/hero-float-1.jpg` | 1200 × 1500 | 4:5 | Hero · small tilted photo floating at the edge of the card fan, drifting gently (hero-table is the largest, upper left; hero-float-4 is spare). Keep the subject in the middle, edges get trimmed by rounded corners | Hero floating photo, portrait: a hand sliding a card across a wooden table, warm window light |
+| 49 | `assets/img/hero-float-2.jpg` | 1500 × 1200 | 5:4 | Hero · small tilted photo floating at the edge of the card fan, drifting gently (hero-table is the largest, upper left; hero-float-4 is spare). Keep the subject in the middle, edges get trimmed by rounded corners | Hero floating photo, landscape: stacked game boxes on a shelf, a ladder leaning against them |
+| 50 | `assets/img/hero-float-3.jpg` | 1200 × 1200 | 1:1 | Hero · small tilted photo floating at the edge of the card fan, drifting gently (hero-table is the largest, upper left; hero-float-4 is spare). Keep the subject in the middle, edges get trimmed by rounded corners | Hero floating photo, square: two mugs and a handful of dice on a table, top-down |
+| 51 | `assets/img/hero-float-4.jpg` | 1200 × 1500 | 4:5 | Hero · small tilted photo floating at the edge of the card fan, drifting gently (hero-table is the largest, upper left; hero-float-4 is spare). Keep the subject in the middle, edges get trimmed by rounded corners | Hero floating photo, portrait: a stack of paperbacks with a bookmark and a wooden meeple on top |
 
-## Hero 3D centrepiece (not a photo slot)
+## Hero card fan (not photo slots)
 
-The big object in the middle of the hero is a 3D model: `assets/models/hero-box.glb` (the Ticket to Ride box, optimised to about 1.5 MB, meshopt-compressed, 1024 px textures). The big "Pull up" line sits behind it and the outlined "a chair" line in front of it. `js/hero3d.js` loads it after the page has loaded and swaps in the live canvas.
+The hero is a fan of nine game-box cards (`js/fan.js`, cards listed in `PP.CARDS` in `js/data.js`). Drag, swipe, arrow keys or the two buttons turn it; the card in front sets the big name behind the fan and its colour. The five floating photos above (hero-table and hero-float-1 to 4) sit at its edges.
 
-- Until the model has loaded (and for visitors with reduced motion, Save-Data or no WebGL) the page shows `assets/img/hero-cutout.webp` (1200 × 900, transparent): a still render of the same model in its resting pose.
-- To use another model or another still, see `scripts/hero3d/README.md` (optimise the GLB, rebuild nothing, re-render the poster).
+**The 3D card.** The first card is Ticket to Ride: `assets/models/hero-box.glb` (optimised to about 1.5 MB, meshopt-compressed, 1024 px textures) drawn live by `js/hero3d.js` while that card is in front. Until the model has loaded (and always for reduced motion, Save-Data, 2G or no WebGL) the card shows `assets/img/hero-cutout.webp` (1200 × 900, transparent): a still render of the same model. To change the model or the still, see `scripts/hero3d/README.md`.
+
+**Card art.** Each other card has an art window. Until you add a file it shows a floating-object PNG on a tinted panel. Save square art as `assets/img/card/<slug>.png` (900 × 900, transparent or full-bleed, under about 200 KB) and the page swaps it in; no script needed. The title, players, time and age on the card come from `PP.GAMES`. Prompts C01 to C08 in [image-prompts.md](image-prompts.md). To add a card, add a line to `PP.CARDS`.
+
+| # | Filename | Size (px) | Card | Placeholder until the file exists |
+|---|---|---|---|---|
+| C01 | `assets/img/card/catan.png` | 900 × 900 | Catan (#E4A92F) | `assets/img/obj/token-stack.png` |
+| C02 | `assets/img/card/wingspan.png` | 900 × 900 | Wingspan (#7FA38C) | `assets/img/obj/book.png` |
+| C03 | `assets/img/card/codenames.png` | 900 × 900 | Codenames (#2B1D16) | `assets/img/obj/cards.png` |
+| C04 | `assets/img/card/azul.png` | 900 × 900 | Azul (#3B7BA8) | `assets/img/obj/die-d6.png` |
+| C05 | `assets/img/card/pandemic.png` | 900 × 900 | Pandemic (#2F5D50) | `assets/img/obj/die-d20.png` |
+| C06 | `assets/img/card/carcassonne.png` | 900 × 900 | Carcassonne (#3B5C8A) | `assets/img/obj/meeple-blue.png` |
+| C07 | `assets/img/card/root.png` | 900 × 900 | Root (#B8391F) | `assets/img/obj/meeple-red.png` |
+| C08 | `assets/img/card/dixit.png` | 900 × 900 | Dixit (#B97AA8) | `assets/img/obj/bookmark.png` |
 
 ## Floating objects (14 transparent PNG cutouts, not photo slots)
 
-Single isolated objects that float around the hero (five of them) and drift in the margins of the other sections (the decorations in `js/decor.js`). Save each as a **transparent PNG** in `assets/img/obj/` under the exact filename below (no script needed: drop the file in and it replaces the flat placeholder). Square canvas, the object centred with a little empty margin, clean alpha edge, no baked-in shadow (the page adds its own hard shadow), no text, no faces. Keep each under about 150 KB. They show between about 45 and 130 px wide on screen, so 800 × 800 is plenty. Prompts: object prompts O01 to O14 in [image-prompts.md](image-prompts.md).
+Single isolated objects that drift in the margins of the other sections (the decorations in `js/decor.js`; a few double as placeholder art on the hero cards). Save each as a **transparent PNG** in `assets/img/obj/` under the exact filename below (no script needed: drop the file in and it replaces the flat placeholder). Square canvas, the object centred with a little empty margin, clean alpha edge, no baked-in shadow (the page adds its own hard shadow), no text, no faces. Keep each under about 150 KB. They show between about 45 and 130 px wide on screen, so 800 × 800 is plenty. Prompts: object prompts O01 to O14 in [image-prompts.md](image-prompts.md).
 
 | # | Group | Filename | Size (px) | Where it floats | What it is |
 |---|---|---|---|---|---|
 | O01 | Game pieces | `assets/img/obj/meeple-red.png` | 800 × 800 | Margins (Tales, Menu, Memories and others) | A single glossy tomato-red wooden meeple standing upright, three-quarter view from slightly above |
-| O02 | Game pieces | `assets/img/obj/meeple-blue.png` | 800 × 800 | Hero, left of the headline | A single denim-blue wooden meeple lying tilted on its back, as if just tipped over |
-| O03 | Game pieces | `assets/img/obj/pawns.png` | 800 × 800 | Hero, right of the headline, and margins | Two turned wooden game pawns side by side, one mustard yellow, one tomato red, the second slightly behind |
+| O02 | Game pieces | `assets/img/obj/meeple-blue.png` | 800 × 800 | Margins (Stories, Memories and others) | A single denim-blue wooden meeple lying tilted on its back, as if just tipped over |
+| O03 | Game pieces | `assets/img/obj/pawns.png` | 800 × 800 | Margins (Tables, Menu and others) | Two turned wooden game pawns side by side, one mustard yellow, one tomato red, the second slightly behind |
 | O04 | Game pieces | `assets/img/obj/token-stack.png` | 800 × 800 | Margins (Stories, How it works, Memories) | A short stack of five wooden game tokens in mustard, pine and cream, with one token leaning against the stack |
 | O05 | Dice, cards and the game box | `assets/img/obj/die-d6.png` | 800 × 800 | Margins (top of page, Tables, Quiz, Photos and others) | One ivory six-sided die with espresso pips, a corner towards the viewer, three faces visible |
-| O06 | Dice, cards and the game box | `assets/img/obj/die-d20.png` | 800 × 800 | Hero, top right | One twenty-sided die in translucent pine-green resin with mustard numerals, a triangular face towards the viewer |
-| O07 | Dice, cards and the game box | `assets/img/obj/cards.png` | 800 × 800 | Hero, far left, and margins | A small fan of three playing cards with cream backs and a simple tomato-red pattern, no faces or letters |
+| O06 | Dice, cards and the game box | `assets/img/obj/die-d20.png` | 800 × 800 | Margins (Photos, Quiz and others) | One twenty-sided die in translucent pine-green resin with mustard numerals, a triangular face towards the viewer |
+| O07 | Dice, cards and the game box | `assets/img/obj/cards.png` | 800 × 800 | Margins (Shelf, Rules and others); also the placeholder art on the Codenames card in the hero fan | A small fan of three playing cards with cream backs and a simple tomato-red pattern, no faces or letters |
 | O08 | Dice, cards and the game box | `assets/img/obj/game-box.png` | 800 × 800 | Margin of the Locations section | A closed tabletop game box seen at a three-quarter angle, matte denim-blue lid with a plain cream label panel, no text |
 | O09 | Dice, cards and the game box | `assets/img/obj/hourglass.png` | 800 × 800 | Margin of the This week section | A small wooden sand timer with brass-coloured end caps and tomato-red sand, upright, three-quarter view |
 | O10 | Books and reading | `assets/img/obj/book.png` | 800 × 800 | Margins (Shelf, Rules) | A single closed pine-green clothbound hardback at an angle, mustard ribbon bookmark hanging from the bottom |
-| O11 | Books and reading | `assets/img/obj/book-stack.png` | 800 × 800 | Hero, lower left | A stack of three worn paperbacks and hardbacks in tomato, denim and cream, spines facing the viewer, slightly offset |
+| O11 | Books and reading | `assets/img/obj/book-stack.png` | 800 × 800 | Margins (People, Private tables) | A stack of three worn paperbacks and hardbacks in tomato, denim and cream, spines facing the viewer, slightly offset |
 | O12 | Books and reading | `assets/img/obj/bookmark.png` | 800 × 800 | Margins (top of page, People, Photos) | A tomato-red leather bookmark with a notched tail, tilted, a short tassel at the top |
 | O13 | Cafe | `assets/img/obj/teacup.png` | 800 × 800 | Margin of the Menu section | A cream porcelain teacup on its saucer with a small teaspoon, seen from a raised side angle, light steam |
 | O14 | Cafe | `assets/img/obj/mug.png` | 800 × 800 | Margin of the Menu section | A chunky mustard-glazed ceramic coffee mug with a loop handle, seen from the side and a little above |

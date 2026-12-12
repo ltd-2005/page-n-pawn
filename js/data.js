@@ -191,6 +191,22 @@ PP.GAMES = [
   { title: "Splendor", tags: ["Strategy", "For two"], players: "2 to 4", time: "30 min", age: "10+", color: "#5B4A7A", h: 68, desc: "Collect gems, buy mines, attract nobles. The poker chips alone are worth the visit. Monthly tournament in Astoria.", where: ["astoria", "motthaven"] }
 ];
 
+/* ---------- Hero card fan carousel (js/fan.js) ----------
+   Each card is a game box. Title, players, time and age come from PP.GAMES (Ticket to Ride is not on that list, so its facts are here).
+   Art: drop assets/img/card/<slug>.png (square, 900 x 900) and it replaces the placeholder (a floating-object PNG on a tinted panel).
+   The first card is the 3D Ticket to Ride box (assets/models/hero-box.glb), drawn live while that card is in front. */
+PP.CARDS = [
+  { slug: "ticket-to-ride", title: "Ticket to Ride", color: "#C5532F", fallback: "game-box", players: "2 to 5", time: "30 to 60 min", age: "8+", where: ["astoria"], three: true },
+  { slug: "catan",          title: "Catan",          color: "#E4A92F", fallback: "token-stack" },
+  { slug: "wingspan",       title: "Wingspan",       color: "#7FA38C", fallback: "book" },
+  { slug: "codenames",      title: "Codenames",      color: "#2B1D16", fallback: "cards" },
+  { slug: "azul",           title: "Azul",           color: "#3B7BA8", fallback: "die-d6" },
+  { slug: "pandemic",       title: "Pandemic",       color: "#2F5D50", fallback: "die-d20" },
+  { slug: "carcassonne",    title: "Carcassonne",    color: "#3B5C8A", fallback: "meeple-blue" },
+  { slug: "root",           title: "Root",           color: "#B8391F", fallback: "meeple-red" },
+  { slug: "dixit",          title: "Dixit",          color: "#B97AA8", fallback: "bookmark" }
+].map(c => { const g = PP.GAMES.find(x => x.title === c.title); return g ? { players: g.players, time: g.time, age: g.age, where: g.where, ...c } : c; });
+
 PP.BOOKS = [
   { title: "Piranesi", author: "Susanna Clarke", tags: ["Fiction"], color: "#3B5C8A", h: 150, review: "A house of endless halls and tides. Short enough for one afternoon, strange enough for a week.", where: ["greenpoint"] },
   { title: "Tomorrow, and Tomorrow, and Tomorrow", author: "Gabrielle Zevin", tags: ["Fiction"], color: "#D6452F", h: 176, review: "Two friends making games for thirty years. Required reading for anyone who has rage-quit a board game.", where: ["greenpoint", "astoria"] },

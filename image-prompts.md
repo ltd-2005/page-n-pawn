@@ -1,6 +1,6 @@
 # Image generation prompts
 
-47 photo prompts, one per image slot in [images.md](images.md), plus 14 object prompts (O01 to O14, at the end) for the transparent PNG floating objects. Each prompt is self-contained: subject, composition, the shared Page & Pawn style, aspect ratio and size, quality requirements and a negative prompt are all inside it, so you can paste any one on its own.
+47 photo prompts, one per image slot in [images.md](images.md), plus 14 object prompts (O01 to O14) for the transparent PNG floating objects and 8 card-art prompts (C01 to C08, at the very end) for the hero card fan. Each prompt is self-contained: subject, composition, the shared Page & Pawn style, aspect ratio and size, quality requirements and a negative prompt are all inside it, so you can paste any one on its own.
 
 **How to use**
 
@@ -439,7 +439,7 @@ Wide shot of the whole Page & Pawn crew working together at the game library wal
 
 ## Floating objects (O01 to O14): transparent PNG cutouts
 
-These are not photo slots and they are not counted in the 47 above. Each is one isolated object that floats around the hero (and drifts in the margins of other sections), listed in [images.md](images.md). File: `assets/img/obj/<name>.png`, 800 × 800 px, 1:1, transparent PNG. Drop the file in with the exact name and it replaces the flat placeholder; no script needed.
+These are not photo slots and they are not counted in the 47 above. Each is one isolated object that drifts in the margins of the sections, listed in [images.md](images.md). File: `assets/img/obj/<name>.png`, 800 × 800 px, 1:1, transparent PNG. Drop the file in with the exact name and it replaces the flat placeholder; no script needed.
 
 **How to make them**
 
@@ -582,4 +582,80 @@ File: `assets/img/obj/mug.png` · 800 × 800 px · 1:1 square · transparent PNG
 ```text
 Product-style photograph of one chunky mustard-glazed (#E4A92F) ceramic coffee mug with a loop handle, seen from the side and a little above, glaze pooled darker at the base, a few dark coffee drips down the outside, empty of steam. Composition: a single object, handle turned away at about 40 degrees from the viewer, off the exact centre of the frame with an even margin of about 8% on all sides, never symmetrical and never a flat straight-on view. Shared style: a single isolated object for a transparent-PNG cutout on the Page & Pawn website, an independent board game and books cafe in New York City. Mood is warm, tactile and lived-in: soft key light from the upper left through a window, a gentle fill from the right, subtle 35mm film grain, Kodak Portra 400 colour rendering, real worn materials (painted wood, cloth, ceramic, card stock). Palette: cream paper (#F4ECDD), espresso brown (#2B1D16), tomato red (#D6452F), pine green (#2F5D50), mustard yellow (#E4A92F) and denim blue (#3B5C8A). Background and cutout: the object floats alone on a perfectly plain, seamless, flat, even light-grey (#D9D9D9) backdrop with no gradient, no texture, no floor, no horizon and no cast shadow or contact shadow, so a background-removal tool can cut it out cleanly; crisp, clean, fully in-focus edges all round, no motion blur, no depth-of-field blur on the outline, no glow or halo around the object, nothing touching or cropped by the frame. No people, no hands, no faces, no reflections of people. No text, letters, numbers, logos or brand names on the object. Technical: square 1:1 (final file 800 × 800 px, transparent PNG). Generate at the highest square resolution your tool supports, remove the background (or ask your tool for a transparent background), then downscale to 800 × 800 with the object centred and a margin of about 8% on every side. Photographic realism, professional colour grade, sharp detail, no upscaling artefacts.
 Negative prompt: background scenery, table, wood surface, floor, wall, horizon, gradient background, drop shadow, cast shadow, contact shadow, reflection, glow, halo, outline, border, frame, white border, rounded-corner card, vignette, watermark, signature, corner logo, sparkle, readable text, lettering, numbers, logos, brand names, real branded game boxes, people, hands, faces, silhouette, cartoon, illustration, flat vector, 3D render, plastic or CGI look, glossy chain-store look, symmetrical mirrored composition, perfectly centred straight-on catalogue shot, multiple duplicate objects, extra objects, clutter, cropped object, blurry, low resolution, jpeg artefacts, heavy noise, oversaturated colours, HDR halos
+```
+
+## Hero card art (C01 to C08): square PNGs for the card fan
+
+These are not photo slots. The hero is a fan of game-box cards; each card except Ticket to Ride (the live 3D box) has an art window. File: `assets/img/card/<slug>.png`, 900 × 900 px, 1:1, transparent PNG. Drop the file in with the exact name and it replaces the placeholder object; no script needed. Keep each under about 200 KB. On screen the art is about 250 px wide, so bold, simple silhouettes work best. Generate all eight in one session so lighting and scale match. The motifs are generic (no branded boxes, logos or text) on purpose.
+
+#### C01 · Catan
+
+File: `assets/img/card/catan.png` · 900 × 900 px · 1:1 square · transparent PNG
+
+```text
+Product-style photograph of three hexagonal wooden terrain tiles (wheat, forest, brick) fitted together at a slight angle, a tiny wooden road piece and one little house piece sitting on them. Shared style: a single square illustration-style photograph of one tabletop-game motif for a card face on the Page & Pawn website, an independent board game and books cafe in New York City. Mood is warm, tactile and lived-in: soft key light from the upper left through a window, subtle 35mm film grain, Kodak Portra 400 colour rendering, real worn materials (painted wood, cloth, card stock, ceramic). Palette: cream paper #F4ECDD, tomato #D6452F, mustard #E4A92F, pine #2F5D50, denim #3B5C8A, espresso #2B1D16. The object sits slightly off centre with an even margin of about 8% on all sides and is never perfectly symmetrical. It is shown as a transparent PNG cutout (generate on a plain grey backdrop, then remove the background); no shadow of its own, the page adds a hard one.
+Negative prompt: background scenery, table, floor, wall, gradient background, drop shadow, cast shadow, reflection, glow, outline, border, frame, vignette, watermark, signature, readable text, lettering, numbers, logos, brand names, real branded game boxes or artwork, people, hands, faces, cartoon, flat vector, 3D render, plastic or CGI look, multiple duplicate objects, clutter, cropped object, blurry, low resolution, jpeg artefacts, oversaturated colours, HDR halos
+```
+
+#### C02 · Wingspan
+
+File: `assets/img/card/wingspan.png` · 900 × 900 px · 1:1 square · transparent PNG
+
+```text
+Product-style photograph of a hand-painted wooden songbird (small, plump, blue and cream) perched on a short twig with two green leaves, a single speckled egg beside it. Shared style: a single square illustration-style photograph of one tabletop-game motif for a card face on the Page & Pawn website, an independent board game and books cafe in New York City. Mood is warm, tactile and lived-in: soft key light from the upper left through a window, subtle 35mm film grain, Kodak Portra 400 colour rendering, real worn materials (painted wood, cloth, card stock, ceramic). Palette: cream paper #F4ECDD, tomato #D6452F, mustard #E4A92F, pine #2F5D50, denim #3B5C8A, espresso #2B1D16. The object sits slightly off centre with an even margin of about 8% on all sides and is never perfectly symmetrical. It is shown as a transparent PNG cutout (generate on a plain grey backdrop, then remove the background); no shadow of its own, the page adds a hard one.
+Negative prompt: background scenery, table, floor, wall, gradient background, drop shadow, cast shadow, reflection, glow, outline, border, frame, vignette, watermark, signature, readable text, lettering, numbers, logos, brand names, real branded game boxes or artwork, people, hands, faces, cartoon, flat vector, 3D render, plastic or CGI look, multiple duplicate objects, clutter, cropped object, blurry, low resolution, jpeg artefacts, oversaturated colours, HDR halos
+```
+
+#### C03 · Codenames
+
+File: `assets/img/card/codenames.png` · 900 × 900 px · 1:1 square · transparent PNG
+
+```text
+Product-style photograph of two small stacks of plain cream word-card blanks (no writing) fanned at an angle, one red and one blue agent tile lying on top, a tiny hourglass-shaped timer. Shared style: a single square illustration-style photograph of one tabletop-game motif for a card face on the Page & Pawn website, an independent board game and books cafe in New York City. Mood is warm, tactile and lived-in: soft key light from the upper left through a window, subtle 35mm film grain, Kodak Portra 400 colour rendering, real worn materials (painted wood, cloth, card stock, ceramic). Palette: cream paper #F4ECDD, tomato #D6452F, mustard #E4A92F, pine #2F5D50, denim #3B5C8A, espresso #2B1D16. The object sits slightly off centre with an even margin of about 8% on all sides and is never perfectly symmetrical. It is shown as a transparent PNG cutout (generate on a plain grey backdrop, then remove the background); no shadow of its own, the page adds a hard one.
+Negative prompt: background scenery, table, floor, wall, gradient background, drop shadow, cast shadow, reflection, glow, outline, border, frame, vignette, watermark, signature, readable text, lettering, numbers, logos, brand names, real branded game boxes or artwork, people, hands, faces, cartoon, flat vector, 3D render, plastic or CGI look, multiple duplicate objects, clutter, cropped object, blurry, low resolution, jpeg artefacts, oversaturated colours, HDR halos
+```
+
+#### C04 · Azul
+
+File: `assets/img/card/azul.png` · 900 × 900 px · 1:1 square · transparent PNG
+
+```text
+Product-style photograph of six glossy ceramic square tiles in cobalt blue, white and mustard laid in a loose two-by-three patterned cluster, one tile slightly lifted. Shared style: a single square illustration-style photograph of one tabletop-game motif for a card face on the Page & Pawn website, an independent board game and books cafe in New York City. Mood is warm, tactile and lived-in: soft key light from the upper left through a window, subtle 35mm film grain, Kodak Portra 400 colour rendering, real worn materials (painted wood, cloth, card stock, ceramic). Palette: cream paper #F4ECDD, tomato #D6452F, mustard #E4A92F, pine #2F5D50, denim #3B5C8A, espresso #2B1D16. The object sits slightly off centre with an even margin of about 8% on all sides and is never perfectly symmetrical. It is shown as a transparent PNG cutout (generate on a plain grey backdrop, then remove the background); no shadow of its own, the page adds a hard one.
+Negative prompt: background scenery, table, floor, wall, gradient background, drop shadow, cast shadow, reflection, glow, outline, border, frame, vignette, watermark, signature, readable text, lettering, numbers, logos, brand names, real branded game boxes or artwork, people, hands, faces, cartoon, flat vector, 3D render, plastic or CGI look, multiple duplicate objects, clutter, cropped object, blurry, low resolution, jpeg artefacts, oversaturated colours, HDR halos
+```
+
+#### C05 · Pandemic
+
+File: `assets/img/card/pandemic.png` · 900 × 900 px · 1:1 square · transparent PNG
+
+```text
+Product-style photograph of four small cubes in four colours (red, yellow, black, blue) tipped out of a little cloth pouch beside a tiny red-cross wooden token, no text. Shared style: a single square illustration-style photograph of one tabletop-game motif for a card face on the Page & Pawn website, an independent board game and books cafe in New York City. Mood is warm, tactile and lived-in: soft key light from the upper left through a window, subtle 35mm film grain, Kodak Portra 400 colour rendering, real worn materials (painted wood, cloth, card stock, ceramic). Palette: cream paper #F4ECDD, tomato #D6452F, mustard #E4A92F, pine #2F5D50, denim #3B5C8A, espresso #2B1D16. The object sits slightly off centre with an even margin of about 8% on all sides and is never perfectly symmetrical. It is shown as a transparent PNG cutout (generate on a plain grey backdrop, then remove the background); no shadow of its own, the page adds a hard one.
+Negative prompt: background scenery, table, floor, wall, gradient background, drop shadow, cast shadow, reflection, glow, outline, border, frame, vignette, watermark, signature, readable text, lettering, numbers, logos, brand names, real branded game boxes or artwork, people, hands, faces, cartoon, flat vector, 3D render, plastic or CGI look, multiple duplicate objects, clutter, cropped object, blurry, low resolution, jpeg artefacts, oversaturated colours, HDR halos
+```
+
+#### C06 · Carcassonne
+
+File: `assets/img/card/carcassonne.png` · 900 × 900 px · 1:1 square · transparent PNG
+
+```text
+Product-style photograph of three square landscape tiles (a road, a field and a little town wall) fitted together, one wooden meeple in denim blue standing on the road tile. Shared style: a single square illustration-style photograph of one tabletop-game motif for a card face on the Page & Pawn website, an independent board game and books cafe in New York City. Mood is warm, tactile and lived-in: soft key light from the upper left through a window, subtle 35mm film grain, Kodak Portra 400 colour rendering, real worn materials (painted wood, cloth, card stock, ceramic). Palette: cream paper #F4ECDD, tomato #D6452F, mustard #E4A92F, pine #2F5D50, denim #3B5C8A, espresso #2B1D16. The object sits slightly off centre with an even margin of about 8% on all sides and is never perfectly symmetrical. It is shown as a transparent PNG cutout (generate on a plain grey backdrop, then remove the background); no shadow of its own, the page adds a hard one.
+Negative prompt: background scenery, table, floor, wall, gradient background, drop shadow, cast shadow, reflection, glow, outline, border, frame, vignette, watermark, signature, readable text, lettering, numbers, logos, brand names, real branded game boxes or artwork, people, hands, faces, cartoon, flat vector, 3D render, plastic or CGI look, multiple duplicate objects, clutter, cropped object, blurry, low resolution, jpeg artefacts, oversaturated colours, HDR halos
+```
+
+#### C07 · Root
+
+File: `assets/img/card/root.png` · 900 × 900 px · 1:1 square · transparent PNG
+
+```text
+Product-style photograph of a small carved wooden fox figure seated upright beside a round wooden shield token and a single acorn, warm russet tones. Shared style: a single square illustration-style photograph of one tabletop-game motif for a card face on the Page & Pawn website, an independent board game and books cafe in New York City. Mood is warm, tactile and lived-in: soft key light from the upper left through a window, subtle 35mm film grain, Kodak Portra 400 colour rendering, real worn materials (painted wood, cloth, card stock, ceramic). Palette: cream paper #F4ECDD, tomato #D6452F, mustard #E4A92F, pine #2F5D50, denim #3B5C8A, espresso #2B1D16. The object sits slightly off centre with an even margin of about 8% on all sides and is never perfectly symmetrical. It is shown as a transparent PNG cutout (generate on a plain grey backdrop, then remove the background); no shadow of its own, the page adds a hard one.
+Negative prompt: background scenery, table, floor, wall, gradient background, drop shadow, cast shadow, reflection, glow, outline, border, frame, vignette, watermark, signature, readable text, lettering, numbers, logos, brand names, real branded game boxes or artwork, people, hands, faces, cartoon, flat vector, 3D render, plastic or CGI look, multiple duplicate objects, clutter, cropped object, blurry, low resolution, jpeg artefacts, oversaturated colours, HDR halos
+```
+
+#### C08 · Dixit
+
+File: `assets/img/card/dixit.png` · 900 × 900 px · 1:1 square · transparent PNG
+
+```text
+Product-style photograph of one tall dreamlike illustrated card, a plain painted scene of a moon over a tiny rowing boat, no text, leaning against a small wooden rabbit token. Shared style: a single square illustration-style photograph of one tabletop-game motif for a card face on the Page & Pawn website, an independent board game and books cafe in New York City. Mood is warm, tactile and lived-in: soft key light from the upper left through a window, subtle 35mm film grain, Kodak Portra 400 colour rendering, real worn materials (painted wood, cloth, card stock, ceramic). Palette: cream paper #F4ECDD, tomato #D6452F, mustard #E4A92F, pine #2F5D50, denim #3B5C8A, espresso #2B1D16. The object sits slightly off centre with an even margin of about 8% on all sides and is never perfectly symmetrical. It is shown as a transparent PNG cutout (generate on a plain grey backdrop, then remove the background); no shadow of its own, the page adds a hard one.
+Negative prompt: background scenery, table, floor, wall, gradient background, drop shadow, cast shadow, reflection, glow, outline, border, frame, vignette, watermark, signature, readable text, lettering, numbers, logos, brand names, real branded game boxes or artwork, people, hands, faces, cartoon, flat vector, 3D render, plastic or CGI look, multiple duplicate objects, clutter, cropped object, blurry, low resolution, jpeg artefacts, oversaturated colours, HDR halos
 ```

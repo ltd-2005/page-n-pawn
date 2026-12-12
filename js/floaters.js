@@ -49,34 +49,4 @@
   }
   window.PPFloat = { ART, mount, art: (key) => ART[key] || "" };
 
-  /* ---------- hero layer ---------- */
-  const stage = document.getElementById("heroStage");
-  if (!stage) return;
-  const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
-  // [object, left %, top %, width % of the stage, rotation deg, depth, drift s, delay s, colour, phone placement "left;--mt:top;--mw:width" or 0 to hide there]
-  const HERO = [
-    ["cards",       3,    24.5, 8.5, -12, .55, 10,  -2, null,      0],
-    ["meeple-blue", 16.7, 23.5, 7,    18, .85, 8,   -5, null,      0],
-    ["die-d20",     75.6, 1.5,  7.5,  14, .45, 11,  -3, null,      "38%;--mt:1.5%;--mw:13%"],
-    ["pawns",       76,   27,   7,    -8, .95, 9,   -7, null,      0],
-    ["book-stack",  23.5, 74,   7.5,  -6, .7,  12,  -1, null,      0]
-  ];
-  const layer = document.createElement("div");
-  layer.className = "fo-layer"; layer.setAttribute("aria-hidden", "true");
-  layer.innerHTML = HERO.map(([k, l, t, w, r, d, dur, dl, c, ph]) =>
-    `<span class="fo${ph ? " fo-ph" : ""}" data-depth="${d}" style="left:${l}%;top:${t}%;width:${w}%;--r:${r}deg;--dur:${dur}s;--dl:${dl}s${ph ? `;--ml:${ph}` : ""}${c ? `;--c:${c}` : DEFAULT_C[k] ? `;--c:${DEFAULT_C[k]}` : ""}"><span class="fo-in"></span></span>`).join("");
-  stage.prepend(layer);
-  const els = [...layer.children];
-  els.forEach((el, i) => mount(el.firstChild, HERO[i][0]));
-
-  if (reduced) return;
-  let lastY = -1, q = false;
-  function read() {
-    q = false;
-    const y = scrollY;
-    if (y > innerHeight * 1.2 && lastY > innerHeight * 1.2) return;
-    lastY = y;
-    PPFrame.write(() => els.forEach(o => o.style.setProperty("--drift", (-y * o.dataset.depth * .18).toFixed(1) + "px")));
-  }
-  addEventListener("scroll", () => { if (!q) { q = true; PPFrame.read(read); } }, { passive: true });
 })();
