@@ -544,7 +544,7 @@ body[data-accent="mustard"] .loc-hero { color: var(--espresso); }
 .mem-bookmark small { display: block; margin-top: .6rem; opacity: .85; font-size: 1.1rem; }
 .mem-napkin { background: #fff; padding: 1rem; aspect-ratio: 1; display: grid; place-items: center; box-shadow: var(--shadow-1); background-image: radial-gradient(circle at 50% 50%, transparent 60%, rgba(0,0,0,.04)), repeating-linear-gradient(0deg, transparent 0 6px, rgba(0,0,0,.025) 6px 7px); text-align: center; font: 400 0.9rem/1.15 var(--f-display); color: var(--ink-soft); }
 .mem-napkin svg { width: 60%; stroke: var(--denim); fill: none; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
-.mem-add { background: rgba(244,236,221,.92); border: var(--bw) dashed var(--espresso); padding: 1.6rem 1.2rem; text-align: center; font: 400 1.33rem/1.1 var(--f-display); color: var(--espresso); border-radius: var(--r-paper); }
+.mem-add { display: block; box-sizing: border-box; width: 100%; background: rgba(244,236,221,.92); border: var(--bw) dashed var(--espresso); padding: 1.6rem 1.2rem; text-align: center; font: 400 1.33rem/1.1 var(--f-display); color: var(--espresso); border-radius: var(--r-paper); }
 .mem-add span { display: block; font: 500 .9rem/1.3 var(--f-body); margin-top: .4rem; color: var(--ink-soft); }
 
 .mem-open { padding: 2rem; display: grid; place-items: center; gap: 1rem; }
